@@ -14,3 +14,12 @@
 .barista-suggestions button { justify-content:space-between; min-height:47px; padding:8px 2px; border:0; border-radius:0; background:transparent; }
 .barista-suggestions button + button { border-top:1px solid var(--border); }
 .barista-suggestions button svg { flex:none; color:var(--primary); }
+
+.barista-panel .barista-meta {padding-block:8px;font-size:13px}
+.barista-panel .barista-heading {padding-block:14px}
+.barista-panel .barista-scroll {padding-top:14px}
+.barista-panel .barista-compose {padding-block:12px}
+.barista-panel .barista-compose textarea {min-height:48px;line-height:1.4;font-size:16px}
+.barista-panel .barista-footer small,.barista-panel .barista-recipe small {font-size:12px;line-height:1.4}
+.barista-panel .barista-footer button {min-height:44px}
+.barista-panel .barista-suggestions button {font-size:15px;line-height:1.4;text-align:left}

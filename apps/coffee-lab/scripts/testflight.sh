@@ -7,8 +7,8 @@ case "$mode" in
   check|sign-check|export) ;;
   *) echo 'Uso: testflight.sh check|sign-check|export' >&2; exit 2 ;;
 esac
-version=${COFFEE_VERSION:-1.1.0}
-number=${COFFEE_BUILD:-2}
+version=${COFFEE_VERSION:-1.3.0}
+number=${COFFEE_BUILD:-6}
 origin=${COFFEE_ACCOUNT_ORIGIN:-}
 backend=${COFFEE_ACCOUNT_BACKEND:-legacy}
 [[ "$backend" == legacy || "$backend" == supabase ]] || { echo 'Backend de cuentas inválido.' >&2; exit 2; }

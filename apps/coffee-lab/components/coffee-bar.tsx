@@ -8,9 +8,9 @@ export function CoffeeBar({state, commit}: {state:Store;commit:(update:(s:Store)
  const running=state.bar?.some(a=>a?.status==='brewing')??false;
  useEffect(()=>{
   if(!running)return;
-  const refresh=()=>setNow(Date.now());
+  const refresh=()=>{if(!document.hidden)setNow(Date.now())};
   refresh();
-  const timer=window.setInterval(refresh,250);
+  const timer=window.setInterval(refresh,1000);
   document.addEventListener('visibilitychange',refresh);
   return ()=>{window.clearInterval(timer);document.removeEventListener('visibilitychange',refresh)};
  },[running]);

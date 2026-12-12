@@ -16,6 +16,13 @@ export const RECIPES:Recipe[]=[
 {id:'espresso',name:'Espresso',subtitle:'Denso · concentrado',family:'EXTRACCIÓN A PRESIÓN',description:'Una bebida concentrada. Ajusta la molienda a tu café y tu máquina.',dose:18,ratio:2,temperature:93,grind:'Fina, ajustar en el molinillo',equipment:['Máquina y portafiltro calientes','Canasta adecuada a la dosis','Molinillo, tamper y báscula'],minDose:12,maxDose:22,minRatio:1,maxRatio:3,capacity:80,difficulty:'Avanzado',version:1,note:'El ratio relaciona café seco y bebida obtenida. 25–35 s es una referencia, no una regla. Detén la extracción según tu objetivo de peso.',steps:[{title:'Extrae tu espresso',instruction:'Inicia la bomba al iniciar la guía. Detén manualmente la bomba cuando alcances el peso de bebida objetivo; después finaliza aquí.',seconds:30,manual:true}]},
 {id:'cold',name:'Cold brew',subtitle:'Frío · pausado',family:'INMERSIÓN EN FRÍO',description:'Una bebida suave preparada lentamente en refrigeración.',dose:60,ratio:10,temperature:4,grind:'Gruesa',equipment:['Recipiente limpio con tapa','Filtro','Agua potable y refrigerador'],minDose:20,maxDose:120,minRatio:8,maxRatio:15,capacity:1500,difficulty:'Fácil',version:1,note:'Mantén el recipiente refrigerado. Puedes diluir al servir según tu gusto. El temporizador web no garantiza avisos con la app cerrada.',steps:[{title:'Mezcla y refrigera',instruction:'Añade el agua, humedece todo el café y tapa el recipiente. Guárdalo en el refrigerador.',seconds:60,fraction:1,manual:true},{title:'Extracción en frío',instruction:'Deja reposar en refrigeración durante unas 12 horas. Vuelve para consultar el tiempo transcurrido.',seconds:43200},{title:'Filtra y sirve',instruction:'Filtra el café. Sirve frío y ajusta con agua al gusto; conserva refrigerado.',seconds:60,manual:true}]}
 ];
+// The original cold brew cue mentions a specific time. Keep edited notes verbatim.
+export function stepInstruction(step: Step) {
+ const rest=RECIPES.find(recipe=>recipe.id==='cold')!.steps[1];
+ return step.seconds!==rest.seconds && step.instruction===rest.instruction
+  ? 'Deja reposar en refrigeración durante el tiempo indicado.'
+  : step.instruction;
+}
 export type Config={recipe:Recipe;dose:number;ratio:number;temperature:number;grind:string;bagId:string|null};
 export function defaultConfig(r:Recipe):Config{return {recipe:structuredClone(r),dose:r.dose,ratio:r.ratio,temperature:r.temperature,grind:r.grind,bagId:null}}
 export function totalWater(c:Config){return Math.round(c.dose*c.ratio)}
@@ -110,6 +117,6 @@ export function pourPlan(a:Active){
  const list=targets(a.config),planned=list[a.stepIndex];
  const previousPour=list.findLastIndex((x,i)=>i<a.stepIndex&&x.add>0);
  const event=a.events?.find(e=>e.stepIndex===previousPour&&e.actualTotal!==undefined);
- const difference=event?.actualTotal===undefined?0:event.actualTotal-list[previousPour].total;
+ const difference=event?.actualTotal===undefined?0:Math.round((event.actualTotal-list[previousPour].total)*10)/10;
  return {planned, difference,adjusted:Math.max(0,Math.round((planned.add-difference)*10)/10),canChoose:planned.add>0&&difference!==0&&a.mode==='paced'};
 }

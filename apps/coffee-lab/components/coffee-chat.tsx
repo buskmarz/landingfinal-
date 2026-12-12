@@ -19,7 +19,7 @@ function summarizeRecipe(config?:Config){
  const dose=`${config.dose} g de café`;
  if(method.id==='moka')return `${name} · ${dose} · agua bajo la válvula`;
  const amount=`${totalWater(config)} g de ${method.id==='espresso'?'bebida objetivo':'agua añadida'}`;
- return `${name} · ${dose} · ${amount} · ${config.temperature} °C`;
+ return `${name} · ${dose} · Ratio 1:${config.ratio} · ${amount} · ${config.temperature} °C`;
 }
 export default function CoffeeChat({recipe}:{recipe?:Config}){
  const [open,setOpen]=useState(false),[messages,setMessages]=useState<Message[]>([]),[draft,setDraft]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[budgetEnded,setBudgetEnded]=useState(false);
@@ -47,8 +47,10 @@ export default function CoffeeChat({recipe}:{recipe?:Config}){
   fetch(endpoint,{credentials:'omit',signal:controller.signal}).then(response=>{
    if(!response.ok)throw Error();
    return response.json();
-  }).then(()=>{
-   if(active)setConnection('ready');
+  }).then(status=>{
+   if(!active)return;
+   if(typeof status?.reservedCents==='number'&&status.reservedCents>=100)setBudgetEnded(true);
+   setConnection('ready');
   }).catch(()=>{
    if(active)setConnection('unavailable');
   }).finally(()=>window.clearTimeout(timeout));
@@ -87,13 +89,13 @@ export default function CoffeeChat({recipe}:{recipe?:Config}){
   setBusy(false);lock.current=false;
  }
  }
- const connectionLabel=budgetEnded?'En pausa':connection==='ready'?'Preguntas abiertas':connection==='checking'?'Conectando…':'Sin conexión';
+ const connectionLabel=budgetEnded?'En pausa':connection==='ready'?'En línea':connection==='checking'?'Conectando…':'Sin conexión';
  return <Dialog open={open} onOpenChange={changeOpen}>
- <DialogTrigger asChild><button className="barista-launch" aria-label="Abrir Pregunta al barista"><MessageCircle size={20}/><span>Barista IA</span></button></DialogTrigger>
+ <DialogTrigger asChild><button className="barista-launch" aria-label="Barista IA · Preguntar a Luna"><MessageCircle size={20}/><span>Barista IA</span></button></DialogTrigger>
  <DialogContent className="barista-panel">
- <header className="barista-heading"><span className="barista-orb"><Sparkles size={22}/></span><div><DialogTitle>Pregunta al barista</DialogTitle><DialogDescription className="sr-only">Consulta a Luna sobre café y métodos de preparación.</DialogDescription></div></header>
- <div className="barista-meta"><span>IA · Luna</span><span role="status">{connectionLabel}</span></div>
- <div className="barista-scroll"><p className="barista-intro">¿Qué quieres mejorar de tu café?</p>
+ <header className="barista-heading"><span className="barista-orb"><Sparkles size={22}/></span><div><DialogTitle>Luna · Barista IA</DialogTitle><DialogDescription className="sr-only">Consulta a Luna sobre café y métodos de preparación.</DialogDescription></div></header>
+ <div className="barista-meta"><span>Asistente de café</span><span role="status">{connectionLabel}</span></div>
+ <div className="barista-scroll">{!messages.length&&<p className="barista-intro">¿Qué quieres mejorar?</p>}
  {messages.length===0&&<div className="barista-suggestions">{suggestions.map(s=><button key={s} disabled={busy||budgetEnded} onClick={()=>{setDraft(s);input.current?.focus()}}>{s}<ChevronRight size={16} aria-hidden="true"/></button>)}</div>}
  <div role="log" aria-label="Conversación con el barista" aria-live="polite" aria-relevant="additions">{messages.map((m,i)=><div key={i} className={'barista-message '+m.role}><small>{m.role==='user'?'Tú':'Barista IA'}</small><p>{m.role==='assistant'?formatReply(m.content):m.content}</p>{m.recipe&&<small>Receta · {m.recipe}</small>}</div>)}</div>
  {busy&&<p role="status">El barista está preparando tu respuesta…</p>}<div ref={bottom}/></div>
@@ -109,6 +111,6 @@ export default function CoffeeChat({recipe}:{recipe?:Config}){
  </div>}
  {tooLong&&<p role="status">Acorta tu pregunta o quita la receta adjunta.</p>}
  <form onSubmit={e=>{e.preventDefault();void send()}}><label className="sr-only" htmlFor="barista-question">Tu pregunta sobre café</label><textarea id="barista-question" ref={input} rows={2} maxLength={1600} placeholder="Escribe tu pregunta…" value={draft} disabled={busy||budgetEnded} onChange={e=>setDraft(e.target.value)}/><button type="submit" aria-label="Enviar pregunta" disabled={busy||!question||tooLong||connection!=='ready'||budgetEnded}><Send size={20}/></button></form>
- <div className="barista-footer"><small>OpenAI procesa tus mensajes y la receta que adjuntes. Evita datos personales. La IA puede equivocarse.</small><button disabled={busy||!messages.length} onClick={()=>{setMessages([]);setError('');setAttached('')}}>Nueva charla</button></div><small className="barista-limit-note">Gratis mientras haya presupuesto disponible.</small>
+ <div className="barista-footer"><small>OpenAI procesa tu pregunta y la receta que adjuntes. Evita datos personales. La IA puede equivocarse.</small>{messages.length>0&&<button disabled={busy} onClick={()=>{setMessages([]);setError('');setAttached('');setDraft('')}}>Nueva charla</button>}</div>
  </div></DialogContent></Dialog>;
 }

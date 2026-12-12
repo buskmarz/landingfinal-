@@ -26,7 +26,6 @@
 .cafe-return svg{width:18px;height:18px;color:var(--primary)}
 .cafe-return:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .mobile-nav button:not(.active) svg{color:var(--foreground);filter:drop-shadow(0 0 6px #ffde0029)}
-.mobile-nav button.active{background:linear-gradient(150deg,#fff16a,#ffde00 70%,#eec314);box-shadow:inset 0 1px 0 #fff9,0 3px 10px #0002}
 .bag-card{border-radius:24px;overflow:hidden}
 .bag-card h2{overflow-wrap:anywhere}
 .bag-card .bag-icon{position:relative;display:grid;place-items:center;align-content:center;gap:6px;background:radial-gradient(ellipse at 50% 58%,#ffde002b,transparent 68%),var(--background);border:1px solid var(--lab-glass-line);color:var(--primary)}
