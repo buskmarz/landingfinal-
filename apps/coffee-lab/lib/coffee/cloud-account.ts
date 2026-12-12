@@ -1,4 +1,4 @@
-import { createClient, type Session } from '@supabase/supabase-js';
+import type { createClient, Session } from '@supabase/supabase-js';
 import { hasNativeCloudAccount, nativeAccount } from './native-account';
 import { parseRecipeLibrary, parseRecipeLibraryWrite } from './recipe-library';
 import type { SavedRecipe } from './domain';
@@ -28,8 +28,10 @@ type CloudDatabase = {
 };
 let client: ReturnType<typeof createClient<CloudDatabase>> | undefined;
 
-function cloud() {
+async function cloud() {
   if (!cloudConfigured) throw new Error('Coffee Lab aún no tiene una cuenta en la nube configurada.');
+  if (client) return client;
+  const { createClient } = await import('@supabase/supabase-js');
   return client ??= createClient<CloudDatabase>(projectUrl, publicKey, {
     auth: {
       flowType: 'pkce',
@@ -64,7 +66,7 @@ function check(error: {message: string} | null) {
 }
 
 async function finish(code: string) {
-  const service = cloud();
+  const service = await cloud();
   const {data, error} = await service.auth.exchangeCodeForSession(code);
   check(error);
   if (!data.session) throw new Error('No se pudo abrir la sesión.');
@@ -103,7 +105,7 @@ export async function cloudStatus() {
   if (pendingReturn) await pendingReturn;
   const [status, {data, error}] = await Promise.all([
     fetch(projectUrl + '/auth/v1/settings', {headers: {apikey: publicKey}, signal: AbortSignal.timeout(8000)}),
-    cloud().auth.getSession(),
+    (await cloud()).auth.getSession(),
   ]);
   check(error);
   if (!status.ok) throw new Error('No se pudo comprobar qué accesos están disponibles.');
@@ -116,7 +118,7 @@ export async function cloudStatus() {
 export async function cloudLogin(provider: 'google' | 'apple') {
   const native = hasNativeCloudAccount();
   const redirectTo = native ? redirect : new URL('/coffee-lab/?coffee_oauth=1', location.origin).href;
-  const {data, error} = await cloud().auth.signInWithOAuth({
+  const {data, error} = await (await cloud()).auth.signInWithOAuth({
     provider, options: {redirectTo, skipBrowserRedirect: native},
   });
   check(error);
@@ -127,7 +129,7 @@ export async function cloudLogin(provider: 'google' | 'apple') {
 }
 
 export async function cloudRequest(path: string, body: unknown, owner?: string) {
-  const service = cloud();
+  const service = await cloud();
   const {data, error} = await service.auth.getSession();
   check(error);
   if (!data.session) throw new Error('Inicia sesión para sincronizar.');

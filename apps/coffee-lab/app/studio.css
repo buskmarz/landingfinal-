@@ -1,0 +1,214 @@
+/* Coffee Lab surfaces. Keep blur on floating controls, never on the reading plane. */
+:root, :root[data-theme=dark] {
+ --background:#101010; --foreground:#faf9f6; --card:#1c1b1a;
+ --secondary:#302f2c; --muted:#333230; --muted-foreground:#c1bfb9; --popover:#201f1d;
+ --border:#ffffff20; --input:#ffffff38; --sidebar:#161514; --sidebar-foreground:#c1bfb9;
+ --lab-glass:#201f1cd9; --glint:#ffffff10; --warmth:#ffae0020; --edge:#ffffff27;
+}
+:root[data-theme=light] {
+ --background:#f6f5f0; --muted-foreground:#575751; --primary:#6b5000;
+ --lab-glass:#fffef5eb; --glint:#fff8; --warmth:#ffcb0030; --edge:#0000001c;
+}
+.workspace {
+ background:radial-gradient(ellipse min(550px,95%) 320px at 30% -60px,var(--warmth),transparent),var(--background);
+}
+.workspace .topbar { background:transparent; border:0; box-shadow:none; }
+.topbar .mobile-brand>span:last-child {border-left:1px solid var(--edge); padding-left:10px; font-weight:600}
+.topbar .mobile-brand .brand-mark {flex:none}
+@media(max-width:767px){.workspace .topbar .barista-launch, .workspace .topbar .mobile-settings {border-radius:50%}}
+.workspace .main-content {padding-block-start:clamp(8px,1.8vw,24px)}
+.workspace .main-content.is-home {padding-block-start:clamp(6px,1vw,16px)}
+.mobile-nav {background:linear-gradient(150deg,var(--glint),transparent 48%),var(--lab-glass)}
+.mobile-nav button.active {font-weight:600}
+.mobile-nav button svg {width:21px;height:21px}
+:root[data-theme=light] .mobile-nav button.active {background:#ffdb20;color:#17160f}
+:root[data-theme=light] .mobile-nav button.active svg {color:inherit}
+.workspace :is(.primary,.subtle,.icon-button,.text-button),.ritual-dialog :is(.primary,.subtle,.icon-button) {min-height:44px}
+.workspace .icon-button,.ritual-dialog .icon-button {min-width:44px}
+.workspace .primary,.ritual-dialog .primary {border-radius:15px;color:#1b1807;background:linear-gradient(115deg,#ffe536,#ffd500);font-weight:650}
+.workspace :is(.bag-card,.activity-overview,.next-cup,.history-card,.recipe-summary,.empty-panel),
+.lab-home :is(.home-tools,.last-brew), .is-preview .compact-method-list .method-list-row {
+ background:linear-gradient(145deg,var(--glint),transparent 67%),var(--card);
+ border:1px solid var(--edge);border-radius:19px;box-shadow:inset 0 1px var(--glint);
+}
+.lab-home {display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:center}
+.brew-cover {
+ isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:center;min-height:clamp(196px,62cqi,300px);padding:clamp(16px,5cqi,36px) 45% clamp(16px,5cqi,36px) clamp(16px,5cqi,36px);
+ text-align:left;border-radius:24px;color:#151208;
+ background:radial-gradient(ellipse at 75% 56%,#ffed72,transparent 51%),linear-gradient(120deg,#ffe53e,#ffd20b 57%,#ffbd00);
+ box-shadow:inset 0 1px #fff8,0 8px 28px #0001;
+}
+.brew-cover>img,.brew-cover>.method-glyph {position:absolute;right:1%;top:4%;width:46%;height:92%;object-fit:contain;z-index:-1;filter:drop-shadow(0 9px 6px #58210044)}
+.brew-cover>.method-glyph {width:33%;right:6%;color:#1a1605}
+.brew-title {font-size:clamp(38px,12cqi,66px);letter-spacing:-.055em;line-height:1.07;font-weight:750;overflow-wrap:anywhere}
+.brew-spec {margin-block:7px 0;font-size:clamp(12px,3.6cqi,17px);font-weight:550;line-height:1.4;text-wrap:balance}
+.brew-cta {display:inline-flex;align-items:center;gap:8px;border-radius:14px;color:#fff;background:#12110f;font-size:clamp(13px,3.8cqi,17px);font-weight:600;line-height:1.25;padding:10px clamp(10px,3.4cqi,22px);min-height:46px;margin-top:clamp(16px,6cqi,32px)}
+.brew-cta svg {flex:none}
+.lab-home .last-brew {margin:0;padding:10px 15px;min-height:58px}
+.last-brew small {font-variant-numeric:tabular-nums}
+.lab-home .home-method-heading {margin:-4px 0 6px;gap:8px}
+.home-method-heading h2 {font-size:23px;font-weight:650;letter-spacing:-.04em}
+.home-method-heading .text-button {font-size:14px;color:var(--primary);font-weight:600;padding-inline-end:0}
+.lab-home .compact-method-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border:0;margin:0}
+.lab-home .is-preview .method-list-row {
+ display:flex;flex-direction:column;gap:7px;justify-content:center;align-items:center;text-align:center;
+ padding:10px 4px;min-height:clamp(110px,32cqi,138px);border-color:var(--edge);border-radius:16px;
+}
+.lab-home .method-list-row>.method-glyph {height:clamp(36px,11cqi,50px);width:auto;background:none;padding:0;color:var(--primary);stroke-width:1.45}
+.lab-home .method-list-row strong {font-size:clamp(13px,3.5cqi,15px);justify-content:center;text-wrap:balance}
+.lab-home .method-list-row :is(small,.method-profile),.lab-home .method-list-row>svg:last-child,.lab-home .method-list-row:nth-child(n+4) {display:none}
+.home-tools {display:grid;padding-inline:15px}
+.lab-home .home-tools button {
+ display:flex;align-items:center;justify-content:start;min-height:clamp(54px,14cqi,64px);padding:8px 0;gap:14px;
+ font-weight:600;font-size:16px;color:var(--foreground);border-radius:0;background:none;
+}
+.home-tools button+button {border-top:1px solid var(--border)}
+.home-tools button>svg {color:var(--primary);width:23px;height:23px}
+.home-tools button>svg:last-child {margin-left:auto;width:18px;color:var(--muted-foreground)}
+@container (min-width:695px) {
+ .lab-home {grid-template-columns:1.7fr 1fr;gap:22px}
+ .lab-home .brew-cover {min-height:clamp(246px,31cqi,302px);padding-inline-start:3.5cqi}
+ .lab-home .home-tools {grid-column:2;grid-row:1;height:100%;padding-inline:20px}
+ .lab-home .method-directory,.lab-home .last-brew {grid-column:1/-1}
+ .lab-home .compact-method-list {grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .lab-home .is-preview .method-list-row:nth-child(n+4) {display:flex;border-color:var(--edge)}
+ .lab-home .is-preview .method-list-row small {display:block;color:var(--muted-foreground)}
+}
+@container (max-width:325px) {
+ .brew-cover{padding:16px 42% 16px 13px}
+ .brew-cta{gap:5px;padding-inline:9px;font-size:12px}
+ .lab-home .compact-method-list {gap:6px}
+}
+.recipe-facts,.recipe-facts span,.bag-level {display:flex;align-items:center;gap:6px}
+.recipe-facts {justify-content:center;flex-wrap:wrap;gap:6px 17px;font-size:13px;margin:0 0 14px;color:var(--muted-foreground)}
+.recipe-facts svg,.bag-identity>svg {color:var(--primary);flex:none}
+.recipe-setup .recipe-summary {margin-bottom:12px}
+.bag-card {padding:18px}
+.bag-identity {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
+.bag-identity h2 {font-size:20px;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.bag-identity .bag-photo {width:60px;height:74px;border-radius:11px;margin:0}
+.bag-identity .muted:empty,.bag-dates:empty {display:none}
+.bag-identity .bag-weight {justify-content:start;gap:6px;margin:4px 0 0;flex-wrap:wrap}
+.bag-identity .bag-weight strong {font-size:18px;font-weight:600}
+.bag-level {gap:12px;font-size:14px;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.bag-level [data-slot=progress] {margin:0;height:10px;background:var(--border)}
+.bag-card .bag-actions {display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+.bag-actions .primary {flex:1}
+.bag-card .bag-actions .text-button {font-size:13px}
+.ritual-dialog {border-color:var(--edge);background:var(--popover)}
+@media (prefers-reduced-motion:no-preference) {
+ .brew-cover img,.home-tools button>svg:last-child,.is-preview .method-list-row {transition:transform .2s ease-out}
+ @media (hover:hover) {
+  .brew-cover:hover img {transform:translateY(-3px) rotate(-1deg)}
+  .home-tools button:hover>svg:last-child {transform:translateX(3px)}
+  .is-preview .method-list-row:hover {transform:translateY(-2px)}
+ }
+ .is-preview .method-list-row:active {transform:scale(.98)}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+ .mobile-nav,.workspace .topbar,.ritual-dialog {background:var(--background);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+
+/* One time cue, one action and a separate cumulative reading. */
+.workspace.is-brewing .main-content {padding-block:12px max(12px,env(safe-area-inset-bottom))}
+.brew-focus .focus-progress {margin-top:10px;gap:6px}
+.brew-focus .focus-progress span {height:5px}
+.brew-focus .focus-progress [data-state=done] {background:var(--primary);opacity:.56}
+.brew-focus .focus-progress [data-state=current] {background:var(--primary);box-shadow:none}
+.brew-focus .focus-action {padding:clamp(12px,2.6dvh,24px) 0 0}
+.brew-focus .focus-action h1 {font-size:clamp(21px,5.8vw,28px);line-height:1.2;letter-spacing:-.04em}
+.step-dial {
+ position:relative;width:min(100%,clamp(218px,35dvh,310px));aspect-ratio:1;
+ margin:clamp(12px,2dvh,20px) auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ container-type:inline-size;font-variant-numeric:tabular-nums;
+}
+.step-dial>svg {position:absolute;inset:0;width:100%;height:100%;color:var(--primary);pointer-events:none}
+.step-dial[data-paused=true]>svg {color:var(--muted-foreground)}
+.dial-label {font-size:clamp(12px,5cqi,15px);color:var(--muted-foreground);line-height:1.4}
+.step-dial [role=timer] {font-weight:650;letter-spacing:-.05em;line-height:1.04;font-size:22cqi}
+.step-dial [data-long=true] {font-size:16cqi}
+.step-dose {display:grid;justify-items:center;gap:3cqi;border-top:1px solid var(--edge);margin-top:4cqi;padding-top:4cqi;width:76%}
+.step-dose strong {font-size:clamp(16px,7.9cqi,24px);letter-spacing:-.035em;line-height:1.15}
+.step-dose span {display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:var(--secondary);font-size:clamp(12px,5cqi,15px);line-height:1.3}
+.step-dose svg {color:var(--primary)}
+.brew-focus .focus-instruction {font-size:clamp(16px,4vw,19px);max-width:38ch;text-wrap:balance;margin:0 auto;line-height:1.4}
+.brew-focus .focus-status {margin:10px 0 0;font-variant-numeric:tabular-nums}
+.brew-focus .focus-controls {display:flex;flex-direction:column;gap:10px}
+.brew-focus .focus-next {min-height:26px;margin:0;justify-content:center;font-size:13px;color:var(--muted-foreground)}
+.brew-focus .focus-tools {margin:0}
+.brew-focus .focus-advance {order:1;min-height:54px}
+@media(max-width:767px) {
+ .brew-focus .focus-controls {position:static;background:none}
+ .brew-focus .focus-explanation {margin-top:6px}
+}
+@media(max-height:670px) {
+ .brew-focus .focus-action {padding-top:10px}
+ .step-dial {margin:8px auto;width:min(100%,206px)}
+ .brew-focus .focus-next {display:none}
+ .brew-focus .focus-controls {padding-block:8px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ [data-motion=full] .step-dial circle+circle {transition:stroke-dashoffset .35s ease-out}
+}
+
+.workspace .sensory-lab .sensory-tabs {border-radius:19px;background:linear-gradient(145deg,var(--glint),transparent),var(--card);padding:5px;gap:4px}
+.workspace .sensory-lab .sensory-tabs button {border-radius:14px;min-height:45px}
+.workspace .sensory-lab .sensory-tabs button[aria-pressed=true] {background:var(--bm-yellow);color:#19160b}
+.workspace .sensory-lab :is(.bar-cup,.sensory-panel,.duel-pair,.sensory-champion) {border-radius:18px;border-color:var(--edge)}
+.workspace .sensory-lab .bar-clock {font-size:clamp(30px,5cqi,46px);letter-spacing:-.045em}
+.workspace .activity-day:not(.idle) {font-weight:650}
+.activity-overview .activity-totals dd {font-variant-numeric:tabular-nums}
+.ritual-dialog .settings-form .switch-row {min-height:46px;border-bottom:1px solid var(--border)}
+.ritual-dialog .settings-form {gap:12px}
+.ritual-dialog .settings-form button:not([role=switch]) {min-height:44px}
+.ritual-dialog .settings-form :is(.subtle,.field select) {border-radius:12px}
+.guide-sound {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:end}
+.guide-sound small {grid-column:1/-1;font-size:12px;line-height:1.45;color:var(--muted-foreground)}
+.guide-sound .subtle {padding:9px 12px;min-height:44px}
+@media(max-width:359px) {
+ .guide-sound {grid-template-columns:1fr}
+ .topbar .mobile-brand>span:last-child {padding-left:6px;font-size:13px}
+ .topbar .mobile-brand {gap:6px}
+ .workspace .sensory-lab .sensory-tabs button {flex-direction:column;font-size:11px}
+ .workspace .page-heading .primary {padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+ *, *::before, *::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+.activity-day [data-count]::after {content:attr(data-count)}
+.workspace .sensory-lab :is(.sensory-panel,.bar-cup) {background:linear-gradient(150deg,var(--glint),transparent 35%),var(--card)}
+.workspace .sensory-lab .sensory-setup-grid .sensory-measure {border-radius:13px;padding:10px}
+.sensory-lab .sensory-panel .lab-tabs button,.sensory-lab .sensory-check {min-height:44px}
+.sensory-lab .sensory-caption {text-wrap:pretty;line-height:1.5}
+.sensory-lab .sensory-section-title .eyebrow {letter-spacing:.09em}
+.workspace .recipe-facts span {max-width:100%;overflow-wrap:anywhere}
+.lab-home .home-tools>button:focus-visible {outline-offset:2px;border-radius:8px}
+
+/* Keep the shortcuts within reach on compact phones and split views. */
+@media (min-width:490px) and (max-width:767px), (max-height:690px) {
+ @container (width < 695px) {
+  .lab-home .home-tools {grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+  .lab-home .home-tools button {
+   flex-direction:column;justify-content:center;gap:5px;padding:clamp(9px,2.2cqi,16px) 3px;
+   font-size:clamp(13px,3cqi,15px);text-wrap:balance;
+  }
+  .lab-home .home-tools button+button {border-top:0;border-inline-start:1px solid var(--border)}
+  .lab-home .home-tools button>svg:last-child {display:none}
+ }
+}
+@media (max-height:760px) {
+ @container (width < 695px) {
+  .lab-home {gap:12px}
+  .lab-home .brew-cover {min-height:clamp(150px,28svh,210px);padding-block:14px}
+  .lab-home .brew-title {font-size:clamp(32px,10cqi,54px)}
+  .lab-home .brew-cta {margin-top:14px}
+  .lab-home .is-preview .method-list-row {min-height:clamp(95px,18cqi,116px);gap:5px;padding-block:8px}
+  .lab-home .home-tools button {min-height:48px}
+ }
+ @container (490px <= width < 695px) {
+  .lab-home .brew-cover {min-height:clamp(205px,36svh,275px)}
+ }
+}

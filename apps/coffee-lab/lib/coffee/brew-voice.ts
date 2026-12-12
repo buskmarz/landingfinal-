@@ -1,4 +1,4 @@
-import { pourPlan, tick, totalWater, type Active, type Preferences } from './domain.ts';
+import { stepInstruction, pourPlan, tick, totalWater, type Active, type Preferences } from './domain.ts';
 
 export type BrewAudioMode = 'off' | 'tone' | 'voice';
 export function audioMode(prefs: Pick<Preferences, 'sound' | 'voice'>): BrewAudioMode {
@@ -50,11 +50,11 @@ export function brewCue(active: Active | null, now: number) {
     if (add === 0) instruction = 'Ya alcanzaste el objetivo de agua.';
     else if (underway) instruction = 'Este vertido es de ' + grams(add) + ' de agua en total.' + target;
     else instruction = 'Ahora vierte ' + grams(add) + ' de agua.' + (stepIndex ? target : '');
-    if (!underway) instruction += ' ' + step.instruction;
+    if (!underway) instruction += ' ' + stepInstruction(step);
   } else if (config.recipe.id === 'espresso') {
-    instruction = step.instruction + ' El objetivo en la taza es de ' + grams(totalWater(config)) + ' de bebida.';
+    instruction = stepInstruction(step) + ' El objetivo en la taza es de ' + grams(totalWater(config)) + ' de bebida.';
   } else {
-    instruction = step.instruction;
+    instruction = stepInstruction(step);
   }
   const timing = underway ? (left === 1 ? 'Queda ' : 'Quedan ') + duration(left) + ' de referencia.'
     : 'Tiempo de este paso, ' + duration(step.seconds) + '.';

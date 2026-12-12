@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { ArrowLeft, Box, Heart, Droplets, Bean, Clock3, SlidersHorizontal, ChevronDown, ChevronRight, Check, Play } from 'lucide-react';
-import { type Config,type Preferences,type Bag,type Brew, cupsThatFit,doseForWaterPerCup,scaleDoseForCups,totalWater,minutes,temperature,targets } from '@/lib/coffee/domain';
+import { Thermometer, Settings2, ArrowLeft, Box, Heart, Droplets, Bean, Clock3, SlidersHorizontal, ChevronDown, ChevronRight, Check, Play } from 'lucide-react';
+import { stepInstruction, type Config,type Preferences,type Bag,type Brew, cupsThatFit,doseForWaterPerCup,scaleDoseForCups,totalWater,minutes,temperature,targets } from '@/lib/coffee/domain';
 import { BrewBagPicker } from './brew-bag-picker';
 import { MethodHistory } from './coffee-learning';
 import { MethodIcon } from './coffee-methods';
@@ -29,8 +29,13 @@ export function RecipeSetup({config,onChange,preferences,bags,brews,favorite,onF
  <dl className="recipe-summary">
   <div><Bean size={18}/><dd>{config.dose} g</dd><dt>{espresso&&cups>1?'Café por extracción':'Café'}</dt></div>
   <div><Droplets size={18}/><dd>{moka?'Válvula':`${water} g`}{!espresso&&!moka&&<small className="water-volume">≈ {water} ml</small>}</dd><dt>{espresso?'Espresso objetivo':moka?'Agua por debajo':'Agua añadida'}</dt></div>
-  <div><Clock3 size={18}/><dd>{minutes(r)}</dd><dt>{espresso&&cups>1?'Por extracción':'Orientativo'}</dt></div>
+  <div><Clock3 size={18}/><dd>{minutes(r)}</dd><dt>{espresso&&cups>1?'Por extracción':'Tiempo'}</dt></div>
  </dl>
+ <div className="recipe-facts">
+  {!moka&&<span>Ratio 1:{config.ratio}</span>}
+  <span><Thermometer size={16}/>{moka?'Agua fría':temperature(config.temperature,preferences.unit)}</span>
+  <span><Settings2 size={16}/>{config.grind}</span>
+ </div>
  <BrewBagPicker config={config} bags={bags} brews={brews} onSelect={bagId=>onChange({...config,bagId})} onAddBag={onAddBag}/>
  <details className="lab-disclosure">
   <summary><SlidersHorizontal size={20}/>Personalizar<ChevronRight size={16}/></summary>
@@ -71,7 +76,7 @@ export function RecipeSetup({config,onChange,preferences,bags,brews,favorite,onF
    <button className="text-button" onClick={onEdit}>Crear mi versión</button>
   </div>
  </details>
- {!r.equipmentVariant&&<MethodHistory method={r.id}/>}<details className="lab-disclosure"><summary><Check size={20}/>Equipo y receta<ChevronRight size={16}/></summary><div className="disclosure-body"><ul className="equipment-list">{r.equipment.map(x=><li key={x}>{x}</li>)}</ul><p>{r.note}</p><p>{config.grind} · {r.id==='moka'?'Agua fría':temperature(config.temperature,preferences.unit)}</p><ol className="visual-steps">{r.steps.map((s,i)=><li key={i}><span>{i+1}</span><div><strong>{s.title}</strong><p>{s.instruction}</p>{s.fraction?`${steps[i].add} g → ${steps[i].total} g acumulados`:''}</div></li>)}</ol><p className="micro">Biblioteca inicial · versión {r.version}. Punto de partida pendiente de revisión por baristas de Better Mood.</p>{r.source&&<a className="source-link" href={r.source.url} target="_blank" rel="noreferrer">{r.source.name} · {r.source.status} ↗</a>}{!r.equipmentVariant&&<button className="subtle" onClick={on3D}><Box size={18}/> Explorar en 3D</button>}</div></details>
- {!preferences.scale&&<p className="notice">Las cantidades requieren báscula para ser precisas. Sin ella, usa la capacidad indicada por tu equipo.</p>}{!preferences.grinder&&<p className="micro">Pide molienda {r.grind.toLowerCase()} para {r.name}.</p>}{issue&&<p className="error-note" role="alert">{issue}</p>}<button className="primary wide setup-start" disabled={busy||!!issue} onClick={onStart}><Play size={18}/>{espresso&&cups>1?'Preparar una extracción':'Preparar café'}</button>
+ {!r.equipmentVariant&&<MethodHistory method={r.id}/>}<details className="lab-disclosure"><summary><Check size={20}/>Equipo y receta<ChevronRight size={16}/></summary><div className="disclosure-body"><ul className="equipment-list">{r.equipment.map(x=><li key={x}>{x}</li>)}</ul><p>{r.note}</p><ol className="visual-steps">{r.steps.map((s,i)=><li key={i}><span>{i+1}</span><div><strong>{s.title}</strong><p>{stepInstruction(s)}</p>{s.fraction?`${steps[i].add} g → ${steps[i].total} g acumulados`:''}</div></li>)}</ol><p className="micro">Receta orientativa. Ajusta al gusto y a tu equipo.</p>{r.source&&<a className="source-link" href={r.source.url} target="_blank" rel="noreferrer">{r.source.name} · {r.source.status} ↗</a>}{!r.equipmentVariant&&<button className="subtle" onClick={on3D}><Box size={18}/> Explorar en 3D</button>}</div></details>
+ {!preferences.scale&&<p className="notice">Las cantidades requieren báscula para ser precisas. Sin ella, usa la capacidad indicada por tu equipo.</p>}{!preferences.grinder&&<p className="micro">Pide molienda {config.grind.toLowerCase()} para {r.name}.</p>}{issue&&<p className="error-note" role="alert">{issue}</p>}<button className="primary wide setup-start" disabled={busy||!!issue} onClick={onStart}><Play size={18}/>{espresso&&cups>1?'Preparar una extracción':'Preparar café'}</button>
  </section>
 }

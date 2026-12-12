@@ -24,7 +24,7 @@ export function CoffeeActivity({ brews, selected, onDay }: { brews: Brew[]; sele
    {Array.from({length:activity.offset},(_,i)=><span key={'pad-'+i} aria-hidden="true"/>)}
    {Array.from({length:activity.length},(_,i)=>{
     const date=new Date(y,m,i+1), key=dayKey(date), count=activity.days.get(key)??0;
-    return count ? <button key={key} type="button" className="activity-day" aria-label={`${dayLabel.format(date)}: ${count} ${count===1?'taza':'tazas'}`} aria-pressed={selected===key} onClick={()=>onDay(selected===key?'':key)}>{i+1}<span>{count}</span></button> : <span key={key} className="activity-day idle" aria-hidden="true">{i+1}</span>;
+    return count ? <button key={key} type="button" className="activity-day" aria-label={`${dayLabel.format(date)}: ${count} ${count===1?'taza':'tazas'}`} aria-pressed={selected===key} onClick={()=>onDay(selected===key?'':key)}>{i+1}<span aria-hidden="true" data-count={count}></span></button> : <span key={key} className="activity-day idle" aria-hidden="true">{i+1}</span>;
    })}
   </div>
  </section>;

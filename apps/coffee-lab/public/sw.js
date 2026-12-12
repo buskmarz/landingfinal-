@@ -1,12 +1,17 @@
-const CACHE='bm-coffee-lab-shell-v2';
+const CACHE='bm-coffee-lab-shell-v3';
 const BASE='/coffee-lab/';
-const CORE=['/coffee-lab/','/coffee-lab/manifest.webmanifest','/coffee-lab/icon-192.png','/coffee-lab/icon-512.png','/coffee-lab/brand/better-mood.png','/coffee-lab/brand/app-icon.svg','/coffee-lab/brand/Metropolis-Regular.woff','/coffee-lab/brand/Metropolis-SemiBold.woff'];
+const CORE=['/coffee-lab/','/coffee-lab/v60-lab.webp','/coffee-lab/manifest.webmanifest','/coffee-lab/icon-192.png','/coffee-lab/icon-512.png','/coffee-lab/brand/better-mood.png','/coffee-lab/brand/app-icon.svg','/coffee-lab/brand/Metropolis-Regular.woff','/coffee-lab/brand/Metropolis-SemiBold.woff'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 // An update waits for all tabs to close; it never interrupts a brewing session.
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bm-coffee-lab-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',event=>{if(event.data?.type!=='CACHE_URLS'||!Array.isArray(event.data.urls))return;event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- const urls=event.data.urls.filter(u=>{try{const x=new URL(u);return x.origin===self.location.origin&&x.pathname.startsWith(BASE)&&!x.pathname.startsWith(BASE+'api/')&&/\.(js|css|png|webp|mp3|svg|woff2?)$/.test(x.pathname)}catch{return false}});
+ let extra=[];
+ try {
+  const manifest=await fetch(BASE+'offline-assets.json',{cache:'no-store'});
+  if(manifest.ok)extra=(await manifest.json()).filter(name=>/^assets\/[a-z0-9_.-]+\.(js|css)$/i.test(name)).map(name=>self.location.origin+BASE+name);
+ } catch { /* Existing cached routes remain usable after a network loss. */ }
+ const urls=[...new Set(event.data.urls.concat(extra))].filter(u=>{try{const x=new URL(u);return x.origin===self.location.origin&&x.pathname.startsWith(BASE)&&!x.pathname.startsWith(BASE+'api/')&&/\.(js|css|png|webp|mp3|svg|woff2?)$/.test(x.pathname)}catch{return false}});
  const results=await Promise.allSettled(urls.map(async u=>{
   if(await cache.match(u))return;
   const response=await fetch(u);

@@ -1,5 +1,13 @@
 # Coffee Lab dentro de LANDING BETTER
 
+## Coffee Lab 1.3.0 · 11 de diciembre de 2026
+
+Inicio más compacto, temporizador con tiempo restante, vertido y acumulado separados, guía de audio con prueba de voz, saldo visible en Mis cafés y carga diferida del cliente de cuentas. Se conserva el esquema 1 de IndexedDB y la sincronización optativa de las recetas seleccionadas. La compilación iOS es la 6.
+
+La actualización parte de la versión publicada `bdf74a5`. Se conservaron los archivos ajenos a Coffee Lab y las páginas informativas actuales. El build integral y la validación SEO pasaron con 109 pruebas de la app, 6 de chat y 3 controles adicionales del sitio. En una prueba de actualización aislada se recuperó la guía pausada y, tras guardar 15 g, la bolsa de 200 g conservó 185 g al recargar sin conexión.
+
+La función de cuentas de Supabase v5 mantiene la comprobación JWT e incorpora el origen de Capacitor Android. El control `node --env-file=.env.production scripts/check-cloud-origins.mjs` desde `apps/coffee-lab` verificó las nueve solicitudes previas de web, iOS y Android. El acceso real entre dos dispositivos y el audio durante el bloqueo siguen pendientes de validación física.
+
 ## Coffee Lab 1.2.0 · 21 de noviembre de 2026
 
 La guía puede narrar los vertidos y los tiempos. La preparación permite seleccionar una bolsa de Mis cafés y descuenta la dosis al guardar. El panel de Luna permanece en la app. Su función acepta los orígenes de Capacitor de iOS y Android para la consulta de disponibilidad y el envío del mensaje, con el presupuesto compartido existente. El texto y el resumen opcional de la receta llegan al proveedor únicamente al enviar la pregunta.

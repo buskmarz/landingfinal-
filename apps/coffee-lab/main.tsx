@@ -3,6 +3,7 @@ import Home from './app/page';
 import './app/globals.css';
 import './app/glass.css';
 import './app/lab-refinement.css';
+import './app/studio.css';
 import { observeMobileViewport } from './lib/mobile-viewport';
 const stopViewport = observeMobileViewport();
 if (import.meta.hot) import.meta.hot.dispose(stopViewport);

@@ -14,7 +14,12 @@ export function useBrewAudio(active: Active | null, now: number, mode: BrewAudio
   // The clock rerenders the timer. Only a new step, choice or deadline should speak.
   const announce = useCallback((repeat = false) => {
     const current = brewCue(active, Date.now());
-    if (!current || mode === 'off' || document.hidden || !player.current) {
+    // Never repeat a pour merely because the app returned to the foreground.
+    if (document.hidden) {
+      player.current?.stop();
+      return;
+    }
+    if (!current || mode === 'off' || !player.current) {
       if (last.current) player.current?.stop();
       last.current = '';
       return;
@@ -34,7 +39,12 @@ export function useBrewAudio(active: Active | null, now: number, mode: BrewAudio
   // A restored session needs a new user gesture to enable audio on mobile.
   useEffect(() => {
     if (!active || active.status !== 'brewing' || mode === 'off' || player.current) return;
-    const activate = () => { unlock(); announce(); };
+    const activate = (event: MouseEvent) => {
+      if (player.current) return;
+      unlock();
+      // The control itself handles the new step, pause, or explicit replay.
+      if (!(event.target instanceof Element && event.target.closest('.focus-controls'))) announce();
+    };
     document.addEventListener('click', activate, {once:true});
     return () => document.removeEventListener('click',activate);
   },[active,mode,unlock,announce]);

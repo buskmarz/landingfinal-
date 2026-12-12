@@ -81,7 +81,11 @@ export class BrewAudioPlayer {
     this.stop();
     const version = this.version;
     if (mode === 'off') return;
-    if (mode === 'tone') { this.tone(); return; }
+    if (mode === 'tone') {
+      if (this.context?.state === 'suspended') await this.context.resume().catch(() => {});
+      if (version === this.version) this.tone();
+      return;
+    }
     const file = recordings[text];
     const ctx = this.context;
     if (file && ctx?.state === 'running') {
