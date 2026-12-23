@@ -523,3 +523,27 @@ La portada de GitHub difiere de la web de Finca Santa Cruz que estaba
 publicada durante la revisión. Conciliar el catálogo, las funciones de
 envío y pago y las reglas de Netlify antes de integrar. No reemplazar esa
 portada con el resultado de compilar esta rama de forma aislada.
+
+## 23 de diciembre de 2026 · Integración con la tienda y firma bicolor
+
+Se integra el sitio publicado el 15 de diciembre (Netlify
+`6b21cae77a3a2758ce68bcb7`) sobre la base de GitHub `d2ab393`. La portada
+vigente es Finca Santa Cruz. Se conserva la etiqueta de la bolsa, el giro,
+las rutas de pago y pedidos y la cotización de envíos. No se incluye el
+trabajo posterior de alertas automáticas de pedidos. El manifiesto de
+archivos públicos sigue siendo explícito; no se publica el repositorio.
+
+La firma oficial Dos-Playera de la edición 02 combina blanco y amarillo
+cálido sobre tinta. Coffee Lab usa el recurso de su propio directorio
+en ambos temas. La caché `bm-coffee-lab-shell-v5` solo afecta a
+`/coffee-lab/`. Sin cambios de esquema IndexedDB, recetas ni cuentas.
+
+Para comprobar esta integración: `npm run build`, `npm test`,
+`npm run test:coffee-lab`, `npm run test:freak`,
+`node --test scripts/coffee-natural-checkout.test.cjs scripts/coffee-shipping.test.mjs`,
+`node scripts/verify-menu-ui.mjs` y `node scripts/verify-coffee-bag.mjs`.
+Las pruebas de compra usan rutas simuladas; no crear órdenes para verificar
+un despliegue. Comparar el commit publicado con main y comprobar catálogo,
+disponibilidad y `/sistema/api/loyalty-enrollment-auth?action=status`.
+El POS se publica desde TAREASCONTROL antes que la web. Conservar ambos
+proxies de `/sistema/` y el acceso de pedidos de mesa.

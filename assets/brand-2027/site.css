@@ -6,7 +6,7 @@
 html:root {
   --bm-type: Metropolis, "Avenir Next", Arial, sans-serif;
   --bm-ink: #231f20;
-  --bm-sun: #ffde00;
+  --bm-sun: #ffba00;
   --bm-warm: #ffba00;
   --bm-rule: rgb(35 31 32 / 14%);
   --cafe-title: var(--bm-type);
@@ -57,20 +57,23 @@ body .header, body .site-header, body .app-header, body .survey-header, body .lo
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
-html body img[src*="/brand-2027/firma"] {
+html body img[src$="/firma-bicolor.svg"] {
   object-fit: contain;
+  background: var(--bm-ink);
+  padding: 5px 9px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  width: 102px;
   height: auto;
   max-width: 100%;
+  max-height: 76px;
   filter: none;
   transform: none;
 }
-html body :is(.header,.site-header,.app-header,.menu-header,.locations-header,.survey-header,.shots-header,.planner-header) img[src$="/firma.svg"],
-html .home-experience .site-header .brand img[src$="/firma.svg"] {
-  width: 126px;
-  max-height: 58px;
-  flex: none;
+html body header img[src$="/firma-bicolor.svg"] {
+  width: 94px; height: 62px; flex: none;
 }
-html body :is(.brand,.app-brand,.survey-brand,.logo):has(img[src$="/firma.svg"]) {
+html body :is(.brand,.app-brand,.survey-brand,.logo):has(img[src$="/firma-bicolor.svg"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -83,13 +86,13 @@ html body :is(.brand,.app-brand,.survey-brand,.logo):has(img[src$="/firma.svg"])
   border-radius: 0;
   box-shadow: none;
 }
-html body footer:has(img[src$="/firma-blanca.svg"]) {
+html body footer:has(img[src$="/firma-bicolor.svg"]) {
   background: var(--bm-ink);
   color: white;
 }
-html body footer img[src$="/firma-blanca.svg"] { width: 158px; max-height: 72px; }
-html body footer:has(img[src$="/firma-blanca.svg"]) :is(p,small,a:not(.button):not(.btn),li,span,h2,h3) { color: #fff; }
-html body footer:has(img[src$="/firma-blanca.svg"]) a:not(.button):hover { color: var(--bm-sun); }
+html body footer img[src$="/firma-bicolor.svg"] { width: 118px; padding: 0; max-height: 84px; }
+html body footer:has(img[src$="/firma-bicolor.svg"]) :is(p,small,a:not(.button):not(.btn),li,span,h2,h3) { color: #fff; }
+html body footer:has(img[src$="/firma-bicolor.svg"]) a:not(.button):hover { color: var(--bm-sun); }
 html body :is(a,button,summary) { touch-action: manipulation; }
 html body :is(.main-nav a,.nav-more summary,.nav a) { letter-spacing: 0; }
 html body :is(.main-nav,.nav,.header-actions) { font-family: var(--bm-type); }
@@ -146,7 +149,6 @@ body.menu-app .header-cart { background: var(--bm-sun); color: var(--bm-ink); }
   .home-experience .site-header .main-nav { gap: 14px; }
   .home-experience .site-header .header-cta { padding-inline: 12px; }
   html .home-experience .roast h1 { font-size: 4.35rem; }
-  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 112px; }
 }
 @media (max-width: 980px) {
   .home-experience { --heading: 2.55rem; }
@@ -162,8 +164,7 @@ body.menu-app .header-cart { background: var(--bm-sun); color: var(--bm-ink); }
   }
   .home-experience .site-header .header-actions { order: 2; }
   .home-experience .site-header .header-cta { order: 3; }
-  html body :is(.header,.site-header,.app-header,.menu-header,.locations-header,.survey-header,.shots-header,.planner-header) img[src$="/firma.svg"],
-  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 108px; }
+  html body header img[src$="/firma-bicolor.svg"] { width: 82px; height: 54px; padding: 4px 8px; }
 }
 @media (max-width: 740px) {
   html .home-experience .roast { background: linear-gradient(#bdaca3, #c8b6ac 29%, white 52%); }
@@ -189,8 +190,7 @@ body.menu-app .header-cart { background: var(--bm-sun); color: var(--bm-ink); }
   html body.home-experience main .roast h1 { font-size: 2.38rem; }
 }
 @media (max-width: 379px) {
-  html body :is(.header,.site-header,.app-header,.menu-header,.survey-header,.locations-header,.planner-header,.shots-header) img[src$="/firma.svg"],
-  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 92px; }
+  html body header img[src$="/firma-bicolor.svg"] { width: 72px; height: 48px; }
   html .home-experience .site-header { padding-inline: 8px; gap: 4px; }
   .home-experience .site-header .rewards-direct { font-size: .82rem; padding-inline: 2px; }
   .home-experience .site-header > .header-cta { padding-inline: 8px; font-size: .8rem; }
@@ -284,6 +284,62 @@ html body .btn-iniciar svg { vertical-align: middle; }
 .journey-nav button {
   display: grid; place-items: center; width: 48px; height: 48px;
   border: 0; border-radius: 50%; cursor: pointer;
+}
+/* La firma a dos líneas va sobre tinta; los paneles que se abren conservan su propio contraste. */
+html body:is(.home-experience,.menu-app,.rewards-page) header:is(.site-header,.app-header) {
+  color: white;
+  background: var(--bm-ink);
+  border-bottom: 0;
+  padding-block: 7px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html body:is(.home-experience,.menu-app,.rewards-page) header img[src$="/firma-bicolor.svg"] {
+  padding: 0;
+  border-radius: 0;
+}
+html body.home-experience header.site-header :is(.rewards-direct,.quick-menu),
+html body.menu-app header.app-header :is(.menu-shortcuts a,.branch-link) {
+  color: #fff;
+  background: transparent;
+}
+html body.home-experience header.site-header .nav-toggle,
+html body.rewards-page header.site-header :is(.glass-link,.nav-toggle) {
+  background: #ffffff12;
+  color: white;
+  border: 1px solid #ffffff42;
+  box-shadow: none;
+}
+html body.rewards-page header.site-header {
+  isolation: isolate;
+  margin-bottom: 14px;
+}
+html body.rewards-page header.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  box-shadow: 0 0 0 100vmax var(--bm-ink);
+  clip-path: inset(0 -100vmax);
+}
+html body.rewards-page #rewards-nav.is-open { color: var(--bm-ink); background: white; }
+html body.home-experience .main-nav .nav-more__panel { color: var(--bm-ink); }
+html body.home-experience .main-nav.is-open { color: var(--bm-ink); background: white; }
+html body.home-experience .main-nav a.nav-commons { background: #eef4f0; color: #075545; }
+@media (min-width: 981px) {
+  html body.home-experience .site-header .main-nav > a:not(.nav-commons),
+  html body.home-experience .site-header .main-nav .nav-more summary,
+  html body.rewards-page #rewards-nav a { color: white; }
+  html body.home-experience .site-header .main-nav > a[data-cta="home-header-rewards"] {
+    background: none; color: var(--bm-warm);
+  }
+}
+@media (max-width: 980px) {
+  html body:is(.home-experience,.menu-app,.rewards-page) header:is(.site-header,.app-header) {
+    padding-block: 5px; min-height: 62px;
+  }
+}
+@media (hover:hover) {
+  html body:is(.home-experience,.menu-app,.rewards-page) header :is(.nav-toggle,.glass-link):hover {
+    background-color: #ffffff27;
+  }
 }
 @media (hover:hover) {
   body .site-header a:is(.header-cta,.rewards-direct):hover, body .roast .button--primary:hover {

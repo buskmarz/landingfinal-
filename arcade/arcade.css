@@ -111,10 +111,11 @@
   filter: drop-shadow(0 20px 24px rgba(35, 31, 32, 0.14));
 }
 
+.arcade-hero .page-hero__content .eyebrow { color: #704327; }
 .arcade-hero-card__copy { padding: 24px 6px; display: flex; flex-direction: column; justify-content: center; }
 .arcade-hero-card__copy h2 {
   margin-top: 18px;
-  font-size: clamp(2.25rem, 3.5vw, 4.15rem);
+  font-size: clamp(1.85rem, 3.05vw, 3.5rem);
   line-height: 0.94;
   letter-spacing: -0.055em;
 }

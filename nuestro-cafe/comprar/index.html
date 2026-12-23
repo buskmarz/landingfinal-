@@ -2,88 +2,104 @@
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,follow" />
-    <title>Comprar café natural | Better Mood Coffee</title>
-    <link rel="stylesheet" href="/styles.css?v=cafe-natural" />
-    <link rel="stylesheet" href="/nuestro-cafe/compra.css?v=2" />
+    <link rel="modulepreload" href="/nuestro-cafe/producto.js?v=mx" />
+    <title>Comprar Finca Santa Cruz | Better Mood Coffee</title>
+    <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/nuestro-cafe/bolsa.css" />
+    <link rel="stylesheet" href="/nuestro-cafe/compra.css?v=movil-200" />
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
     <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
     <link rel="stylesheet" href="/assets/brand-2027/site.css" />
   </head>
-  <body class="coffee-product-page">
-    <header class="header">
-      <div class="container header__inner">
-        <a class="logo" href="/" aria-label="Better Mood Coffee"><img src="/assets/brand-2027/firma.svg" alt="Better Mood Coffee" /></a>
-        <nav class="nav is-static" aria-label="Navegación de compra"><a href="/nuestro-cafe/">Nuestro café</a><a href="/menu/">Menú</a></nav>
-      </div>
+  <body class="coffee-shop" data-page-view-event="coffee_bag_checkout_view" data-page-view-cta="finca-compra">
+    <header class="shop-header">
+      <a class="brand" href="/" aria-label="Better Mood Coffee, inicio"><img src="/assets/brand-2027/firma-bicolor.svg" width="800" height="560" alt="Better Mood Coffee" /></a>
+      <nav aria-label="Compra de café">
+        <a href="/nuestro-cafe/">Nuestro café</a>
+        <a class="button button--outline" href="https://wa.me/message/WQWEEODGY6H2P1" target="_blank" rel="noopener noreferrer" data-event="click_whatsapp" data-cta="ayuda-bolsa">WhatsApp</a>
+      </nav>
     </header>
-    <main id="main">
-      <section class="natural-order container" aria-labelledby="buy-coffee-title">
-        <div class="natural-order__intro">
-          <a href="/nuestro-cafe/">Volver a Nuestro café</a>
-          <h1 id="buy-coffee-title">Café natural Finca Santa Cruz</h1>
-          <p data-product-price>Próximamente</p>
+    <main class="natural-order">
+      <div class="natural-order__intro">
+        <img fetchpriority="high" src="/assets/home/finca-200g.webp" alt="Bolsa de café natural Finca Santa Cruz" width="1254" height="1254" />
+        <div>
+          <p class="roast-kicker">Natural · Chiapas</p>
+          <h1>Finca Santa Cruz</h1>
+          <p class="roast-price"><strong data-product-price></strong><span data-product-weight>Bolsa de 200 g</span></p>
         </div>
-
-        <form class="coffee-checkout natural-checkout" data-natural-checkout>
-          <fieldset class="natural-checkout__fields" data-order-fields hidden disabled>
-            <div class="natural-checkout__selection natural-checkout__selection--fulfillment">
-              <label>
-                Cantidad
-                <select name="quantity" required>
-                  <option value="1">1 bolsa</option>
-                  <option value="2">2 bolsas</option>
-                  <option value="3">3 bolsas</option>
-                  <option value="4">4 bolsas</option>
-                </select>
-              </label>
-              <label>
-                Cómo lo recibes
-                <select name="fulfillmentMethod">
-                  <option value="pickup">Recoger en La Paz</option>
-                  <option value="delivery">Entrega en Puebla</option>
-                </select>
-              </label>
-            </div>
-            <p class="natural-checkout__delivery-fee" data-delivery-fee-label hidden></p>
-
-            <div class="natural-checkout__selection">
-              <label>
-                Nombre
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label>
-                WhatsApp
-                <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required />
-              </label>
-            </div>
-
-            <div class="coffee-checkout__delivery" data-delivery-fields hidden>
-              <label>
-                Calle y número
-                <input type="text" name="deliveryStreet" autocomplete="street-address" />
-              </label>
-              <label>
-                Colonia
-                <input type="text" name="deliveryNeighborhood" autocomplete="address-level3" />
-              </label>
-            </div>
-
-            <label class="coffee-checkout__check">
-              <input type="checkbox" name="acceptsTerms" required />
-              <span>Confirmo los datos de mi pedido.</span>
+      </div>
+      <form class="natural-checkout" data-natural-checkout aria-labelledby="order-title">
+        <fieldset data-order-fields hidden disabled>
+          <div class="order-heading">
+            <h2 id="order-title">Tu pedido</h2>
+            <label class="order-quantity"><span>Cantidad</span>
+              <select name="quantity" required>
+                <option value="1">1 bolsa</option>
+                <option value="2">2 bolsas</option>
+                <option value="3">3 bolsas</option>
+                <option value="4">4 bolsas</option>
+              </select>
             </label>
-            <div class="coffee-checkout__total" aria-live="polite">
+          </div>
+          <fieldset class="order-method">
+            <legend class="sr-only">Cómo recibir el café</legend>
+            <label><input type="radio" name="fulfillmentMethod" value="pickup" checked /><span>Recoger en La Paz</span></label>
+            <label><input type="radio" name="fulfillmentMethod" value="delivery" /><span>Envío Puebla <b data-delivery-fee-label></b></span></label>
+            <label data-national-option hidden><input type="radio" name="fulfillmentMethod" value="national" disabled /><span>Envío nacional</span></label>
+          </fieldset>
+          <p data-pickup-address>13 Poniente 2302/F · La Paz, Puebla.</p>
+          <fieldset data-national-fields hidden disabled>
+            <div class="order-row postal-fields">
+              <label>Código postal<input name="deliveryPostalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5 dígitos" required /></label>
+              <label data-colonies hidden>Colonia<select data-colony disabled required aria-label="Colonia"></select></label>
+              <p data-region role="status"></p>
+              <label data-manual hidden>Estado<input name="deliveryState" autocomplete="address-level1" maxlength="80" pattern=".*\S.*" required /></label>
+              <label data-manual hidden>Municipio o alcaldía<input name="deliveryCity" autocomplete="address-level2" maxlength="80" pattern=".*\S.*" required /></label>
+              <label data-manual hidden>Colonia<input name="nationalNeighborhood" autocomplete="address-level3" maxlength="80" pattern=".*\S.*" required /></label>
+            </div>
+            <p class="order-help"><span data-shipping-window>Envíos de 1 a 5 días hábiles según la ruta y la paquetería.</span> PuntoPost sujeto a cobertura. <a href="/aviso-privacidad#envios-cafe" target="_blank" rel="noopener">Uso de datos</a></p>
+            <p data-rate role="status"></p>
+            <button type="button" class="button button--outline" data-quote hidden>Consultar opciones</button>
+            <fieldset data-options hidden>
+              <legend class="sr-only">Opciones de envío</legend>
+              <label data-home-rate><input type="radio" name="shippingChoice" value="home" /><span><strong>A domicilio</strong><small></small></span><b></b></label>
+              <label data-point-rate><input type="radio" name="shippingChoice" value="point" /><span><strong>Recoger en PuntoPost</strong><small></small></span><b></b></label>
+            </fieldset>
+            <div data-points hidden>
+              <label>Establecimiento<select name="pickupPointId" disabled required></select></label>
+              <p data-point-address></p>
+              <p class="order-help">Espera el aviso de llegada y muestra el QR que recibirás por correo para recoger tu café.</p>
+            </div>
+          </fieldset>
+          <div class="order-row" data-delivery-fields hidden>
+            <label>Calle y número<input type="text" name="deliveryStreet" autocomplete="street-address" maxlength="160" pattern=".*\S.*" disabled /></label>
+            <label data-local-only>Colonia<input type="text" name="deliveryNeighborhood" autocomplete="address-level3" maxlength="120" pattern=".*\S.*" disabled /></label>
+          </div>
+          <fieldset class="order-row" data-recipient hidden disabled>
+            <label>Referencias (opcional)<input name="deliveryReferences" maxlength="40" /></label>
+            <label>Correo<input type="email" autocomplete="email" name="email" maxlength="180" required /></label>
+          </fieldset>
+          <div class="order-row">
+            <label>Nombre<input type="text" name="name" maxlength="120" autocomplete="name" enterkeyhint="next" pattern=".*\S.*" required /></label>
+            <label>WhatsApp<input type="tel" name="phone" autocomplete="tel" enterkeyhint="done" inputmode="tel" required maxlength="25" pattern="\+?(?:[ \(\)\-]*\d){10,15}[ \(\)\-]*" title="Escribe un número de WhatsApp con al menos 10 dígitos." /></label>
+          </div>
+          <label class="order-confirm"><input type="checkbox" name="acceptsTerms" required />Confirmo los datos de mi pedido.</label>
+          <div class="order-payment">
+            <div class="order-total" aria-live="polite">
               <span>Total</span>
               <strong data-coffee-total>—</strong>
             </div>
-            <button class="btn btn--primary" type="submit" data-event="click_start_coffee_checkout">Ir a Mercado Pago</button>
-          </fieldset>
-          <p class="coffee-checkout__status" data-coffee-checkout-status role="status">La compra en línea se abrirá cuando el café esté disponible.</p>
-        </form>
-      </section>
+            <button class="button button--primary" type="submit" data-event="click_start_coffee_checkout" data-cta="pagar-bolsa">Ir a Mercado Pago</button>
+          </div>
+        </fieldset>
+        <p data-coffee-checkout-status role="status">Consultando disponibilidad…</p>
+        <button class="button button--outline" type="button" data-retry hidden>Volver a consultar</button>
+        <noscript>Activa JavaScript para comprar o escríbenos por WhatsApp.</noscript>
+      </form>
     </main>
-    <script src="/nuestro-cafe/compra.js?v=orden" defer></script>
+    <script src="/home.js?v=finca-canal" defer></script>
+    <script type="module" src="/nuestro-cafe/compra.js?v=finca-canal"></script>
   </body>
 </html>

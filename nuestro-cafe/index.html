@@ -3,20 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Conoce el café natural de Finca Santa Cruz, en La Concordia, Chiapas. Explora su perfil en taza, su ficha técnica y su recorrido hasta Better Mood Coffee." />
-    <title>Nuestro café | Better Mood Coffee - Finca Santa Cruz</title>
+    <meta name="description" content="Compra la bolsa de 200 g de Finca Santa Cruz, Chiapas. Café natural de José Argüello con notas de frutos rojos, miel y nibs de cacao. Recoge en La Paz o pide en Puebla." />
+    <link rel="modulepreload" href="/nuestro-cafe/producto.js?v=mx" />
+    <title>Café de Chiapas en bolsa · Finca Santa Cruz 200 g | Better Mood</title>
+    <meta property="og:title" content="Café natural de Finca Santa Cruz | Better Mood Coffee" />
+    <meta property="og:description" content="De La Concordia, Chiapas, a tu taza. Bolsa de 200 g con recolección en La Paz y entrega en Puebla." />
+    <meta property="og:url" content="https://bmoodcoffee.com/nuestro-cafe/" />
+    <meta property="og:image" content="https://bmoodcoffee.com/assets/home/finca-200g.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://bmoodcoffee.com/nuestro-cafe/" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:image:alt" content="Bolsa de 200 g de café Finca Santa Cruz de Better Mood Coffee" />
+    <script id="finca-product" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://bmoodcoffee.com/nuestro-cafe/#finca-santa-cruz",
+        "url": "https://bmoodcoffee.com/nuestro-cafe/",
+        "name": "Café natural Finca Santa Cruz de Chiapas · 200 g",
+        "sku": "BMC-NATURAL",
+        "description": "Café de especialidad de La Concordia, Chiapas. Proceso natural con notas de frutos rojos, miel y nibs de cacao.",
+        "image": "https://bmoodcoffee.com/assets/home/finca-200g.webp",
+        "weight": {
+          "@type": "QuantitativeValue",
+          "value": 200,
+          "unitCode": "GRM"
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Better Mood Coffee"
+        },
+        "countryOfOrigin": {
+          "@type": "Country",
+          "name": "México"
+        }
+      }
+    </script>
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
     <link rel="stylesheet" href="/home.css" />
-    <link rel="stylesheet" href="/nuestro-cafe/experiencia.css?v=recorrido-2" />
+    <link rel="stylesheet" href="/nuestro-cafe/experiencia.css?v=finca-tazas" />
+    <link rel="stylesheet" href="/nuestro-cafe/bolsa.css" />
     <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
     <link rel="stylesheet" href="/assets/brand-2027/site.css" />
   </head>
-  <body>
+  <body data-page-view-event="coffee_bag_view" data-page-view-cta="finca-producto">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header" data-header>
       <a class="brand" href="/" aria-label="Better Mood Coffee, inicio">
-        <img src="/assets/brand-2027/firma.svg" alt="Better Mood Coffee" width="356" height="155" />
+        <img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="800" height="560" />
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
@@ -28,8 +62,7 @@
         <a href="/menu/" data-event="menu_view_la_paz" data-cta="header-ver-menu">Menú</a>
         <a href="/nuestro-cafe/" aria-current="page">Nuestro café</a>
         <a href="/#coffee-lab" data-event="coffee_lab_info_open" data-cta="home-nav-coffee-lab">Coffee Lab</a>
-        <a href="/eventos/" data-event="event_page_open" data-cta="home-header-events-external">Café para eventos</a>
-        <a href="/menu/#sin-cafe" data-event="menu_view_la_paz" data-cta="home-header-beverages">Bebidas</a>
+        <a href="/eventos/" data-event="event_page_open" data-cta="home-header-events-external">Eventos</a>
         <a href="/recompensas/" data-event="rewards_open" data-cta="home-header-rewards">Rewards</a>
         <a
           class="nav-commons"
@@ -44,6 +77,7 @@
         <details class="nav-more" data-nav-more data-nav-popover>
           <summary>Explorar</summary>
           <div class="nav-more__panel">
+            <a href="/menu/#sin-cafe" data-event="menu_view_la_paz" data-cta="home-header-beverages"><span>Menú</span>Bebidas</a>
             <a href="/#guia"><span>Pregunta</span>Guía Better Mood</a>
             <a href="/arcade/"><span>Comparte</span>Juegos</a>
             <a href="/bebidas-funcionales-puebla/"><span>Conoce</span>Bebidas funcionales</a>
@@ -54,21 +88,26 @@
         </details>
       </nav>
 
-      <a class="button button--primary header-cta" href="/nuestro-cafe/comprar/" data-natural-checkout-link aria-label="Compra en línea, próximamente">Próximamente</a>
+      <a class="button button--primary header-cta" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="finca-header"><span>Comprar bolsa</span></a>
     </header>
     <main id="contenido" class="coffee-story">
       <section class="coffee-origin" aria-labelledby="coffee-origin-title">
         <div class="coffee-origin__inner">
           <div class="coffee-origin__copy">
-            <p class="eyebrow">Finca Santa Cruz · Chiapas</p>
-            <h1 id="coffee-origin-title">Un recorrido por el corazón del café</h1>
-            <p>Café de especialidad de proceso natural, cultivado en La Concordia por José Argüello.</p>
-            <a class="button button--outline" href="#perfil">Ver perfil del café</a>
+            <p class="roast-kicker">La Concordia, Chiapas</p>
+            <h1 id="coffee-origin-title">Finca Santa Cruz</h1>
+            <p class="coffee-origin__intro">Frutos rojos, miel y nibs de cacao. José Argüello cultiva este café en Chiapas y deja secar la cereza entera, con la pulpa alrededor del grano.</p>
+            <p class="roast-price"><strong data-natural-price></strong><span data-natural-weight>Bolsa de 200 g</span></p>
+            <div class="roast-actions">
+              <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="finca-producto"><span>Comprar bolsa</span></a>
+              <a class="button button--outline" href="#perfil">Ver ficha técnica</a>
+            </div>
+            <p class="roast-shipping" data-natural-shipping>Recoge en La Paz o recibe en Puebla.</p>
           </div>
           <figure class="coffee-origin__photo">
             <picture>
-              <source type="image/avif" srcset="/assets/home/finca-santa-cruz-720.avif 720w, /assets/home/finca-santa-cruz-1200.avif 1200w" sizes="(max-width: 700px) calc(100vw - 36px), 48vw" />
-              <img src="/assets/landing-lavado/Josearguello-densocafe-fincasantacruz.jpg" alt="José Argüello recoge cerezas de café en Finca Santa Cruz" width="1280" height="1280" fetchpriority="high" decoding="async" />
+              <source type="image/avif" srcset="/assets/home/finca-santa-cruz-720.avif 720w, /assets/home/finca-santa-cruz-1200.avif 1200w" sizes="(max-width: 740px) 100vw, 58vw" />
+              <img data-depth-photo src="/assets/landing-lavado/Josearguello-densocafe-fincasantacruz.jpg" alt="José Argüello recoge cerezas de café en Finca Santa Cruz" width="1280" height="1280" fetchpriority="high" decoding="auto" />
             </picture>
             <figcaption>José Argüello en Finca Santa Cruz</figcaption>
           </figure>
@@ -76,60 +115,63 @@
       </section>
 
       <section class="coffee-profile" id="perfil" aria-labelledby="coffee-profile-title">
-        <div class="coffee-profile__intro">
-          <h2 id="coffee-profile-title">Perfil en taza</h2>
-          <p>Arándano, cereza, moras azules y nibs de cacao.</p>
+        <div class="coffee-profile__intro reveal">
+          <h2 class="roast-kicker" id="coffee-profile-title">Por bolsa de 200 g</h2>
+          <p>13 tazas con una dosis de 15 g.</p>
+          <a class="button button--outline" href="/coffee-lab/#method=v60&amp;dose=15&amp;ratio=16" data-event="coffee_lab_open" data-cta="finca-v60">Ver receta V60</a>
         </div>
         <div class="coffee-profile__facts">
-          <h3>Ficha técnica</h3>
+          <h3 class="roast-kicker">Ficha técnica</h3>
           <dl>
             <div><dt>Finca</dt><dd>Santa Cruz</dd></div>
             <div><dt>Productor</dt><dd>José Argüello</dd></div>
             <div><dt>Altitud</dt><dd>1,680 msnm</dd></div>
             <div><dt>Proceso</dt><dd>Natural</dd></div>
-            <div><dt>Varietal</dt><dd>Típica, bourbon y marsellesa</dd></div>
             <div><dt>Puntaje SCA</dt><dd>86.5</dd></div>
             <div><dt>Fecha de tostado</dt><dd>Ver empaque</dd></div>
+            <div><dt>Varietal</dt><dd>Típica, bourbon y marsellesa</dd></div>
           </dl>
         </div>
       </section>
 
       <section class="coffee-journey" id="recorrido" aria-labelledby="coffee-journey-title">
         <h2 id="coffee-journey-title">De la finca a tu taza</h2>
+        <p class="coffee-journey__hint">Desliza para ver las siete etapas</p>
         <ol class="coffee-journey__steps" role="list" tabindex="0" aria-labelledby="coffee-journey-title">
           <li>
-            <img src="/assets/landing-lavado/01-finca-360.webp" alt="" width="360" height="240" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/01-finca-360.webp" alt="" width="360" height="240" loading="lazy" decoding="async" />
             <h3>Finca Santa Cruz</h3><p>El origen fértil.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/02-cosecha-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/02-cosecha-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
             <h3>Cosecha manual</h3><p>Selección cuidadosa.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/04-secado-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/04-secado-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
             <h3>Secado natural</h3><p>Tiempo y sol.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/05-tueste-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/05-tueste-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
             <h3>Tueste</h3><p>Revela la esencia.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/06-empaque-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/06-empaque-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
             <h3>Empaque</h3><p>Sello de frescura.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/07-hogar-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/07-hogar-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
             <h3>En tu hogar</h3><p>La experiencia final.</p>
           </li>
           <li>
-            <img src="/assets/landing-lavado/08-droppy-cafe-360.webp" alt="" width="360" height="240" loading="lazy" decoding="async" />
+            <img class="reveal" src="/assets/landing-lavado/08-droppy-cafe-360.webp" alt="" width="360" height="240" loading="lazy" decoding="async" />
             <h3>Momento Better Mood</h3><p>Droppy saborea el resultado.</p>
           </li>
         </ol>
+        <div class="coffee-journey__progress" aria-hidden="true"></div>
       </section>
 
       <section class="coffee-farm" aria-labelledby="coffee-farm-title">
-        <h2 id="coffee-farm-title">Historia de la finca</h2>
+        <h2 class="reveal" id="coffee-farm-title">Historia de la finca</h2>
         <div class="coffee-farm__copy">
           <p>En las montañas de La Concordia, Chiapas, donde la niebla acaricia las hojas y el sol despierta los aromas de la tierra, se encuentra Finca Santa Cruz.</p>
           <p>Más que una finca, es un legado familiar forjado por la pasión y el compromiso de José Argüello y su familia, dedicados a cultivar un café excepcional.</p>
@@ -156,14 +198,18 @@
       </section>
 
       <section class="coffee-story__buy" aria-label="Compra en línea">
-        <p>Café natural Finca Santa Cruz</p>
-        <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link aria-label="Compra en línea, próximamente">Próximamente</a>
+        <img src="/assets/home/finca-200g.webp" width="108" height="108" loading="lazy" alt="Bolsa de café natural" />
+        <div>
+          <h2>Finca Santa Cruz</h2>
+          <p class="roast-price"><strong data-natural-price></strong><span data-natural-weight>Bolsa de 200 g</span></p>
+        </div>
+        <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="finca-cierre"><span>Comprar bolsa</span></a>
       </section>
     </main>
     <footer class="site-footer">
       <div class="footer-brand">
         <a class="brand brand--footer" href="/" aria-label="Better Mood Coffee, inicio">
-          <img src="/assets/brand-2027/firma-blanca.svg" alt="Better Mood Coffee" width="356" height="155" loading="lazy" />
+          <img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="800" height="560" loading="lazy" />
         </a>
         <p>Focus &amp; Chill cerca de UPAEP.</p>
       </div>
@@ -194,7 +240,7 @@
         <a href="/aviso-privacidad.html">Privacidad</a>
       </div>
     </footer>
-    <script src="/home.js?v=nuestro-cafe" defer></script>
-    <script src="/nuestro-cafe/experiencia.js?v=recorrido" defer></script>
+    <script src="/home.js?v=finca-canal" defer></script>
+    <script type="module" src="/nuestro-cafe/experiencia.js?v=finca-venta"></script>
   </body>
 </html>

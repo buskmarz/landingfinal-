@@ -1,0 +1,188 @@
+/* Carta · shared editorial treatment for the café's public pages.
+   The app, purchase, and order screens keep their own layout. */
+@font-face {
+  font-family: "DM Serif Text";
+  src: url("/assets/home/dm-serif-text-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Metropolis";
+  src: url("/coffee-lab/brand/Metropolis-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Metropolis";
+  src: url("/coffee-lab/brand/Metropolis-SemiBold.woff") format("woff");
+  font-weight: 600 900;
+  font-display: swap;
+}
+:root {
+  --cafe-title: "DM Serif Text", Georgia, serif;
+  --cafe-type: "Metropolis", sans-serif;
+  --cafe-ink: #301e14;
+  --cafe-paper: #fbf8ef;
+  --cafe-line: #40221128;
+  --cafe-accent: #ffde00;
+}
+html body { font-family: var(--cafe-type); background-color: var(--cafe-paper); }
+body :is(a,button,summary):focus-visible { outline: 3px solid #ad6800; outline-offset: 3px; }
+body :is(a,button,summary):is(:link,:visited,:hover,:focus-visible,:active) { text-decoration: none; }
+body :is(.button,.btn,.nav-toggle,.pill,.text-link,.setup-options button,.header-cta,.home-link,.option,.survey-close) {
+  font-family: var(--cafe-type); font-weight: 600; border-radius: 99px; box-shadow: none;
+}
+body :is(.button,.btn,.pill,.setup-options button,.option,.text-link) { min-height: 44px; }
+body :is(.btn--primary,.button--primary,.btn-primary,.pill--yellow):not(:disabled) {
+  color: var(--cafe-ink); background: var(--cafe-accent); border-color: transparent; box-shadow: none;
+}
+body :is(.btn--secondary,.button--outline) { border: 1px solid currentColor; }
+body :is(.header,.site-header,.menu-header,.locations-header,.survey-header,.shots-header,.planner-header) {
+  background: #fffcf5f2; color: var(--cafe-ink); box-shadow: none; border-bottom: 1px solid var(--cafe-line);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+}
+body :is(.header,.site-header,.menu-header,.locations-header,.survey-header) :is(.brand,.logo,.survey-brand) img {
+  width: 73px; height: auto; max-height: 62px; object-fit: contain;
+}
+body :is(.site-header,.menu-header,.locations-header,.header__inner) { min-height: 78px; padding-block: 8px; }
+body :is(.header,.site-header) nav a { font-size: .9rem; font-weight: 600; letter-spacing: 0; }
+body :is(.site-footer,.menu-footer,.locations-footer) { background-color: #f4ede0; color: var(--cafe-ink); }
+body :is(.site-footer,.menu-footer,.footer,.locations-footer) a { font-weight: 600; text-decoration: none; }
+body :is(.menu-footer,.locations-footer) { padding-inline: 5vw; }
+body :is(h1,h2), body main :is(h1,h2), body main :is(section,article,div) :is(h1,h2),
+body .arcade-hero .page-hero__content h1, body .menu-workspace > h2 {
+  font-family: var(--cafe-title); font-weight: 400; text-transform: none;
+  letter-spacing: -.038em; line-height: 1.04; text-wrap: balance;
+}
+body main h1, body main :is(.page-hero__content,.workshops,.survey-intro,.locations-intro,.menu-hero__copy,
+  .coldbrew-hero__copy,.kombucha-hero__copy,.shots-hero,.planner-hero,.menu-intro-copy,.branch-hero) h1,
+body .arcade-hero .page-hero__content h1, body .container > h1 {
+  font-size: clamp(2.25rem,5.25vw,5.25rem); overflow-wrap: anywhere;
+}
+body main :is(.eyebrow,.kicker,.menu-eyebrow,.rewards-eyebrow,.menu-category__kicker,.article-card__eyebrow) {
+  font: 600 .72rem/1.4 var(--cafe-type); letter-spacing: .14em; text-transform: uppercase;
+}
+body main :is(.page-hero__content,.menu-hero__copy,.menu-intro-copy,.survey-intro,.workshops,.locations-intro,.intent-hero__copy,
+ .business-hero,.rewards-hero__copy,.event-hero,.guide-hero,.commons-hero,.careers-hero) :is(.eyebrow,.menu-eyebrow,.rewards-eyebrow) {
+  color: #804223;
+}
+body main :is(.page-hero--content,.arcade-hero,.survey-intro,.branch-hero,.workshops,.coldbrew-hero,.kombucha-hero,
+ .shots-hero,.planner-hero,.guide-hero,.business-hero,.careers-hero,.rewards-hero,.event-hero,.intent-hero,.commons-hero) {
+  color: var(--cafe-ink);
+}
+body :is(.article-card,.arcade-game-card,.rewards-form,.event-request__card,.thanks-card,.privacy-page,.business-form) {
+  box-shadow: none; border-radius: 22px; border-color: var(--cafe-line);
+}
+body :is(.page-hero__content,.article-content,.article-card,.workshops,.menu-workspace,.privacy-page,.survey-setup) p { line-height: 1.55; }
+body :is(.article-content,.workshops,.privacy-page,.menu-visit,.menu-workspace,.survey-privacy) a:not(.btn,.button),
+body main p a:not(.btn,.button), body .branch-choice__menu {
+  text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent;
+}
+body :is(.article-content,.privacy-page,.workshops,main p) a:not(.btn,.button):hover { background: #ffce4933; }
+body :is(.menu-visit,.article-content,.article-sidebar,.section__header,.workshops,.survey-flow,.survey-setup,.privacy-page,.available-line,.branch-detail) h2,
+body main.section h2 { font-size: clamp(1.7rem, 3vw, 2.9rem); }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) { font-size: max(1rem,16px); }
+body .workshops { max-width: 880px; padding-block: clamp(44px,7vw,100px); }
+body .workshops__events a, body main .text-link, body .guide-lab-link, body .link-arrow { text-decoration: none; font-weight: 600; }
+body .page-hero--content .breadcrumbs { margin-bottom: 1.2rem; }
+body .page-hero--content .hero__text { font-size: clamp(1rem,1.35vw,1.2rem); }
+body .section--cta-tight { padding-block: clamp(30px,5vw,64px); }
+body :is(.coldbrew-hero,.kombucha-hero,.page-hero--content,.arcade-hero,.survey-intro,.shots-hero,.planner-hero) {
+  background: linear-gradient(112deg,#fcf7ee,#f5e6d4);
+}
+body :is(.survey-intro,.survey-shell,.survey-header,.survey-setup) { background-image: none; }
+body .survey-intro::before, body .survey-intro::after { display: none; }
+body :is(.survey-intro,.survey-flow) h1 { margin-block: 14px; }
+body .branch-choice--upaep { background: var(--cafe-ink); }
+body .guide-hero__visual { border-radius: 24px; }
+body .menu-page :is(h1,h2) { font-family: var(--cafe-title); }
+body :is(.menu-intro-copy,.menu-workspace,.menu-visit) .text-link {
+  display: inline-flex; align-items: center; padding-inline: 16px;
+  border-radius: 99px; border: 1px solid var(--cafe-line); background: #fffaf1;
+}
+body .menu-intro-copy .text-link { background: var(--cafe-accent); }
+body .menu-intro figure, body .menu-intro figure img { border-radius: 21px; transform: none; }
+body .menu-intro figcaption { display: none; }
+body .menu-workspace .dish { border-top: 1px solid var(--cafe-line); padding-block: 17px; }
+body .menu-workspace .dish-description { font-size: .9rem; margin: 5px 0 10px; }
+body .menu-workspace .dish-size { font-size: .78rem; text-transform: lowercase; margin-block: 5px; }
+body .menu-workspace .dish h3, body .menu-item__name, body .menu-item__price { font: 600 1rem/1.3 var(--cafe-type); }
+body .menu-workspace .dish-price { font-size: 1rem; }
+body .menu-workspace .menu-disclaimer { font-size: .9rem; margin-block: 14px 22px; }
+body .menu-visit img { border-radius: 22px; }
+body .menu-visit { margin-bottom: 24px; }
+
+/* Cholula has a separate catalogue without the UPAEP order controls. */
+.menu-page--cholula { color: var(--cafe-ink); background: var(--cafe-paper); }
+.menu-page--cholula .menu-shell { width: min(1180px,90%); margin: auto; }
+.menu-page--cholula .menu-hero { background: #f8ebd9; }
+.menu-hero__layout { display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 6vw; padding-block: 30px; }
+.menu-hero__media { margin: 0; }
+.menu-hero__media img { width: 100%; height: clamp(200px,26vw,350px); object-fit: cover; border-radius: 22px; }
+.menu-hero__media figcaption { display: none; }
+.menu-hero__copy h1 { margin-block: 8px 12px; }
+.menu-hero__actions, .branch-tabs, .menu-visit__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.branch-tabs { margin-block: 12px; }
+.branch-tabs a, .menu-index__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; font-size: .87rem; font-weight: 600; text-decoration: none; border-radius: 99px; }
+.branch-tabs [aria-current], .menu-index__link.is-active { background: var(--cafe-ink); color: #fffaf1; }
+.menu-index { background: #fbf8eff5; position: sticky; top: 78px; z-index: 8; backdrop-filter: blur(15px); border-bottom: 1px solid var(--cafe-line); }
+.menu-index__track { display: flex; overflow: auto; padding-block: 8px; scrollbar-width: none; }
+.menu-index__link { flex: none; }
+.menu-catalog__intro { padding-block: 28px; }
+.menu-catalog__intro h2, .menu-category__rail h2 { font-size: clamp(2rem,3.2vw,3.1rem); margin: 5px 0 12px; }
+html:has(.menu-page--cholula) { scroll-padding-top: 78px; }
+.menu-category { scroll-margin-top: 64px; display: grid; grid-template-columns: 1fr 2fr; gap: 18px; border-top: 1px solid var(--cafe-line); padding: 32px 0; }
+.menu-subgroup + .menu-subgroup { margin-top: 22px; }
+.menu-subgroup__head { padding-bottom: 6px; }
+.menu-item { display: flex; gap: 12px; justify-content: space-between; padding: 14px 0; }
+.menu-item + .menu-item { border-top: 1px solid var(--cafe-line); }
+.menu-item__description, .menu-item__size, .menu-category__summary, .menu-note { color: #65584e; font-size: .86rem; line-height: 1.5; }
+.menu-item__size { font-weight: 400; margin-inline-start: 4px; }
+@media (max-width: 760px) {
+  body :is(.site-header,.menu-header,.locations-header,.header__inner) { min-height: 62px; padding-block: 6px; }
+  body :is(.site-header,.header,.menu-header,.locations-header,.survey-header) :is(.brand,.logo,.survey-brand) img { width: 60px; max-height: 50px; }
+  body main h1, body main :is(.page-hero__content,.workshops,.survey-intro,.locations-intro,.menu-hero__copy,.coldbrew-hero__copy,.kombucha-hero__copy,.shots-hero,.planner-hero,.menu-intro-copy,.branch-hero) h1,
+  body .arcade-hero .page-hero__content h1, body .container > h1 { font-size: clamp(2rem,9.8vw,3.25rem); }
+  body main :is(.page-hero--content,.arcade-hero,.coldbrew-hero,.kombucha-hero) { padding-block: 28px; }
+  body .menu-intro { min-height: auto; padding-block: 26px; }
+  body .menu-intro figure img { min-height: 208px; object-fit: cover; }
+  body .menu-intro-copy > p:not(.eyebrow) { font-size: .89rem; line-height: 1.42; }
+  body .menu-intro-copy .text-link { padding-inline: 10px; font-size: .82rem; }
+  body .menu-hero__layout,.menu-category { grid-template-columns: minmax(0,1fr); }
+  .menu-hero__media img { height: 155px; object-position: center 57%; }
+  .menu-hero__actions .button { min-height: 44px; font-size: .87rem; padding-inline: 17px; }
+  html:has(.menu-page--cholula) { scroll-padding-top: 62px; }
+  .menu-index { top: 62px; }
+  .menu-category { padding-block: 22px; }
+  .menu-catalog__intro { padding-block: 22px; }
+  .menu-page--cholula .menu-visit { display: block; }
+}
+@media (hover:hover) {
+  body :is(.btn,.button,.pill):hover { transform: translateY(-2px); }
+  .menu-index__link:not(.is-active):hover { background: #f4e6d1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body :is(.menu-item,.article-card,.menu-index__link,.button,.btn,.pill) { transition: transform .22s ease, background-color .22s ease; }
+  @supports (animation-timeline: view()) {
+    body :is(.menu-subgroup,.menu-intro figure,.menu-category__rail,.intent-fact,.guide-hero__visual,.content-hero__media,.business-origin,.arcade-game-card,.locations-photo) {
+      animation: cafe-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes cafe-rise { from { transform: translateY(14px); opacity: .73; } to { transform: none; opacity: 1; } }
+  }
+}
+body:is(.coldbrew-page,.kombucha-page) main :is(h1,h2) {
+  max-width: 20ch;
+  text-transform: none;
+  line-height: 1.04;
+  letter-spacing: -.038em;
+}
+body:is(.coldbrew-page,.kombucha-page) main h2 { margin-inline: auto; }
+body .survey-shell::before { display: none; }
+body .menu-hero__media img { object-position: 50% 65%; }
+
+.menu-page--cholula .menu-visit__actions { margin-block: 18px; }
+.menu-page--cholula .menu-index__link:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  body :is(.menu-hero__copy,.menu-hero__media,.dish,.reveal,.menu-category) { animation: none; transition: none; }
+}

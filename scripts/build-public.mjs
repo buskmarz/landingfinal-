@@ -11,7 +11,7 @@ const blockedDirectories = new Set([
 ]);
 const allowedExtensions = new Set([
   ".html", ".css", ".js", ".mjs", ".json", ".xml", ".txt", ".png", ".jpg",
-  ".woff", ".woff2", ".ttf", ".jpeg", ".svg", ".webp", ".avif", ".ico", ".gif", ".webmanifest", ".mp3"
+  ".woff", ".woff2", ".ttf", ".jpeg", ".svg", ".webp", ".avif", ".ico", ".gif", ".webmanifest", ".mp3", ".mp4"
 ]);
 
 if (!Array.isArray(manifest.files) || !manifest.files.length) {

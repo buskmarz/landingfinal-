@@ -15,7 +15,7 @@
   gap:8px; background:transparent; color:white; border:1px solid #ffffff75; font:600 .98rem/1.25 Metropolis,Arial,sans-serif;
   padding:12px 18px; border-radius:999px; text-decoration:none; min-height:48px; justify-content:center; text-align:center;
 }
-.home-rewards__actions a:first-child { background:#ffde00; border-color:#ffde00; color:#231f20; font-weight:700; }
+.home-rewards__actions a:first-child { background:#ffba00; border-color:#ffba00; color:#231f20; font-weight:700; }
 .home-rewards__actions a:focus-visible { outline:3px solid white; outline-offset:3px; }
 @media(hover:hover) {
   .home-rewards__actions a:hover { background:#ffba00; border-color:#ffba00; color:#231f20; }

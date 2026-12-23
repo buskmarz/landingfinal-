@@ -1,6 +1,6 @@
 {
   "description": "Explicit public website files. Add a path here when publishing a new page or asset; server code, working files and documents stay outside dist.",
-  "baselineDeploy": "6a9b2d361cfd3b349142807c",
+  "baselineDeploy": "6b21cae77a3a2758ce68bcb7",
   "files": [
     "404.html",
     "adaptogenos-en-bebidas-puebla/index.html",
@@ -9,6 +9,7 @@
     "assets/Coldbarry.jpg",
     "assets/bettermood_logo-10.png",
     "assets/brand-2027/compacta.svg",
+    "assets/brand-2027/firma-bicolor.svg",
     "assets/brand-2027/firma-blanca.svg",
     "assets/brand-2027/firma.png",
     "assets/brand-2027/firma.svg",
@@ -302,6 +303,19 @@
     "ubicaciones/index.html",
     "ubicaciones/ubicaciones.css",
     "ubicaciones/ubicaciones.js",
-    "wellbeing.css"
+    "wellbeing.css",
+    "carta.css",
+    "assets/home/etiqueta-200g.webp",
+    "assets/home/bolsa-mate.webp",
+    "assets/home/dm-serif-text-OFL.txt",
+    "assets/home/dm-serif-text-latin.woff2",
+    "assets/home/fachada-puebla.webp",
+    "assets/home/finca-200g.webp",
+    "assets/home/latte-barra.webp",
+    "assets/home/ritual-barra.mp4",
+    "nuestro-cafe/bolsa.css",
+    "nuestro-cafe/giro.js",
+    "nuestro-cafe/producto.js",
+    "menu/carta.svg"
   ]
 }

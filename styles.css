@@ -9023,7 +9023,7 @@ body.home-page {
   }
 
   .kombucha-hero h1 {
-    font-size: clamp(3rem, 7.4vw, 4.25rem);
+    font-size: clamp(2.65rem, 6.2vw, 4.25rem);
   }
 
   .kombucha-hero__lead {

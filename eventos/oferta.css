@@ -22,13 +22,6 @@
   line-height: 1.55;
 }
 
-.event-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
 .event-hero__media {
   overflow: hidden;
   height: clamp(232px, 32vw, 445px);
@@ -102,7 +95,9 @@
   grid-column: 1 / -1;
   min-height: 44px;
   font-size: .85rem;
-  text-underline-offset: 3px;
+  font-weight: 600;
+  color: var(--roast-brown);
+  text-decoration: none;
 }
 .event-request :is(select, .event-request__email):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -136,3 +131,11 @@
 @media (max-width: 380px) {
   .event-hero.section, .event-request.section { width: calc(100% - 32px); }
 }
+
+.event-hero h1, .event-request__intro h2 {
+  font-family: var(--roast-type);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  color: var(--roast-brown);
+}
+.event-request__email:hover { color: #804827; }
