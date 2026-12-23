@@ -18,7 +18,7 @@ function ordersFixtures() {
 function providerResource(reference, overrides = {}) {
   return {
     id: providerOrderId, type: 'online', processing_mode: 'manual',
-    external_reference: reference, total_amount: '350.00', currency: 'MXN',
+    external_reference: reference, total_amount: '200.00', currency: 'MXN',
     integration_data: {application_id: '123456'}, checkout_url: redirect,
     ...overrides,
   };
@@ -80,8 +80,12 @@ test('natural purchases use Orders and the correct total for pickup and delivery
   assert.equal((await orderRequest('unknown')).statusCode, 404);
   const natural = JSON.parse((await productRequest('natural')).body);
   assert.equal(natural.checkoutAvailable, true);
-  assert.equal(natural.product.unitPrice, 350);
-  assert.equal(natural.product.weight, '250 g');
+  assert.equal(natural.product.unitPrice, 200);
+  assert.equal(natural.product.weight, '200 g');
+  process.env.COFFEE_NATURAL_WEIGHT = '250 g';
+  assert.equal(JSON.parse((await productRequest('natural')).body).checkoutAvailable, false);
+  assert.equal((await orderRequest('natural')).statusCode, 503);
+  delete process.env.COFFEE_NATURAL_WEIGHT;
 
   delete process.env.MERCADOPAGO_ORDERS_WEBHOOK_SECRET;
   assert.equal((await orderRequest('natural')).statusCode, 503);
@@ -98,14 +102,14 @@ test('natural purchases use Orders and the correct total for pickup and delivery
   assert.equal(written.length, 0);
   overrides = {};
 
-  const pickup = await orderRequest('natural', {expectedTotal:350});
+  const pickup = await orderRequest('natural', {expectedTotal:200});
   const pickupData = JSON.parse(pickup.body);
   assert.equal(pickup.statusCode, 200);
   assert.equal(pickupData.checkoutUrl, redirect);
   const pickupPayload = pedidos.at(-1);
   assert.equal(pickupPayload.payer, undefined);
-  assert.deepEqual(pickupPayload.items, [{title:'Café natural Finca Santa Cruz',unit_price:'350.00',quantity:1}]);
-  assert.equal(pickupPayload.total_amount, '350.00');
+  assert.deepEqual(pickupPayload.items, [{title:'Café natural Finca Santa Cruz · 200 g',unit_price:'200.00',quantity:1}]);
+  assert.equal(pickupPayload.total_amount, '200.00');
   for (const name of ['success_url','failure_url','pending_url']) {
     const url = new URL(pickupPayload.config.online[name]);
     assert.equal(url.origin, 'https://coffee-preview.example.test');
@@ -116,12 +120,12 @@ test('natural purchases use Orders and the correct total for pickup and delivery
   assert.equal(written.at(-1).product.sku, 'BMC-NATURAL');
 
   const delivery = await orderRequest('natural', {
-    fulfillmentMethod:'delivery', deliveryStreet:'Dirección simulada', deliveryNeighborhood:'La Paz', expectedTotal:410,
+    fulfillmentMethod:'delivery', deliveryStreet:'Dirección simulada', deliveryNeighborhood:'La Paz', expectedTotal:260,
   });
   assert.equal(delivery.statusCode, 200);
-  assert.equal(pedidos.at(-1).total_amount, '410.00');
+  assert.equal(pedidos.at(-1).total_amount, '260.00');
   assert.deepEqual(pedidos.at(-1).items[1], {title:'Entrega en Puebla',unit_price:'60.00',quantity:1});
-  assert.equal(written.at(-1).totalAmount, 410);
+  assert.equal(written.at(-1).totalAmount, 260);
 
   const legacyProduct = JSON.parse((await productRequest()).body).product;
   assert.equal((await orderRequest()).statusCode, 400);
@@ -150,7 +154,7 @@ test('the natural checkout persists one order across retries and fulfillment req
   const requestId = '31234567-1234-4000-8000-123456789abc';
   const {naturalCheckout} = await import('../netlify/functions/coffee-natural-checkout.mjs');
   const {staffNaturalOrders} = await import('../netlify/functions/coffee-natural-orders-staff.mjs');
-  const params={requestId,name:'Pedido de prueba',phone:'2220000000',fulfillmentMethod:'pickup',quantity:1,expectedTotal:350,acceptsTerms:true};
+  const params={requestId,name:'Pedido de prueba',phone:'2220000000',fulfillmentMethod:'pickup',quantity:1,expectedTotal:200,acceptsTerms:true};
   const originalFetch=globalThis.fetch;
   const keys=[];
   let simulateTimeout=true;
@@ -172,7 +176,7 @@ test('the natural checkout persists one order across retries and fulfillment req
   try {
     assert.equal((await checkout(params,'https://foreign.example.test')).status,403);
     assert.equal((await checkout({...params,expectedTotal:1})).status,409);
-    assert.equal((await checkout(params)).status,503);
+    assert.equal((await checkout({...params,campaignChannel:'instagram'})).status,503);
     const retry=await checkout(params);
     assert.equal(retry.status,200);
     const {orderId,checkoutUrl}=await retry.json();
@@ -186,6 +190,7 @@ test('the natural checkout persists one order across retries and fulfillment req
     const key='orders/'+orderId+'.json';
     await store.setJSON(key,{...records.get(key),status:'paid',paymentStatus:'paid',pickupStatus:'pending_pickup'},{});
     assert.equal((await (await staff()).json()).orders[0].id,orderId);
+    assert.equal((await (await staff()).json()).orders[0].campaignChannel,'instagram');
     assert.equal((await staff({id:orderId,status:'fulfilled'})).status,409);
     assert.equal((await staff({id:orderId,status:'ready'})).status,200);
     assert.equal((await staff({id:orderId,status:'fulfilled'})).status,200);
@@ -199,7 +204,7 @@ test('the natural checkout persists one order across retries and fulfillment req
 test('signed Orders webhooks confirm only matching funds and update the order without retries overwriting it', async () => {
   ordersFixtures();
   const localId = 'BMC-LOCAL-0123ABCD';
-  let stored = {id:localId, providerOrderId, status:'pending_payment', paymentStatus:'pending', totalAmount:350, currency:'MXN'};
+  let stored = {id:localId, providerOrderId, status:'pending_payment', paymentStatus:'pending', totalAmount:200, currency:'MXN'};
   let resource = providerResource(localId, {status:'processed', status_detail:'accredited', total_paid_amount:'100.00'});
   let reads = 0;
   let concurrentEdit = false;
@@ -245,7 +250,7 @@ test('signed Orders webhooks confirm only matching funds and update the order wi
     transactions:{payments:[{status:'failed',status_detail:'rejected_by_issuer'}]}};
   assert.equal((await notification()).status,200);
   assert.equal(stored.status,'payment_failed');
-  resource = {...resource,status:'processed',status_detail:'accredited',total_paid_amount:'350.00'};
+  resource = {...resource,status:'processed',status_detail:'accredited',total_paid_amount:'200.00'};
   concurrentEdit = true;
   assert.equal((await notification()).status,503);
   concurrentEdit = false;

@@ -1,4 +1,17 @@
 (function () {
+  // Attribute a bag order only to a known link in this tab. Never store a raw URL.
+  try {
+    const query = new URLSearchParams(location.search);
+    const channel = query.get('utm_source');
+    if (query.has('utm_campaign') || query.has('utm_source')) {
+      sessionStorage.removeItem('bm-finca-channel');
+      if (query.get('utm_campaign') === 'finca200' &&
+          ['instagram', 'whatsapp', 'google_maps', 'barra'].includes(channel)) {
+        sessionStorage.setItem('bm-finca-channel', channel);
+      }
+    }
+  } catch (_) { /* Attribution is optional. */ }
+
   function addDockLink(menu, config) {
     const link = document.createElement('a');
     link.className = 'delivery-dock__item delivery-dock__item--' + config.brand;

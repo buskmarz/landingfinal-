@@ -44,7 +44,7 @@ async function createProviderOrder(order, config, idempotencyKey = randomUUID())
   const returnUrl = new URL("/nuestro-cafe/pago/", config.origin);
   returnUrl.searchParams.set("order", order.id);
   const items = [{ title: order.product.title, quantity: order.quantity, unit_price: order.unitPrice.toFixed(2) }];
-  if (order.shippingFee > 0) items.push({ title: "Entrega en Puebla", quantity: 1, unit_price: order.shippingFee.toFixed(2) });
+  if (order.shippingFee > 0) items.push({ title: order.shipping?.point ? "Envío a PuntoPost" : order.fulfillment?.method === "national" ? "Envío nacional a domicilio" : "Entrega en Puebla", quantity: 1, unit_price: order.shippingFee.toFixed(2) });
 
   const response = await fetch(endpoint, {
     method: "POST",

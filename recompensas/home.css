@@ -1,0 +1,35 @@
+/* Scoped to the Rewards entry: the rest of the café home keeps its own style. */
+.home-rewards {
+  padding:12px max(18px,4%); background:#231f20; color:white;
+  margin:0 0 24px; scroll-margin-top:100px;
+}
+.home-rewards__inner, .home-rewards__actions, .home-rewards__actions a {
+  display:flex; align-items:center; gap:14px;
+}
+.home-rewards__inner { max-width:1280px; margin-inline:auto; }
+.home-rewards img { width:clamp(92px,14%,156px); height:auto; flex:none; object-fit:contain; }
+.home-rewards .home-rewards__copy h2 { font:700 2rem/1.12 Metropolis,Arial,sans-serif; letter-spacing:0; margin:0; }
+.home-rewards .home-rewards__copy p { font:400 1rem/1.36 Metropolis,Arial,sans-serif; margin:8px 0 0; }
+.home-rewards__actions { margin-left:auto; flex:none; }
+.home-rewards__actions a {
+  gap:8px; background:transparent; color:white; border:1px solid #ffffff75; font:600 .98rem/1.25 Metropolis,Arial,sans-serif;
+  padding:12px 18px; border-radius:999px; text-decoration:none; min-height:48px; justify-content:center; text-align:center;
+}
+.home-rewards__actions a:first-child { background:#ffba00; border-color:#ffba00; color:#231f20; font-weight:700; }
+.home-rewards__actions a:focus-visible { outline:3px solid white; outline-offset:3px; }
+@media(hover:hover) {
+  .home-rewards__actions a:hover { background:#ffba00; border-color:#ffba00; color:#231f20; }
+}
+@media(max-width:1000px) {
+  .home-rewards__actions { flex-direction:column; gap:6px; align-items:stretch; }
+}
+@media(max-width:680px) {
+  .home-rewards { padding:18px 14px; }
+  .home-rewards__inner { display:grid; grid-template-columns:26% 1fr; gap:10px; }
+  .home-rewards img { width:100%; }
+  .home-rewards .home-rewards__copy h2 { font-size:1.45rem; }
+  .home-rewards .home-rewards__copy p { font-size:.92rem; margin-top:5px; }
+  .home-rewards__actions { margin:0; grid-column:1/-1; display:grid; grid-template-columns:1.1fr 1fr; }
+  .home-rewards__actions a { padding:10px 6px; font-size:.9rem; gap:4px; }
+}
+@media(max-width:359px) { .home-rewards__actions svg { display:none; } }

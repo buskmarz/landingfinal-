@@ -5,16 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Recorrido Completo - Better Mood Coffee</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"/>
   <style>
     body {
       background-color: #FFF8E7;
       font-family: 'Montserrat', sans-serif;
       color: #4B4B4B;
       margin: 0;
-      padding: 2rem 1rem;
+      padding: 0;
       text-align: center;
     }
+    body > section { padding: 0 1rem; }
     .viaje-better-mood {
       max-width: 800px;
       margin: auto;
@@ -58,8 +58,18 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     }
   </style>
-</head>
-<body>
+  <link rel="icon" href="/assets/brand-2027/icon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
+    <link rel="stylesheet" href="/assets/brand-2027/site.css" />
+  </head>
+<body class="journey">
+    <header class="journey-nav">
+      <a href="/"><img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="118" height="51"></a>
+      <button id="toggle-music" type="button" aria-label="Reproducir música">
+        <svg width="22" height="22" aria-hidden="true"><use id="music-icon" href="/assets/brand-2027/recorrido.svg#volume-x"/></svg>
+      </button>
+    </header>
+  <h1>Del origen a tu taza</h1>
   <section class="viaje-better-mood">
     <div class="paso">
       <div class="numero-paso">1</div>
@@ -117,31 +127,9 @@
       <p>Droppy saborea el resultado de todo el viaje.</p>
     </div>
   </section>
-</audio>
-
-<audio id="audio-recorrido" autoplay loop>
-  <source src="/assets/landing-lavado/musica-recorrido.mp3" type="audio/mpeg">
-  Tu navegador no soporta audio HTML5.
-</audio>
-
-<script>
-  window.addEventListener('load', function() {
-    const audio = document.getElementById('audio-recorrido');
-    const playMusic = localStorage.getItem('iniciarMusicaRecorrido') === 'true';
-
-    if (playMusic) {
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          document.body.addEventListener('click', () => {
-            audio.play();
-          }, { once: true });
-        });
-      }
-      localStorage.removeItem('iniciarMusicaRecorrido');
-    }
-  });
-</script>
+  <audio id="bg-music" preload="none" loop>
+    <source src="/assets/landing-lavado/musica-recorrido.mp3" type="audio/mpeg">
+  </audio>
 
   <section class="section text-center" style="margin-top: 3rem;">
     <h2 style="font-size: 1.8rem; color: #000;">Gracias por acompañarnos</h2>
@@ -155,44 +143,6 @@
     © 2025 Better Mood Coffee. Todos los derechos reservados.
   </footer>
 
-  <button id="toggle-audio" style="
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    background-color: #FFD74B;
-    border: none;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    cursor: pointer;
-    z-index: 1000;
-  ">
-    <span id="audio-icon" style="font-size: 24px;">🔊</span>
-  </button>
-
-  <script>
-    const audioBtn = document.getElementById('toggle-audio');
-    const audioIcon = document.getElementById('audio-icon');
-    const audio = document.getElementById('audio-recorrido');
-
-    function updateIcon() {
-      audioIcon.textContent = audio.paused ? '🔇' : '🔊';
-    }
-
-    audioBtn.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play();
-      } else {
-        audio.pause();
-      }
-      updateIcon();
-    });
-
-    updateIcon();
-  </script>
+  <script src="sonido.js"></script>
 </body>
 </html>

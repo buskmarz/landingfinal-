@@ -32,6 +32,16 @@ async function checkOrder() {
     const info = data.order;
     if (info.paymentStatus === 'paid' || info.status === 'paid') {
       releaseDraft(info.id);
+      if (info.fulfillment?.method === 'national') {
+        const progress = info.pickupStatus === 'fulfilled' ? 'Pedido entregado.' :
+          info.pickupStatus === 'ready' ? 'Tu café está en camino.' : 'Pago confirmado. Estamos preparando tu envío.';
+        const guide = info.tracking ? ' Rastreo con ' + info.tracking.carrier + ' · ' + info.tracking.numbers.join(', ') + '.' : '';
+        const point = info.pickupPoint;
+        const instructions = point && info.pickupStatus !== 'fulfilled'
+          ? ' Recoge en ' + point.name + ' · ' + point.address + '. Espera el aviso de PuntoPost y presenta el QR que recibirás por correo.' : '';
+        render(progress + instructions + guide + ' Folio ' + info.id + '.', 'success');
+        return;
+      }
       const message = info.pickupStatus === 'fulfilled' ? 'Pedido entregado.' : info.pickupStatus === 'ready'
         ? (info.fulfillment?.method === 'delivery' ? 'Tu pedido está listo para envío.' : 'Tu café está listo para recoger en Better Mood La Paz.')
         : 'Pago confirmado. Recibimos tu pedido.';

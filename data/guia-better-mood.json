@@ -7,6 +7,19 @@
     "link": "Ver ubicación y horario"
   },
   {
+    "topic": "Café en bolsa",
+    "question": "¿Cuánto cuesta la bolsa de café?",
+    "text": "El café natural de Finca Santa Cruz viene de La Concordia, Chiapas. Tiene notas de frutos rojos, miel y nibs de cacao. Consulta el precio y la disponibilidad en la ficha.",
+    "href": "/nuestro-cafe/",
+    "link": "Ver Finca Santa Cruz",
+    "aliases": [
+      "finca santa cruz", "cafe finca santa cruz", "venden cafe en bolsa",
+      "quiero comprar cafe", "quiero comprar una bolsa", "cuanto cuesta la bolsa",
+      "precio de la bolsa", "precio de la bolsa de cafe", "cuanto cuesta el cafe en bolsa",
+      "cuanto cuesta la bolsa de finca santa cruz", "como compro cafe en bolsa"
+    ]
+  },
+  {
     "topic": "Adaptógenos",
     "question": "¿Qué bebidas tienen adaptógenos?",
     "text": "Prueba el Cappuccino Focus con melena de león, el Enrgy Flat con cordyceps o el Latte Calm con lavanda y ashwagandha. Puedes confirmar los ingredientes en barra.",
@@ -83,8 +96,8 @@
     "topic": "Talleres",
     "question": "¿Cuándo hay talleres?",
     "text": "Por ahora no hay talleres programados. Puedes practicar métodos de preparación a tu ritmo en Coffee Lab.",
-    "href": "/talleres-de-cafe-puebla/",
-    "link": "Consultar talleres",
+    "href": "/coffee-lab/",
+    "link": "Abrir Coffee Lab",
     "aliases": [
       "hay talleres",
       "tienen talleres"

@@ -26,7 +26,18 @@ function remember(input, reply) {
 async function ask(input, selected) {
   if (busy || !input.trim()) return;
   question.value = input;
-  const local = selected || fromSite(input, topics, items);
+  let local = selected || fromSite(input, topics, items);
+  if (local?.href === '/nuestro-cafe/') {
+    const price = document.querySelector('.roast [data-natural-price]')?.textContent;
+    if (price) {
+      const weight = document.querySelector('.roast [data-natural-weight]').textContent;
+      const shipping = document.querySelector('.roast [data-natural-shipping]').textContent;
+      local = {
+        text: 'Finca Santa Cruz · ' + weight + ' por ' + price + '.\n' + shipping + '.',
+        href: '/nuestro-cafe/comprar/', link: 'Comprar bolsa',
+      };
+    }
+  }
   if (local) {
     display(local.text, local);
     remember(input, local.text);
@@ -74,9 +85,12 @@ form.addEventListener('submit', event => {
 
 async function start() {
   const [facts, catalog] = await Promise.allSettled([readJSON('/data/guia-better-mood.json'), readJSON('/menu/catalog.json')]);
-  if (catalog.status === 'fulfilled') items = catalog.value.items;
+  if (catalog.status === 'fulfilled') {
+    items = catalog.value.items;
+    document.dispatchEvent(new CustomEvent('menu-catalog', {detail: items}));
+  }
   if (facts.status === 'fulfilled') topics = facts.value;
-  for (const topic of topics.slice(0, 5)) {
+  for (const topic of topics.slice(0, 6)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = topic.topic;

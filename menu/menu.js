@@ -1,7 +1,36 @@
 (() => {
   'use strict';
   const root = document.querySelector('.menu-app');
-  if (!root) return;
+  if (!root) {
+    // Cholula is a read-only menu. Keep the category rail in sync without loading the POS.
+    const rail = document.querySelector('[data-menu-index] .menu-index__track');
+    if (!rail) return;
+    const links = [...rail.querySelectorAll('[data-menu-link]')];
+    const groups = links.map(link => document.getElementById(link.hash.slice(1)));
+    let current, scheduled = false;
+    function updateCategory() {
+      scheduled = false;
+      const edge = rail.getBoundingClientRect().bottom + 32;
+      const index = Math.max(0, groups.findLastIndex(group => group && group.getBoundingClientRect().top <= edge));
+      if (current === index) return;
+      current = index;
+      links.forEach((link, i) => {
+        link.classList.toggle('is-active', i === current);
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      const active = links[current];
+      rail.scrollLeft += active.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - active.offsetWidth) / 2;
+    }
+    function schedule() {
+      if (!scheduled) requestAnimationFrame(updateCategory);
+      scheduled = true;
+    }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    schedule();
+    return;
+  }
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const money = (number, minimumFractionDigits = 0) => '$' + Number(number).toLocaleString('es-MX', {minimumFractionDigits, maximumFractionDigits: 2});
@@ -14,6 +43,23 @@
   const dishDialog = $('#dish-dialog');
   const cartDialog = $('#cart-dialog');
   const items = dishes.map(el => ({el, id: el.dataset.id, category: el.dataset.category, price: Number(el.dataset.price), name: el.querySelector('h3').textContent, size: el.querySelector('.dish-size').textContent, description: el.querySelector('.dish-description').textContent, haystack: normalize(el.textContent)}));
+  // Each row of carta.svg is a 64 × 64 illustration. Group related recipes.
+  const illustrations = [
+    'espresso-doble', 'americano', 'brewed-coffee', 'cortado', 'flat-white enrgy-flat',
+    'cappuccino cappuccino-focus', 'latte chai golden-milk golden-peace latte-calm latte-energy-boost leche-de-avena-shot-de-leche',
+    'cold-brew cold-boost', 'espresso-tonic cold-brew-tonic tonic-flow kombucha te-tisana',
+    'matcha matcha-focus-flow', 'mocca cacao', 'taro', 'cold-berry-days', 'chilaquiles munchie-chips',
+    'molletes avo-toast el-iberico golden club-sandwich roast-beef el-vasco smoked-turkey',
+    'waffles-frutos-rojos', 'cheesecake pasteles panque-de-temporada', 'brownie enjambre trufas tortuga-de-chocolate',
+    'croissant-de-nutella affogato', 'adaptogenos', 'cbd-drops frio-jarabe-natural',
+  ];
+  const artwork = new Map(illustrations.flatMap((group, index) =>
+    group.split(' ').map(id => [id, index * 100 / (illustrations.length - 1) + '%'])));
+  items.forEach(item => {
+    item.el.style.setProperty('--art', artwork.get(item.id) || '25%');
+    const size = item.el.querySelector('.dish-size');
+    if (size.textContent === labels[item.category]) size.hidden = true;
+  });
   const byWebId = new Map(items.map(item => [item.id, item]));
   const tastes = {clasico: ['cortado', 'flat-white', 'cappuccino', 'latte'], frio: ['cold-brew', 'cold-brew-tonic', 'espresso-tonic', 'kombucha'], dulce: ['affogato', 'croissant-de-nutella', 'waffles-frutos-rojos', 'brownie', 'enjambre', 'trufas'], comer: ['chilaquiles', 'molletes', 'avo-toast', 'el-iberico', 'golden', 'club-sandwich']};
   const STORAGE_KEY = 'bm-table-cart-v1';
@@ -93,26 +139,60 @@
     items.forEach(item => {
       const visible = (query ? query.split(/\s+/).every(word => item.haystack.includes(word)) : category === 'all' || item.category === category) && (!taste || tastes[taste].includes(item.id)) && (!budget || item.price <= 75);
       item.el.hidden = !visible;
-      item.el.classList.toggle('in-cart', cart.some(line => line.webId === item.id));
+      const units = cart.reduce((n,line) => n + (line.webId === item.id ? line.quantity : 0), 0);
+      item.el.classList.toggle('in-cart', units > 0);
+      const detail = item.el.querySelector('[data-detail]');
+      detail.querySelector('span').textContent = units || '+';
+      detail.setAttribute('aria-label', 'Ver detalle de ' + item.name + (units ? ', en tu pedido: ' + units : ''));
       if (visible) count++;
     });
     sections.forEach(section => { section.hidden = !section.querySelector('.dish:not([hidden])'); });
-    categories.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === category && !query && !taste)));
+    categories.forEach(button => {
+      const selected = button.dataset.categoryFilter === category && !query && !taste;
+      if (selected && button.getAttribute('aria-pressed') !== 'true') {
+        const rail = button.parentElement;
+        rail.scrollLeft = button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2;
+      }
+      button.setAttribute('aria-pressed', String(selected));
+    });
     $$('[data-taste]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.taste === taste)));
     $('#budget-filter').setAttribute('aria-pressed', String(budget));
     $('#clear-filters').hidden = !query && !taste && !budget && category === 'all';
     $('.empty-state').hidden = count > 0;
-    $('#result-count').textContent = count + (count === 1 ? ' opción' : ' opciones') + (taste ? ' para tu antojo' : query ? ' en toda la carta' : category !== 'all' ? ' · ' + labels[category] : ' para elegir');
+    $('#result-count').textContent = count + (count === 1 ? ' opción' : ' opciones') + (taste ? ' para tu antojo' : query ? ' en toda la carta' : '');
   }
   function rememberCategory() { const url = new URL(location.href); url.hash = category === 'all' ? 'catalogo' : category; url.searchParams.delete('producto'); history.replaceState(null, '', url); }
   function resetFilters() { category = 'all'; taste = ''; budget = false; search.value = ''; rememberCategory(); renderMenu(); }
-  categories.forEach(button => button.addEventListener('click', () => { category = button.dataset.categoryFilter; taste = ''; search.value = ''; rememberCategory(); renderMenu(); track('menu_category_select', 'menu-' + category); }));
+  categories.forEach(button => button.addEventListener('click', () => {
+    const passedSearch = search.getBoundingClientRect().bottom <= $('.app-header').getBoundingClientRect().bottom;
+    category = button.dataset.categoryFilter;
+    taste = '';
+    search.value = '';
+    rememberCategory();
+    renderMenu();
+    if (passedSearch) $('#catalogo').scrollIntoView({ behavior: 'instant', block: 'start' });
+    track('menu_category_select', 'menu-' + category);
+  }));
   search.addEventListener('input', () => { category = 'all'; taste = ''; renderMenu(); });
   $('#budget-filter').addEventListener('click', () => { budget = !budget; renderMenu(); });
   $('#clear-filters').addEventListener('click', resetFilters);
   $('#empty-reset').addEventListener('click', () => { resetFilters(); search.focus(); });
   $('.pick-toggle').addEventListener('click', () => { const picker = $('#taste-picker'); picker.hidden = !picker.hidden; $('.pick-toggle').setAttribute('aria-expanded', String(!picker.hidden)); });
-  $$('[data-taste]').forEach(button => button.addEventListener('click', () => { taste = button.dataset.taste; category = 'all'; search.value = ''; budget = false; renderMenu(); track('menu_taste_select', 'taste-' + taste); $('.category-nav').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }));
+  $$('[data-taste]').forEach(button => button.addEventListener('click', () => {
+    $('#taste-picker').hidden = true;
+    $('.pick-toggle').setAttribute('aria-expanded', 'false');
+    $('.pick-toggle').focus({preventScroll:true});
+    taste = button.dataset.taste;
+    category = 'all';
+    search.value = '';
+    budget = false;
+    rememberCategory();
+    renderMenu();
+    track('menu_taste_select', 'taste-' + taste);
+    $('.category-nav').scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start',
+    });
+  }));
 
   function catalogOption(productId) { for (const group of posCatalog.values()) { const item = group.find(option => option.productId === productId); if (item) return item; } return null; }
   function selectedSource() { return (posCatalog.get(activeDish?.id) || []).find(option => option.productId === sourceChoice) || null; }
@@ -135,6 +215,16 @@
     return true;
   }
   function detailPrice() { return selectedPrice(selectedSource(), variantChoice, [...modifierChoices], activeDish?.price || 0); }
+  function availabilityMessage(hasOptions, canChoose) {
+    if (pending) return 'Tienes un envío por confirmar. Reinténtalo desde tu pedido antes de agregar algo más.';
+    if (catalogLoaded && !hasOptions) return 'Consulta en barra. No disponible para pedir en línea.';
+    if (catalogLoaded && !canChoose) return 'Elige las opciones de tu bebida o alimento para continuar.';
+    if (!sessionResolved) return 'Elige la cantidad y revisa tu pedido.';
+    if (tableEntry) return 'Revisa el acceso de tu mesa en el menú.';
+    if (orderForPickup()) return pickup.open ? 'Para recoger en Better Mood UPAEP.' : 'Por ahora no recibimos pedidos para recoger.';
+    if (activeSession()) return 'Se agregará al pedido de ' + session.tableLabel + '.';
+    return 'Para pedir en mesa, escanea tu acceso.';
+  }
   function updateDetail() {
     if (!activeDish) return;
     const options = posCatalog.get(activeDish.id) || [];
@@ -146,7 +236,7 @@
     $('#dish-minus').disabled = detailQuantity <= 1 || !!pending;
     $('#dish-plus').disabled = detailQuantity >= 6 || !!pending;
     $('#add-to-cart').disabled = !canChoose || !!pending || sending || (catalogLoaded && !options.length);
-    $('#dialog-availability').textContent = pending ? 'Tienes un envío por confirmar. Reinténtalo desde tu pedido antes de agregar algo más.' : catalogLoaded && !options.length ? 'Disponible para consultar en barra. Por ahora no se envía desde la mesa.' : catalogLoaded && !canChoose ? 'Elige las opciones de tu bebida o alimento para continuar.' : session ? 'Se agregará al pedido de ' + session.tableLabel + '.' : 'Arma tu selección. Para enviarla, abre el acceso de tu mesa.';
+    $('#dialog-availability').textContent = availabilityMessage(options.length > 0, canChoose);
   }
   function selectControl(label, id, options, onChange) {
     const wrap = document.createElement('div'); wrap.className = 'modifier-fieldset';
@@ -187,6 +277,7 @@
     activeDish = item; detailQuantity = 1; sourceChoice = ''; variantChoice = ''; modifierChoices.clear();
     const options = posCatalog.get(item.id) || [];
     if (options.length === 1) sourceChoice = options[0].productId;
+    dishDialog.style.setProperty('--art', item.el.style.getPropertyValue('--art'));
     $('#dialog-category').textContent = labels[item.category]; $('#dialog-name').textContent = item.name;
     $('#dialog-size').textContent = item.size; $('#dialog-description').textContent = item.description;
     $('#dish-notes').value = ''; $('#share-status').textContent = ''; renderChoices(); updateDetail(); showModal(dishDialog, opener); track('menu_item_view', item.id);
@@ -237,14 +328,19 @@
   function lineAvailable(line) { const source = catalogOption(line.productId); return !!source && validChoices(source, line.variantId, line.modifierIds || []); }
   function cartReady() { return activeSession() && catalogLoaded && cart.length > 0 && cart.length <= 12 && cartTotal() <= 3000 && cart.every(lineAvailable); }
   function setCartStatus(message) { $('#cart-status').textContent = message; }
+  const bag = $('#menu-bag');
+  let sessionResolved = false;
   function renderSession() {
     const active = activeSession();
     const collect = orderForPickup();
     $('#table-context').classList.toggle('is-active', active);
+    // A bag is a separate purchase. Keep table and payment sessions focused on their own order.
+    if (bag) bag.hidden = !sessionResolved || Boolean(tableEntry || session || pending || paymentReference || pickupReference);
+    $('#table-context').classList.toggle('is-pickup', Boolean(collect && pickup.open && !tableEntry));
     $('#table-context-text').textContent = tableEntry ? 'Comprobando el acceso de tu mesa…' :
-      collect ? 'Pide para recoger en Better Mood UPAEP.' : active ? session.tableLabel + ' · Tu acceso está listo para pedir.' : 'Arma tu pedido desde el menú.';
-    $('#table-help').hidden = active;
-    $('#table-help').textContent = tableEntry ? 'Reintentar acceso' : collect ? 'Para recoger' : 'Cómo pedir en mesa';
+      collect ? (pickup.open ? 'Recoge en 13 Poniente 2302/F, La Paz.' : 'Recolección no disponible por ahora.') : active ? session.tableLabel + ' · Tu acceso está listo para pedir.' : 'Arma tu pedido desde el menú.';
+    $('#table-help').hidden = active || (collect && !tableEntry);
+    $('#table-help').textContent = tableEntry ? 'Reintentar acceso' : 'Cómo pedir en mesa';
     $('#cart-table-label').textContent = collect ? 'Para recoger · UPAEP' : active ? session.tableLabel + ' · UPAEP' : 'UPAEP';
     $('#cart-session-help').hidden = active || collect || Boolean(pickupReference);
     renderCart();
@@ -523,7 +619,12 @@
     } catch (error) {
       if ([401, 403, 410].includes(error.status)) { const wasAtTable = !!session; session = null; bill = null; tableEntry = ''; clearTimeout(pollTimer); if (handshake || wasAtTable && cartDialog.open && !returningFromPayment && !pickupReference) setCartStatus(pending ? 'El acceso terminó y el envío anterior sigue sin confirmarse. Consulta al equipo antes de volver a pedir.' : 'Este acceso ya no está activo. Pide al equipo el acceso de tu mesa.'); }
       else { if (handshake) setCartStatus('No pudimos abrir tu mesa. Reintenta cuando tengas conexión.'); if (session) pollTimer = setTimeout(() => refreshSession(), 12000); }
-    } finally { sessionChecking = false; renderSession(); }
+    } finally {
+      sessionChecking = false;
+      sessionResolved = true;
+      renderSession();
+      if (dishDialog.open) updateDetail();
+    }
   }
   function publicError(status) {
     if ([401, 403, 410].includes(status)) return 'Tu acceso de mesa terminó. Pide al equipo que abra un nuevo acceso.';
@@ -561,7 +662,12 @@
     const fragment = new URLSearchParams(location.hash.slice(1));
     const entry = fragment.get('mesa');
     if (entry) { tableEntry = entry; history.replaceState(null, '', location.pathname + location.search); refreshSession(true); return; }
-    const hash = location.hash.slice(1); if (labels[hash]) { category = hash; taste = ''; search.value = ''; budget = false; } renderMenu();
+    const hash = location.hash.slice(1);
+    if (labels[hash] || hash === 'catalogo') {
+      category = hash === 'catalogo' ? 'all' : hash;
+      taste = ''; search.value = ''; budget = false;
+    }
+    renderMenu();
   }
   $$('[data-event]').forEach(link => link.addEventListener('click', () => track(link.dataset.event, link.dataset.cta)));
   $('.menu-tools').hidden = false; root.classList.add('app-ready'); document.documentElement.classList.add('menu-enhanced');

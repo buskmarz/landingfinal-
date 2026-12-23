@@ -1,61 +1,196 @@
-.natural-checkout__fields {
-  display: grid;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  gap: 16px;
-}
-
-#buy-coffee-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-
-.natural-order {
-  max-width: 640px;
-  padding-block: clamp(24px, 5vw, 48px);
-}
-
-.natural-order__intro {
-  margin-bottom: 18px;
-}
-
-.natural-order__intro > a {
-  display: inline-flex;
+/* Pedido y confirmación */
+.coffee-shop { color: var(--roast-brown); background: #fcf8ef; }
+.shop-header {
+  padding: 10px var(--roast-gutter);
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  color: #524b45;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: .88rem;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
-.natural-order__intro h1 { margin: 6px 0 8px; }
-.natural-order__intro p { margin: 0; }
-.natural-checkout { padding: clamp(16px, 4vw, 28px); border-radius: 20px; }
-.natural-checkout__fields[hidden], .natural-checkout__delivery-fee[hidden] { display: none; }
-.natural-checkout__selection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.natural-checkout :is(input, select) { font-size: 16px; min-width: 0; }
-.natural-checkout select { min-height: 44px; padding-inline: 9px; }
-.natural-checkout .coffee-checkout__check { font-weight: 550; }
-.natural-checkout__delivery-fee { margin: -8px 0 0; color: #524b45; font-size: .85rem; }
-.natural-checkout .coffee-checkout__total { color: #231f20; background: #f5ebd7; }
-.natural-checkout .coffee-checkout__total strong { color: inherit; }
-.natural-checkout [type="submit"] { width: 100%; }
-.natural-checkout [role="status"]:empty { display: none; }
-
-@media (max-width: 420px) {
-  .natural-checkout__selection { grid-template-columns: minmax(0, 1fr); }
+.shop-header .brand img { width: 73px; }
+.shop-header nav { display: flex; gap: 24px; align-items: center; }
+.shop-header nav a { font-size: .9rem; text-decoration: none; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.shop-header .button { box-shadow: none; padding-inline: 19px; }
+.shop-header nav a:hover { color: #805133; }
+.natural-order {
+  width: min(1100px, 90%);
+  margin: clamp(30px, 4.5vw, 72px) auto;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+}
+.natural-order__intro img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+.natural-order__intro .roast-kicker { color: #824420; }
+.coffee-shop h1 { font: 400 clamp(2.25rem, 4.5vw, 3.7rem)/1.05 var(--roast-type); margin: 10px 0 15px; letter-spacing: -.045em; }
+.coffee-shop .natural-checkout, .coffee-return__card {
+  background: #fffefa;
+  padding: clamp(22px, 2.6vw, 38px);
+  border: 1px solid #e8ded1;
+  border-radius: 24px;
+}
+.coffee-shop .natural-checkout h2 { font-size: 1.65rem; letter-spacing: -.035em; margin-bottom: 18px; }
+.coffee-shop .natural-checkout fieldset { min-width: 0; border: 0; padding: 0; margin: 0; display: grid; gap: 18px; }
+.coffee-shop .natural-checkout [hidden], .coffee-shop .natural-checkout [role="status"]:empty { display: none; }
+.coffee-shop .natural-checkout label { font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.order-quantity, .order-total { display: flex; align-items: center; justify-content: space-between; }
+.coffee-shop .natural-checkout select, .order-row input {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #bdb3a8;
+  background: white;
+  border-radius: 12px;
+  font: 400 16px/1.4 "Metropolis", sans-serif;
+  color: inherit;
+}
+.coffee-shop .natural-checkout select { width: 135px; height: 46px; cursor: pointer; -webkit-appearance: menulist-button; }
+.coffee-shop .natural-checkout :is(input,select):focus-visible { outline: 2px solid #82502c; outline-offset: 2px; }
+.coffee-shop .natural-checkout .order-method, .order-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.order-method label { position: relative; }
+.order-method input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.order-method span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 50px;
+  padding: 9px 8px;
+  font-size: .83rem;
+  line-height: 1.3;
+  text-align: center;
+  border: 1px solid #c1b6aa;
+  border-radius: 14px;
+}
+.order-method b { font-weight: 600; }
+.order-method input:checked + span { background: var(--roast-brown); color: var(--paper); border-color: transparent; }
+.order-method input:focus-visible + span { outline: 2px solid #82502c; outline-offset: 3px; }
+.coffee-shop .natural-checkout [data-pickup-address] { font-size: .84rem; line-height: 1.5; margin-top: -8px; color: #63574a; text-wrap: balance; }
+.coffee-shop .order-row label { flex-direction: column; align-items: stretch; }
+.coffee-shop .natural-checkout .order-confirm { font-size: .85rem; font-weight: 400; min-height: 44px; }
+.order-confirm input { margin: 0; width: 20px; height: 20px; accent-color: var(--roast-brown); }
+.order-payment { display: grid; gap: 18px; }
+.order-total { border-top: 1px solid var(--line); padding-top: 18px; }
+.order-total strong { font-size: 1.4rem; }
+.coffee-shop .natural-checkout .button { width: 100%; box-shadow: none; font-size: 1rem; font-weight: 600; min-height: 52px; }
+.coffee-shop button:disabled { opacity: .65; cursor: wait; }
+.coffee-shop [role="status"] { margin-block: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.coffee-shop [data-tone="error"] { color: #9a281a; }
+.coffee-shop [data-tone="success"] { color: #135436; }
+.coffee-return { margin: 7vh auto; width: min(90%, 690px); }
+.coffee-return__card .eyebrow { color: #824420; }
+@media (max-width: 970px) {
+  .natural-order { grid-template-columns: 1fr 1.12fr; }
+  .order-method span { font-size: .78rem; }
+}
+@media (max-width: 760px) {
+  .shop-header { padding: 8px 5%; }
+  .shop-header .brand img { width: 60px; }
+  .shop-header nav { gap: 13px; }
+  .shop-header nav a { font-size: .8rem; }
+  .shop-header .button { padding-inline: 13px; }
+  .natural-order { display: block; margin: 22px auto; width: min(90%, 540px); }
+  .natural-order__intro { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .natural-order__intro img { width: 30%; aspect-ratio: 1; border-radius: 16px; margin: 0; }
+  .natural-order__intro .roast-kicker { font-size: .64rem; }
+  .natural-order__intro .roast-kicker::before { display: none; }
+  .natural-order__intro h1 { font-size: clamp(1.45rem, 6.95vw, 2.45rem); margin: 6px 0; }
+  .natural-order__intro .roast-price { gap: 7px; font-size: .78rem; flex-wrap: wrap; min-height: 0; }
+  .natural-order__intro .roast-price strong { font-size: .9rem; }
+  .natural-order__intro .roast-price strong + span { padding-left: 7px; }
+  .coffee-shop .natural-checkout { border: none; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 22px 0; }
+  .coffee-shop .natural-checkout h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  .coffee-shop .natural-checkout fieldset { gap: 14px; }
+  .coffee-shop .natural-checkout .order-method, .order-row { gap: 9px; }
+  .order-method span { padding: 8px 4px; }
+}
+@media (max-width: 360px) {
+  .natural-order__intro img { width: 26%; }
+  .natural-order__intro .roast-price { font-size: .73rem; }
+  .natural-order__intro .roast-price strong { font-size: .8rem; }
+  .order-method span { font-size: .75rem; }
 }
 
-@media (min-width: 360px) and (max-width: 420px) {
-  .natural-checkout__selection--fulfillment { grid-template-columns: minmax(88px, .45fr) minmax(0, 1fr); }
-}
-
+/* Acceso del equipo */
 .staff-coffee { max-width: 680px; padding-block: clamp(22px, 6vw, 64px); }
 .staff-coffee h1 { margin-block: 10px 18px; }
-.staff-coffee .natural-checkout { margin-block: 14px; }
+.staff-coffee .natural-checkout { padding: clamp(16px, 4vw, 28px); border-radius: 20px; margin-block: 14px; }
+.staff-coffee .natural-checkout input { font-size: 16px; min-width: 0; }
+.staff-coffee .natural-checkout [type="submit"] { width: 100%; }
 .staff-coffee .natural-checkout p { margin-block: 6px; }
 .staff-coffee [hidden] { display: none; }
+
+/* Envíos nacionales */
+[data-national-option], [data-delivery-fields] label:has(+ [hidden]) { grid-column: 1 / -1; }
+.coffee-shop .natural-checkout [data-recipient] { grid-template-columns: minmax(0,1fr); }
+.coffee-shop .natural-checkout .order-help, [data-rate] { font-size: .84rem; line-height: 1.5; margin: 0; }
+.order-help a { color: #79411b; font-weight: 700; text-decoration: none; }
+[data-rate]:not(:empty) { background: #f7efdf; padding: 12px 14px; border-radius: 14px; }
+.coffee-shop .natural-checkout :disabled.button { cursor: not-allowed; opacity: .58; }
+.coffee-shop .order-row label { min-width: 0; }
+.coffee-shop .order-row input { min-width: 0; }
+@media (max-width: 380px) {
+  .coffee-shop .natural-checkout [data-national-fields] .order-row { grid-template-columns: minmax(0,1fr); }
+}
+.coffee-shop .natural-checkout .postal-fields { grid-template-columns: minmax(110px, .72fr) minmax(0,1.3fr); }
+.coffee-shop .postal-fields :is([data-region],[data-manual]) { grid-column: 1 / -1; }
+.coffee-shop .postal-fields [data-region] { font-size: .85rem; color: #604935; margin: 0; }
+.coffee-shop .natural-checkout :is(.postal-fields,[data-points]) select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.coffee-shop .natural-checkout [data-points] label { display: grid; grid-template-columns: minmax(0,1fr); }
+[data-points], [data-options], .postal-fields, .order-row { min-width: 0; }
+[data-point-address] { font-weight: 600; margin: 10px 0; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+[data-point-address]:empty { display: none; }
+.coffee-shop .natural-checkout [data-options] { gap: 9px; }
+.coffee-shop .natural-checkout [data-options] label {
+  display:grid; grid-template-columns: 18px minmax(0,1fr) auto; padding: 14px 11px; gap: 10px;
+  border: 1px solid #d6cabb; border-radius: 16px; line-height: 1.35; cursor: pointer; transition: none;
+}
+[data-options] input { accent-color: var(--roast-brown); width: 17px; height: 17px; margin:0; }
+[data-options] small { display:block; font-size: .78rem; font-weight:400; margin-top:3px; }
+.coffee-shop .natural-checkout [data-options] label.is-selected { background: #fff6d8; border-color: #886519; }
+.coffee-shop .natural-checkout [data-options] label[hidden] { display: none; }
+@media(max-width:355px) {
+  .coffee-shop .natural-checkout .postal-fields { grid-template-columns: minmax(0,1fr); }
+}
+.coffee-shop .natural-checkout label[hidden] { display: none; }
+/* WebKit includes the native select's longest option in the page scroll area. */
+.coffee-shop .natural-checkout :is([data-points], [data-colonies]) { overflow: clip; padding: 4px; margin: -4px; }
+
+/* Bolsa en móvil. Mantener a la vista las tres opciones y el importe. */
+@media (max-width: 760px) {
+  .natural-order { width: min(92%, 540px); margin: 12px auto max(14px, env(safe-area-inset-bottom)); }
+  .natural-order__intro { gap: 12px; margin-bottom: 12px; }
+  .natural-order__intro img { width: clamp(70px, 22vw, 96px); }
+  .natural-order .natural-checkout { padding: 8px 0 0; }
+  .natural-order .natural-checkout h2 { font-size: 1.22rem; margin: 0; padding-block: 11px; }
+  .natural-order .natural-checkout [data-order-fields]:not([hidden]) { gap: 10px; }
+  .natural-order .order-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .natural-order .order-quantity { min-height: 44px; margin-left: auto; }
+  .natural-order .order-quantity span { font-size: .8rem; }
+  .natural-order .order-method b { flex-basis: 100%; }
+  .natural-order .order-quantity select { width: 125px; height: 44px; min-height: 44px; }
+  .natural-order .order-method:not([hidden]) { gap: 6px; }
+  .natural-order .order-method:has([data-national-option]:not([hidden])) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .natural-order [data-national-option] { grid-column: auto; }
+  .natural-order .order-method span { font-size: .81rem; padding: 6px 4px; gap: 0 4px; text-wrap: balance; }
+  .natural-order .natural-checkout [data-pickup-address] { margin: 0; }
+  .natural-order .order-row label { gap: 5px; }
+  .natural-order .natural-checkout [data-national-fields] { gap: 10px; }
+  .natural-order [data-rate]:empty { display: none; }
+  .natural-order .order-payment { grid-template-columns: minmax(0,1fr) minmax(0,1.55fr); align-items: center; border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; }
+  .natural-order .order-total { border: 0; padding: 0; flex-direction: column; align-items: start; gap: 3px; font-size: .83rem; }
+  .natural-order .order-total strong { font-size: clamp(.92rem,4.2vw,1.15rem); overflow-wrap: anywhere; }
+  .natural-order .order-payment .button { padding-inline: 6px; font-size: .92rem; }
+}
+@media (max-width: 354px) {
+  .natural-order .order-quantity { width: 100%; }
+}

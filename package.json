@@ -16,8 +16,9 @@
   },
   "dependencies": {
     "@netlify/blobs": "*",
-    "playwright": "^1.58.2",
-    "@netlify/database": "2.0.1"
+    "@netlify/database": "2.0.1",
+    "mx-codigos-postales": "2.0.0",
+    "playwright": "^1.58.2"
   },
   "devDependencies": {
     "@netlify/database-dev": "1.0.1",

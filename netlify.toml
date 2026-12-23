@@ -299,19 +299,19 @@
 
 [[redirects]]
   from = "/favicon.ico"
-  to = "/assets/logo-better-mood.png"
+  to = "/assets/brand-2027/icon-32.png"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apple-touch-icon.png"
-  to = "/assets/home/bettermood-logo-180.png"
+  to = "/assets/brand-2027/icon-180.png"
   status = 200
   force = true
 
 [[redirects]]
   from = "/apple-touch-icon-precomposed.png"
-  to = "/assets/home/bettermood-logo-180.png"
+  to = "/assets/brand-2027/icon-180.png"
   status = 200
   force = true
 

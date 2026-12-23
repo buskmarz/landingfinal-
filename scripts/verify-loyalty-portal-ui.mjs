@@ -28,7 +28,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
           return route.fulfill({json:{ok:true,installUrl:'https://bmood.test/should-not-open',customer:{customer:{name:'Private stale customer'},profile:{availableCashbackBalance:999},wallet:{passes:[]}}}});
         }
         if(url.pathname.includes('loyalty-enrollment-auth'))return route.fulfill({json:{emailVerificationRequired:false}});
-        if(url.pathname.includes('recompensas-consulta'))return route.fulfill({json:{ok:true,token:'isolated-session',customer:{customer:{name:'Cliente de prueba',phoneMasked:'******00'},profile:{loyaltyProgram:hybrid?'hybrid':'cashback',availableCashbackBalance:'500.00',pendingCashbackBalance:'25.00',cashbackLevelLabel:'Bronce',cashbackPct:hybrid?'5.00':'3.00',currentProgressVisits:5,visitsPerReward:6,availableRewardsCount:2,amountToNextTier:100,nextTierLabel:'Plata'},movements:[],wallet:[]}}});
+        if(url.pathname.includes('recompensas-consulta'))return route.fulfill({json:{ok:true,token:'isolated-session',customer:{customer:{name:'Cliente de prueba',phoneMasked:'******00'},profile:{loyaltyProgram:hybrid?'hybrid':'cashback',availableCashbackBalance:'500.00',pendingCashbackBalance:'25.00',cashbackLevelLabel:'Bronce',cashbackPct:hybrid?'5.00':'3.00',currentProgressVisits:5,visitsPerReward:6,availableRewardsCount:2,amountToNextTier:100,nextTierLabel:'Plata'},movements:[],wallet:{availability:{apple:true,google:true}}}}});
         if(url.hostname!=='bmood.test')return route.fulfill({status:204,body:''});
         const relative=decodeURIComponent(url.pathname.endsWith('/')?`${url.pathname}index.html`:url.pathname);
         const file=resolve(root,`.${relative}`);
@@ -40,11 +40,14 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       assert.equal(await page.locator('[data-portal-level]').textContent(),'Rewards · 5% + sellos');
       assert.equal(await page.locator('[data-portal-progress-title]').textContent(),'Sellos');
       assert.equal(await page.locator('[data-portal-next-amount]').textContent(),'5 de 6');
+      assert.equal(await page.locator('[data-stamp-progress]').textContent(),'Próxima en 1 sello');
       assert.equal(await page.locator('[data-portal-next-label]').textContent(),'2 bebidas gratis disponibles');
       assert.ok((await page.locator('[data-portal-balance]').textContent()).includes('500'));
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
       assert.equal(overflow,false,`${name}/${device} horizontal overflow`);
       await page.locator('[data-portal-results]').screenshot({path:`${evidence}/${name}-${device}.png`});
+      await page.getByRole('link',{name:'Ver opciones'}).click();
+      assert.ok(await page.locator('#opciones-bebida[open] summary:focus').isVisible());
       hybrid=false;await page.reload();
       await page.locator('[data-portal-results]:not([hidden])').waitFor();
       assert.equal(await page.locator('[data-portal-progress-title]').textContent(),'Progreso de nivel');
@@ -57,7 +60,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       assert.equal(await page.locator('[data-portal-results]').isVisible(),false);
       assert.equal(new URL(page.url()).pathname,'/recompensas/','Late Wallet response must not navigate after logout');
-      assert.equal(await page.locator('[data-portal-name]').textContent(),'Cliente de prueba','Late response must not render another customer');
+      assert.equal(await page.locator('[data-portal-name]').textContent(),'','Logout clears all customer data even after the late response');
       assert.deepEqual(errors,[],`${name}/${device} browser exceptions`);
       await context.close();
       console.log(`PASS ${name}/${device}: active hybrid, legacy compatibility, balances, logout and no overflow`);

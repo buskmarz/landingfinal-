@@ -5,16 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,follow" />
     <title>Estado del pedido | Better Mood Coffee</title>
-    <link rel="stylesheet" href="/styles.css?v=cafe-natural" />
-    <link rel="stylesheet" href="/nuestro-cafe/compra.css" />
-    <link rel="icon" href="/assets/logo-better-mood.png" />
+    <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/nuestro-cafe/bolsa.css" />
+    <link rel="stylesheet" href="/nuestro-cafe/compra.css?v=bolsa" />
+    <link rel="icon" href="/assets/brand-2027/icon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
+    <link rel="stylesheet" href="/assets/brand-2027/site.css" />
   </head>
-  <body class="coffee-product-page">
-    <header class="header">
-      <div class="container header__inner">
-        <a class="logo" href="/" aria-label="Better Mood Coffee"><img src="/assets/logo-better-mood.png" alt="Better Mood Coffee" /></a>
-        <nav class="nav is-static" aria-label="Navegación de compra"><a href="/nuestro-cafe/">Nuestro café</a><a href="/menu/">Menú</a></nav>
-      </div>
+  <body class="coffee-shop">
+    <header class="shop-header">
+      <a class="brand" href="/" aria-label="Better Mood Coffee, inicio"><img src="/assets/brand-2027/firma-bicolor.svg" width="800" height="560" alt="Better Mood Coffee" /></a>
+      <nav aria-label="Compra de café">
+        <a href="/nuestro-cafe/">Nuestro café</a>
+        <a class="button button--outline" href="https://wa.me/message/WQWEEODGY6H2P1" target="_blank" rel="noopener noreferrer" data-event="click_whatsapp" data-cta="ayuda-bolsa">WhatsApp</a>
+      </nav>
     </header>
     <main id="main">
       <section class="coffee-return" aria-labelledby="return-title">
@@ -22,13 +26,14 @@
           <p class="eyebrow">Café natural · Finca Santa Cruz</p>
           <h1 id="return-title">Estado de tu pedido</h1>
           <p class="coffee-return__status" data-order-status role="status">Consultando estado del pedido…</p>
-          <div class="hero__actions">
-            <button class="btn btn--primary" type="button" data-refresh-order>Verificar estado</button>
-            <a class="btn btn--secondary" href="/nuestro-cafe/">Volver a Nuestro café</a>
+          <div class="roast-actions">
+            <button class="button button--primary" type="button" data-refresh-order>Verificar estado</button>
+            <a class="button button--outline" href="/nuestro-cafe/">Nuestro café</a>
           </div>
         </div>
       </section>
     </main>
-    <script src="/nuestro-cafe/pago.js?v=orden" defer></script>
+    <script src="/home.js" defer></script>
+    <script src="/nuestro-cafe/pago.js?v=orden-puntos" defer></script>
   </body>
 </html>

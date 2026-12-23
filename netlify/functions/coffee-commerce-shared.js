@@ -20,11 +20,11 @@ const DELIVERY_LABEL = process.env.COFFEE_DELIVERY_LABEL || "Entrega a domicilio
 function getCoffeeProduct(id) {
   if (id === undefined || id === "lavado") return PRODUCT;
   if (id !== "natural") return null;
-  const price = (process.env.COFFEE_NATURAL_PRICE || "350").trim();
-  const weight = (process.env.COFFEE_NATURAL_WEIGHT || "250 g").trim();
+  const price = (process.env.COFFEE_NATURAL_PRICE || "200").trim();
+  const weight = (process.env.COFFEE_NATURAL_WEIGHT || "200 g").trim();
   return {
     sku: "BMC-NATURAL",
-    title: "Café natural Finca Santa Cruz",
+    title: weight ? `Café natural Finca Santa Cruz · ${weight}` : "Café natural Finca Santa Cruz",
     description: weight ? `Café natural de Finca Santa Cruz. Bolsa de ${weight}.` : "Café natural de Finca Santa Cruz.",
     unitPrice: /^\d+(?:\.\d{1,2})?$/.test(price) && Number.isFinite(Number(price)) ? Number(price) : null,
     currency: CURRENCY,
@@ -33,7 +33,7 @@ function getCoffeeProduct(id) {
 }
 
 function naturalCheckoutAvailable(product, config = ordersConfig()) {
-  return product?.unitPrice > 0 && Number.isFinite(DELIVERY_FEE) && DELIVERY_FEE >= 0 && Boolean(product.weight && config &&
+  return product?.unitPrice > 0 && Number.isFinite(DELIVERY_FEE) && DELIVERY_FEE >= 0 && Boolean(product.weight === "200 g" && config &&
     (config.mode === "sandbox" || (process.env.COFFEE_NATURAL_SALES_ENABLED === "true" && (process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD))));
 }
 
@@ -184,6 +184,9 @@ function publicOrder(order, payment = null) {
     shippingFee: order.shippingFee || 0,
     totalAmount: order.totalAmount,
     currency: order.currency,
+    ...(order.status === "paid" && order.shipping?.state === "issued"
+      ? {tracking:{carrier:order.shipping.carrier,numbers:order.shipping.tracking}} : {}),
+    ...(order.shipping?.point ? {pickupPoint:{name:order.shipping.point.name,address:order.shipping.point.address}} : {}),
     fulfillment: order.fulfillment ? { method: order.fulfillment.method } : null,
     createdAt: order.createdAt,
     paidAt: order.paidAt || null,
