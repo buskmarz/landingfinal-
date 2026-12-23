@@ -270,7 +270,7 @@ function renderFooter() {
     <footer class="footer">
       <div class="container footer__grid">
         <div class="footer__brand">
-          <img class="footer__logo" src="../assets/logo-better-mood.png" alt="Better Mood Coffee" />
+          <img class="footer__logo" src="/assets/brand-2027/firma-blanca.svg" alt="Better Mood Coffee" />
           <p>Better Mood Coffee — Café de especialidad y bienestar responsable en Puebla.</p>
         </div>
         <div class="footer__links">
@@ -369,7 +369,9 @@ export function LocalSeoPage(page) {
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
-    <link rel="icon" href="../assets/logo-better-mood.png" />
+    <link rel="icon" href="/assets/brand-2027/icon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
+    <link rel="stylesheet" href="/assets/brand-2027/site.css" />
   </head>
   <body class="local-guide-page">
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -377,7 +379,7 @@ export function LocalSeoPage(page) {
     <header class="header" id="top">
       <div class="container header__inner">
         <a class="logo" href="/" aria-label="${escapeHtml(business.name)}">
-          <img src="../assets/logo-better-mood.png" alt="${escapeHtml(business.name)}" />
+          <img src="/assets/brand-2027/firma.svg" alt="${escapeHtml(business.name)}" />
         </a>
 
         <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false">

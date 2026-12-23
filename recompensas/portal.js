@@ -358,7 +358,7 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
       for (let n = 0; n < goal; n++) {
         const stamp = document.createElement("span");
         stamp.className = n < count ? "stamp filled" : "stamp";
-        if (n < count || n === goal-1) stamp.innerHTML = svgIcon(n < count ? "Bean" : "Coffee");
+        if (n >= count && n === goal-1) stamp.innerHTML = svgIcon("Coffee");
         element("stamp-row").append(stamp);
       }
     }

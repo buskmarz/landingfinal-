@@ -506,3 +506,20 @@ producto y la API de pedidos siguen conectados a las fuentes existentes.
 La hoja nueva se incluye en la compilación de la landing y se carga solo en
 la carta UPAEP. Pruebas en escritorio y iPhone emulado con catálogo y pedido
 simulados, sin publicar.
+
+## Marca 2027 · prueba local
+
+La firma de Metropolis Edición 02, la gota y los iconos instalables se sirven
+desde `apps/coffee-lab/public/`. No se importa la hoja de la landing. La
+interfaz oscura usa la silueta de la firma en blanco. La caché
+`bm-coffee-lab-shell-v4` se activa al cerrar las pestañas anteriores, solo
+en `/coffee-lab/`; no cambia recetas, cuentas, IndexedDB ni respaldos.
+
+Validación: `npm run build`, `npm run test:coffee-lab` y recarga local sin red
+después de instalar el service worker a 390 y 1440 px. Se comprobó la carga
+del logo y el selector de métodos. Sin pruebas físicas ni publicación.
+
+La portada de GitHub difiere de la web de Finca Santa Cruz que estaba
+publicada durante la revisión. Conciliar el catálogo, las funciones de
+envío y pago y las reglas de Netlify antes de integrar. No reemplazar esa
+portada con el resultado de compilar esta rama de forma aislada.

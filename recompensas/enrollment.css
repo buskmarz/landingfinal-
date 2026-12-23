@@ -11,7 +11,7 @@ fieldset { border:0; padding:0; margin:0; min-width:0; }
   min-height:44px; border-radius:100px; font-size:.96rem; font-weight:700; line-height:1.25;
 }
 .enrollment-modes :checked + span {
-  background:linear-gradient(164deg,#ffcf25,var(--gold));
+  color:var(--surface); background:var(--ink);
   box-shadow:0 2px 6px #71460021,var(--inset);
 }
 .enrollment-modes input:focus-visible + span { outline:3px solid #057b5b; outline-offset:2px; }

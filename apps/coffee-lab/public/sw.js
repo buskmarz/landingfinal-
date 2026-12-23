@@ -1,4 +1,4 @@
-const CACHE='bm-coffee-lab-shell-v3';
+const CACHE='bm-coffee-lab-shell-v4';
 const BASE='/coffee-lab/';
 const CORE=['/coffee-lab/','/coffee-lab/v60-lab.webp','/coffee-lab/manifest.webmanifest','/coffee-lab/icon-192.png','/coffee-lab/icon-512.png','/coffee-lab/brand/better-mood.png','/coffee-lab/brand/app-icon.svg','/coffee-lab/brand/Metropolis-Regular.woff','/coffee-lab/brand/Metropolis-SemiBold.woff'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});

@@ -5,8 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Better Mood Coffee - Finca Santa Cruz</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     .btn-iniciar {
       background-color: #FFD74B;
@@ -53,7 +51,6 @@
         opacity: 1;
       }
     }
-    @import url('https://fonts.googleapis.com/css2?family=Metropolis&display=swap');
     body {
       margin: 0;
       font-family: 'Metropolis', sans-serif;
@@ -435,68 +432,111 @@
         line-height: 1.4;
       }
     }
+    #pantalla-inicial {
+      display: grid; place-items: center; align-content: center; text-align: center;
+      min-height: 92vh; min-height: 96svh; padding: 20px; box-sizing: border-box;
+    }
+    #pantalla-inicial h1 { color: var(--bm-ink); margin: .8rem 0; font-size: 2.15rem; }
+    #pantalla-inicial p { margin: 0 0 1.4rem; }
+    #entrar-sin-audio {
+      background: none; color: var(--bm-ink); border: 0; font-weight: 600;
+      font-size: 1rem; padding: 14px; margin-top: 4px; min-height: 44px; cursor: pointer;
+    }
+    .journey .btn-iniciar {
+      animation: none; opacity: 1; transform: none; padding: 16px 22px;
+      box-shadow: none; background: var(--bm-sun); color: var(--bm-ink); font-size: 1.06rem;
+    }
+    .journey .steps {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px;
+      max-width: 1060px; margin: 24px auto 0; padding: 0 12px;
+    }
+    .journey .step {
+      width: auto; height: auto; min-width: 0; padding: 16px 12px; justify-content: start;
+      border: 1px solid var(--bm-rule); border-radius: 8px; box-shadow: none;
+    }
+    .journey .step p { margin-top: 10px; overflow-wrap: anywhere; }
+    .journey .imagen-paso { display: block; width: 100%; height: auto; margin: 0; }
+    .journey .numero-paso { background: var(--bm-sun); box-shadow: none; }
+    .journey .section-alt .highlight { color: var(--bm-ink); font-weight: 700; }
+    .journey .section-finca-casa h2 { padding: 20px 12px 0; }
+    @media (max-width: 760px) {
+      .journey .steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .journey .step { transition: none; transform: none; opacity: 1; }
+    }
   </style>
-</head>
+  <link rel="icon" href="/assets/brand-2027/icon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
+    <link rel="stylesheet" href="/assets/brand-2027/site.css" />
+  </head>
 
-<body>
-  <audio id="bg-music" src="/assets/landing-lavado/musica.mp3" autoplay loop></audio>
-  <div id="pantalla-inicial" style="height: 100vh; background-size: cover; background-position: center; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem;">
-    <p style="color: #FFD74B; font-size: 1.2rem; font-weight: 500; margin-bottom: 2rem;">Un aroma que abraza, un sabor que recuerda…</p>
+<body class="journey">
+  <audio id="bg-music" src="/assets/landing-lavado/musica.mp3" preload="none" loop></audio>
+  <div id="pantalla-inicial">
+    <a href="/"><img src="/assets/brand-2027/firma.svg" alt="Better Mood Coffee" width="158" height="69"></a>
+    <img src="/assets/brand-2027/moody-pausa.webp" width="192" height="192" alt="">
+    <h1>Finca Santa Cruz</h1>
+    <p>Un aroma que abraza, un sabor que recuerda…</p>
     <button id="iniciar-musica" class="btn-iniciar">
-      <i class="fas fa-music"></i> Descubre el amor detrás del sabor
+      <svg width="20" height="20" aria-hidden="true"><use href="/assets/brand-2027/recorrido.svg#music"/></svg> Iniciar con música
     </button>
+    <button id="entrar-sin-audio" type="button">Entrar sin música</button>
   </div>
   <div id="contenido-principal" style="display:none;">
-    <section class="section text-center">
-    <img src="/assets/landing-lavado/better-mood-logo-r.png" alt="Logo Better Mood Coffee" style="width: 200px; margin: 0.2rem auto 0.3rem auto;">
-  </section>
+    <header class="journey-nav">
+      <a href="/"><img src="/assets/brand-2027/firma.svg" alt="Better Mood Coffee" width="118" height="51"></a>
+      <button id="toggle-music" type="button" aria-label="Reproducir música">
+        <svg width="22" height="22" aria-hidden="true"><use id="music-icon" href="/assets/brand-2027/recorrido.svg#volume-x"/></svg>
+      </button>
+    </header>
 
   <section class="section-finca-casa">
-    <h2 style="margin: 0.5rem auto;">Un recorrido por el corazón del café</h2>
+    <h2 id="titulo-recorrido" tabindex="-1" style="margin: 0.5rem auto;">Un recorrido por el corazón del café</h2>
     <div class="steps">
       <div class="step fade-in">
         <div class="numero-paso">1</div>
-        <img src="/assets/landing-lavado/01-finca.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/01-finca.png" class="imagen-paso" alt="">
         <p><strong>Finca Santa Cruz</strong><br>El origen fértil.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">2</div>
-        <img src="/assets/landing-lavado/02-cosecha.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/02-cosecha.png" class="imagen-paso" alt="">
         <p><strong>Cosecha Manual</strong><br>Selección cuidadosa.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">3</div>
-        <img src="/assets/landing-lavado/03-lavado.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/03-lavado.png" class="imagen-paso" alt="">
         <p><strong>Lavado Artesanal</strong><br>Pureza en el proceso.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">4</div>
-        <img src="/assets/landing-lavado/04-secado.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/04-secado.png" class="imagen-paso" alt="">
         <p><strong>Secado Natural</strong><br>Tiempo y sol.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">5</div>
-        <img src="/assets/landing-lavado/05-tueste.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/05-tueste.png" class="imagen-paso" alt="">
         <p><strong>Tueste Perfecto</strong><br>Revela la esencia.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">6</div>
-        <img src="/assets/landing-lavado/06-empaque.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/06-empaque.png" class="imagen-paso" alt="">
         <p><strong>Empaque Premium</strong><br>Sello de frescura.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">7</div>
-        <img src="/assets/landing-lavado/07-hogar.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/07-hogar.png" class="imagen-paso" alt="">
         <p><strong>En tu Hogar</strong><br>La experiencia final.</p>
       </div>
       <div class="step fade-in">
         <div class="numero-paso">8</div>
-        <img src="/assets/landing-lavado/08-droppy-cafe.png" class="imagen-paso">
+        <img src="/assets/landing-lavado/08-droppy-cafe.png" class="imagen-paso" alt="">
         <p><strong>Momento Better Mood</strong><br>Droppy saborea el resultado.</p>
       </div>
     </div>
     <div class="text-center" style="margin-top: 2rem; display: flex; justify-content: center;">
-      <button onclick="mostrarRecorridoCompleto()" class="btn-iniciar"><i class="fas fa-mug-hot"></i> Ver recorrido completo</button>
+      <a href="recorrido.html" class="btn-iniciar" id="ver-recorrido"><svg width="20" height="20" aria-hidden="true"><use href="/assets/brand-2027/recorrido.svg#coffee"/></svg> Ver recorrido completo</a>
     </div>
   </section>
 
@@ -546,19 +586,19 @@
       <img src="/assets/landing-lavado/Josearguello-densocafe-fincasantacruz.jpg" alt="José Argüello - Productor" style="width: 280px; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
     </div>
     <div class="historia-texto">
-      <p>En las montañas de La Concordia, Chiapas, donde la niebla acaricia las hojas y el sol despierta los aromas de la tierra, se encuentra <span class="highlight" style="color:#FFD74B;">Finca Santa Cruz</span>.</p>
+      <p>En las montañas de La Concordia, Chiapas, donde la niebla acaricia las hojas y el sol despierta los aromas de la tierra, se encuentra <span class="highlight">Finca Santa Cruz</span>.</p>
     </div>
 
     <div class="historia-texto">
-      <p>Más que una finca, es un legado familiar forjado por la pasión y el compromiso de <span class="highlight" style="color:#FFD74B;">José Argüello</span> y su familia, dedicados a cultivar un café excepcional.</p>
+      <p>Más que una finca, es un legado familiar forjado por la pasión y el compromiso de <span class="highlight">José Argüello</span> y su familia, dedicados a cultivar un café excepcional.</p>
     </div>
 
     <div class="historia-texto">
-      <p>Este compromiso ha sido reconocido internacionalmente: Finca Santa Cruz fue galardonada con el primer lugar en la <span class="highlight" style="color:#FFD74B;">"Cup of the World 2022"</span>, organizada por la Alliance for Coffee Excellence.</p>
+      <p>Este compromiso ha sido reconocido internacionalmente: Finca Santa Cruz fue galardonada con el primer lugar en la <span class="highlight">"Cup of the World 2022"</span>, organizada por la Alliance for Coffee Excellence.</p>
     </div>
 
     <div class="historia-texto">
-      <p>Además, ha sido tricampeona nacional en la Taza de la Excelencia en México, alcanzando <span class="highlight" style="color:#FFD74B;">93 puntos</span> por evaluación Q Grader.</p>
+      <p>Además, ha sido tricampeona nacional en la Taza de la Excelencia en México, alcanzando <span class="highlight">93 puntos</span> por evaluación Q Grader.</p>
     </div>
 
     <div class="historia-texto">
@@ -638,67 +678,7 @@
   </footer>
   </div>
 
-  <script>
-    document.getElementById('iniciar-musica').addEventListener('click', function () {
-      const audio = document.getElementById('bg-music');
-      audio.volume = 0;
-      audio.play();
-      document.getElementById('pantalla-inicial').style.display = 'none';
-      document.getElementById('contenido-principal').style.display = 'block';
-      let vol = 0;
-      const fade = setInterval(() => {
-        if (vol < 0.5) {
-          vol += 0.05;
-          audio.volume = vol;
-        } else {
-          clearInterval(fade);
-        }
-      }, 200);
-    });
-  </script>
-  <script>
-    function mostrarRecorridoCompleto() {
-      localStorage.setItem('iniciarMusicaRecorrido', 'true');
-      window.location.href = "recorrido.html";
-    }
-  </script>
-
-  <button id="toggle-music" style="
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #FFD74B;
-    border: none;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    cursor: pointer;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  ">
-    <i id="music-icon" class="fas fa-volume-up" style="color: #000; font-size: 1.2rem;"></i>
-  </button>
-
-  <script>
-    const music = document.getElementById('bg-music');
-    const toggleBtn = document.getElementById('toggle-music');
-    const icon = document.getElementById('music-icon');
-
-    toggleBtn.addEventListener('click', () => {
-      if (music.paused) {
-        music.play();
-        icon.classList.remove('fa-volume-mute');
-        icon.classList.add('fa-volume-up');
-      } else {
-        music.pause();
-        icon.classList.remove('fa-volume-up');
-        icon.classList.add('fa-volume-mute');
-      }
-    });
-  </script>
+  <script src="sonido.js"></script>
 </body>
 
 </html>

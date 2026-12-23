@@ -1,0 +1,295 @@
+/* Better Mood Coffee · Metropolis 2027, edición 02. No se aplican filtros a las firmas. */
+@font-face{font-family:Metropolis;src:url(metropolis-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Metropolis;src:url(metropolis-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Metropolis;src:url(metropolis-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+
+html:root {
+  --bm-type: Metropolis, "Avenir Next", Arial, sans-serif;
+  --bm-ink: #231f20;
+  --bm-sun: #ffde00;
+  --bm-warm: #ffba00;
+  --bm-rule: rgb(35 31 32 / 14%);
+  --cafe-title: var(--bm-type);
+  --cafe-type: var(--bm-type);
+  --cafe-paper: #fff;
+  --cafe-ink: var(--bm-ink);
+  --cafe-line: var(--bm-rule);
+  --roast-brown: var(--bm-ink);
+  --roast-type: var(--bm-type);
+  --cafe-accent: var(--bm-sun);
+  --sun: var(--bm-sun);
+  --yellow: var(--bm-sun);
+}
+html body {
+  font-family: var(--bm-type);
+  -webkit-font-smoothing: antialiased;
+}
+body, body :is(button, input, select, textarea, summary, .button, .btn, h1, h2, h3, .eyebrow, .roast-kicker) {
+  letter-spacing: 0;
+}
+html body :is(h1,h2,h3), html body main :is(section,article,div) :is(h1,h2,h3) {
+  font-family: var(--bm-type);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+body :is(input,button,textarea,select) { font-family: var(--bm-type); }
+body :is(a,button,summary,input,textarea,select):focus-visible {
+  outline: 3px solid var(--bm-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+}
+body :is(.btn--primary,.button--primary,.header-cta,.btn-primary):not(:disabled) {
+  background: var(--bm-sun);
+  color: var(--bm-ink);
+  border-color: transparent;
+  border-radius: 99px;
+  font-weight: 700;
+}
+body .header, body .site-header, body .app-header, body .survey-header, body .locations-header,
+.home-experience .site-header, .home-experience .site-header.is-scrolled {
+  background: rgb(255 255 255 / 94%);
+  color: var(--bm-ink);
+  border-bottom: 1px solid var(--bm-rule);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+html body img[src*="/brand-2027/firma"] {
+  object-fit: contain;
+  height: auto;
+  max-width: 100%;
+  filter: none;
+  transform: none;
+}
+html body :is(.header,.site-header,.app-header,.menu-header,.locations-header,.survey-header,.shots-header,.planner-header) img[src$="/firma.svg"],
+html .home-experience .site-header .brand img[src$="/firma.svg"] {
+  width: 126px;
+  max-height: 58px;
+  flex: none;
+}
+html body :is(.brand,.app-brand,.survey-brand,.logo):has(img[src$="/firma.svg"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 44px;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body footer:has(img[src$="/firma-blanca.svg"]) {
+  background: var(--bm-ink);
+  color: white;
+}
+html body footer img[src$="/firma-blanca.svg"] { width: 158px; max-height: 72px; }
+html body footer:has(img[src$="/firma-blanca.svg"]) :is(p,small,a:not(.button):not(.btn),li,span,h2,h3) { color: #fff; }
+html body footer:has(img[src$="/firma-blanca.svg"]) a:not(.button):hover { color: var(--bm-sun); }
+html body :is(a,button,summary) { touch-action: manipulation; }
+html body :is(.main-nav a,.nav-more summary,.nav a) { letter-spacing: 0; }
+html body :is(.main-nav,.nav,.header-actions) { font-family: var(--bm-type); }
+html body :is(.main-nav,.nav) a[aria-current="page"] { color: var(--bm-ink); font-weight: 700; }
+body .rewards-direct { display: none; }
+body .main-nav [data-cta="home-header-rewards"] {
+  color: var(--bm-ink);
+  font-weight: 700;
+  background: linear-gradient(var(--bm-sun),var(--bm-sun)) left 75% / 100% 3px no-repeat;
+}
+
+/* La portada de finca y la de Coffee Lab comparten la misma escala tipográfica. */
+.home-experience { --heading: 3.25rem; background: #fff; color: var(--bm-ink); }
+html .home-experience .roast h1 { font-size: 5.5rem; line-height: .99; margin: 14px 0; }
+html .home-experience .roast-kicker {
+  font-size: .8rem; font-weight: 700; color: var(--bm-ink); letter-spacing: 0;
+}
+.home-experience .roast .roast-kicker::before, .home-experience .roast .roast-kicker::after {
+  background: var(--bm-warm); height: 3px;
+}
+.home-experience .roast { background: linear-gradient(100deg, white 28%, #ece5dc 56%, #bfafa6); }
+.home-experience .roast .roast-shipping { color: #524c4d; }
+.home-experience .roast .button--outline { border-color: var(--bm-ink); }
+.home-experience .roast .spin-open { color: var(--bm-ink); border: 1px solid #fff8; background: #ffffffeb; }
+.home-experience .roast .button, .home-experience .hero-delivery .button {
+  min-height: 46px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.home-experience .hero-delivery { border: none; }
+html .home-experience .home-rewards h2 { font-size: 2.25rem; color: #fff; }
+.home-experience :is(.home-pair,.home-guide,.visit,.home-menu) h2 { font-size: var(--heading); }
+html .home-experience .home-lab--lead h1 { font-size: 4.5rem; line-height: 1; }
+body.menu-app {
+  --paper: white; --ink: var(--bm-ink); --display: var(--bm-type);
+  --muted: #5e595b; --menu-glass: #fffffff2;
+}
+html body.menu-app main :is(h1,h2), html body.menu-app main .catalog-section > h2, html body.menu-app main .menu-cover h1, html body.home-experience .roast h1 {
+  font-family: var(--bm-type); font-weight: 700; letter-spacing: 0;
+}
+html body.menu-app .app-header :is(.header-cart,.branch-link) {
+  white-space: nowrap; gap: 5px; padding-inline: 8px;
+}
+@media(max-width: 480px) {
+  html body.menu-app .app-header { padding-inline: 10px; gap: 5px; }
+  html body.menu-app .app-header .branch-link { padding-inline: 2px; }
+}
+html .menu-app .menu-cover h1 { font-size: 2.6rem; line-height: 1; }
+html .menu-app main h2 { font-size: 1.75rem; }
+body.menu-app .app-header { min-height: 68px; }
+body.menu-app .header-cart { background: var(--bm-sun); color: var(--bm-ink); }
+@media (min-width: 981px) and (max-width: 1279px) {
+  .home-experience .site-header { padding-inline: 2%; gap: 12px; }
+  .home-experience .site-header .main-nav { gap: 14px; }
+  .home-experience .site-header .header-cta { padding-inline: 12px; }
+  html .home-experience .roast h1 { font-size: 4.35rem; }
+  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 112px; }
+}
+@media (max-width: 980px) {
+  .home-experience { --heading: 2.55rem; }
+  html .home-experience .roast h1 { font-size: 3.5rem; }
+  html .home-experience .home-lab--lead h1 { font-size: 3.5rem; }
+  html .home-experience .site-header { grid-template-columns: auto 1fr auto auto; align-items: center; }
+  html .home-experience .site-header:has(.header-actions) { grid-template-columns: auto 1fr auto; }
+  .home-experience .site-header .nav-toggle { order: 4; justify-self: end; }
+  .home-experience .site-header .rewards-direct {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    font: 700 .9rem var(--bm-type); color: var(--bm-ink); text-decoration: none;
+    justify-self: end; padding-inline: 6px;
+  }
+  .home-experience .site-header .header-actions { order: 2; }
+  .home-experience .site-header .header-cta { order: 3; }
+  html body :is(.header,.site-header,.app-header,.menu-header,.locations-header,.survey-header,.shots-header,.planner-header) img[src$="/firma.svg"],
+  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 108px; }
+}
+@media (max-width: 740px) {
+  html .home-experience .roast { background: linear-gradient(#bdaca3, #c8b6ac 29%, white 52%); }
+  .home-experience { --heading: 2.1rem; }
+  html .home-experience .roast h1 { font-size: 2.4rem; line-height: 1.04; margin-block: 10px; }
+  html .home-experience .home-lab--lead h1 { font-size: 2.7rem; }
+  html .home-experience .home-rewards h2 { font-size: 1.5rem; }
+  html .menu-app .menu-cover h1 { font-size: 1.85rem; }
+  html .menu-app main h2 { font-size: 1.55rem; }
+  .home-experience .site-header .header-actions { gap: 4px; }
+  html .home-experience .site-header { gap: 6px; padding-inline: 14px; }
+  body.menu-app .app-header { min-height: 60px; }
+}
+@media (max-width: 600px) {
+  /* La ubicación conserva el icono de pin y su nombre accesible. */
+  .home-experience .site-header .header-actions .header-cta {
+    font-size: 0; gap: 0; min-width: 44px; min-height: 44px; padding: 0;
+  }
+  .home-experience .site-header .header-actions .header-cta svg { width: 21px; height: 21px; }
+  html body:not(.rewards-page) main h1 { font-size: 2rem; }
+  html body:not(.rewards-page) main h2 { font-size: 1.65rem; }
+  html body.home-experience main .home-rewards h2 { font-size: 1.45rem; }
+  html body.home-experience main .roast h1 { font-size: 2.38rem; }
+}
+@media (max-width: 379px) {
+  html body :is(.header,.site-header,.app-header,.menu-header,.survey-header,.locations-header,.planner-header,.shots-header) img[src$="/firma.svg"],
+  html .home-experience .site-header .brand img[src$="/firma.svg"] { width: 92px; }
+  html .home-experience .site-header { padding-inline: 8px; gap: 4px; }
+  .home-experience .site-header .rewards-direct { font-size: .82rem; padding-inline: 2px; }
+  .home-experience .site-header > .header-cta { padding-inline: 8px; font-size: .8rem; }
+  html body.home-experience main .roast h1 { font-size: 2rem; }
+  html body.menu-app .app-header { padding-inline: 10px; gap: 6px; }
+}
+/* Todas las categorías a la vista; respetar los destinos debajo de la barra fija. */
+html body.menu-app .app-header,
+html body.menu-page--cholula .site-header,
+html body:is(.coldbrew-page,.kombucha-page) .header,
+html body :is(.menu-app .category-nav, .menu-index, .coldbrew-index, .kombucha-index) {
+  background: rgb(255 255 255 / 96%);
+  box-shadow: none;
+}
+html body.menu-app .menu-sheet { background: #fff; }
+html .menu-app .dish-detail span {
+  background: #fff7cc; border-color: #ffe770; color: var(--bm-ink);
+}
+html .menu-app .dish.in-cart .dish-detail span, html .menu-app .dish-detail:is(:hover,:focus-visible) span {
+  background: var(--bm-sun); border-color: var(--bm-sun);
+}
+html body :is(.menu-app .category-nav, .menu-index__track, .kombucha-index__inner, .coldbrew-index__inner) {
+  gap: 4px; padding-block: 5px; align-items: stretch;
+}
+html body :is(.menu-app .category-nav, .menu-index__track, .kombucha-index__inner, .coldbrew-index__inner) > :is(button,a) {
+  min-height: 44px; border-radius: 99px; letter-spacing: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.15;
+}
+html body :is(.menu-app .category-nav, .menu-index__track, .kombucha-index__inner, .coldbrew-index__inner) > :focus-visible {
+  outline-offset: -3px;
+}
+@media screen and (max-width: 760px) {
+  html body :is(.menu-app .category-nav, .menu-index__track, .kombucha-index__inner, .coldbrew-index__inner) {
+    flex-wrap: wrap; overflow: visible; mask-image: none; padding-inline: 0;
+    width: 100%; margin-inline: 0;
+  }
+  html body .menu-index .menu-index__track,
+  html body .container:is(.kombucha-index__inner, .coldbrew-index__inner) { padding-inline: 12px; }
+  html body :is(.menu-app .category-nav, .menu-index__track, .kombucha-index__inner, .coldbrew-index__inner) > :is(button,a) {
+    flex: 1 0 auto; padding-inline: 8px; font-size: .86rem;
+    color: var(--bm-ink); background: #f4f3f2; border: 0;
+  }
+  html body :is(.menu-app .category-nav, .menu-index__track) > :is(button[aria-pressed="true"],a.is-active) {
+    background: var(--bm-ink); color: white;
+  }
+  html body :is(.kombucha-index__inner, .coldbrew-index__inner) a[href] { white-space: normal; }
+}
+@media screen and (max-width: 575px) {
+  html body.menu-app .category-nav button { flex-basis: calc(25% - 4px); padding-inline: 2px; white-space: normal; }
+  html body.menu-page .menu-index__track .menu-index__link {
+    flex-basis: calc(33.33% - 4px); padding-inline: 3px; overflow-wrap: anywhere;
+  }
+  html body :is(.kombucha-index__inner, .coldbrew-index__inner) a[href] {
+    min-width: 0; flex-basis: calc(33.33% - 4px); padding: 4px 3px;
+  }
+  html body .kombucha-index__inner a[href]:nth-child(-n+2) { flex-basis: calc(50% - 4px); }
+}
+@media screen and (max-width: 575px) and (min-height: 491px) {
+  html body.menu-app :is(.catalog-section, .dish-detail),
+  html body .menu-category,
+  html body:is(.kombucha-page,.coldbrew-page) main [id] { scroll-margin-top: 106px; }
+}
+@media screen and (max-height: 490px) {
+  html body :is(.menu-index, .kombucha-index, .coldbrew-index) { position: static; }
+}
+/* Keep secondary labels readable without relying on translucent text. */
+html body :is(.careers-fit__roles article > span,.arcade-game-card__type,
+    #pricing-calculator label > span,.calculator .results article > span,.calculator .formula-note,
+    .flavor__number,.commons-video__note) {
+  color: #5e595b; opacity: 1;
+}
+html body .section-heading--available .kicker > span,
+html body .menu-visit .text-link { color: var(--bm-ink); }
+html body .section--cta .local-cta__actions .btn--secondary {
+  background: #fff; color: var(--bm-ink); border-color: var(--bm-ink);
+}
+html body .bm-guide-grid > div > p,
+html .home-experience .home-lab .roast-kicker { color: #fff; opacity: 1; }
+html body .bm-guide-grid > div > .bm-pill { color: var(--bm-ink); background: var(--bm-sun); }
+html body #pantalla-inicial > p { color: var(--bm-ink); animation: none; opacity: 1; }
+html body #iniciar-musica,
+html body #toggle-music { color: var(--bm-ink); background: var(--bm-sun); opacity: 1; animation: none; }
+html body .btn-iniciar svg { vertical-align: middle; }
+.journey a.btn-iniciar { text-decoration: none; }
+.journey-nav {
+  position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between;
+  align-items: center; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--bm-rule);
+}
+.journey-nav img { width: 118px; height: auto; display: block; }
+.journey-nav button {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 0; border-radius: 50%; cursor: pointer;
+}
+@media (hover:hover) {
+  body .site-header a:is(.header-cta,.rewards-direct):hover, body .roast .button--primary:hover {
+    background-color: var(--bm-warm); color: var(--bm-ink);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body :is(.site-header,.mood-pass,.brand) * { animation: none; transition: none; }
+}

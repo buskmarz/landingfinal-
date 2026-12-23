@@ -11,7 +11,7 @@
  .ritual-sidebar [data-sidebar=header]{padding-top:env(safe-area-inset-top)}
 }
 .brand span.brand-mark,.mobile-brand span.brand-mark{position:relative;display:block;line-height:0;margin:0}
-.brand-mark img{display:block}
+.brand-mark img{display:block;object-fit:contain;filter:none}
 .mobile-brand .brand-mark img{height:auto}
 [data-theme=dark] .brand-mark::after{
  content:"";
@@ -19,7 +19,7 @@
  inset:0;
  background:var(--foreground);
  mask:url('/coffee-lab/brand/better-mood.png') center/contain no-repeat;
- clip-path:inset(86% 0 0);
+ clip-path:inset(0);
  pointer-events:none;
 }
 .cafe-return{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--lab-glass-line);background:linear-gradient(155deg,#ffffff15,#ffffff02);color:var(--foreground);text-decoration:none}

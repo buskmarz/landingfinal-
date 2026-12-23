@@ -7,11 +7,12 @@
   if (!canvas || !ctx) return;
 
   const MOODI_SOURCES = {
-    wave: "../../assets/moodi-wave.png",
-    jump: "../../assets/moodi-jump.png",
-    point: "../../assets/moodi-point.png",
-    meditate: "../../assets/moodi-meditate.png",
-    cup: "../../assets/moodi-cup.png",
+    idle: "/assets/brand-2027/moody-esencia.webp",
+    wave: "/assets/brand-2027/moody-saludo.webp",
+    jump: "/assets/brand-2027/moody-alegria.webp",
+    point: "/assets/brand-2027/moody-por-aqui.webp",
+    meditate: "/assets/brand-2027/moody-calma.webp",
+    cup: "/assets/brand-2027/moody-pausa.webp",
   };
   const moodiSprites = {};
   Object.entries(MOODI_SOURCES).forEach(([name, source]) => {
@@ -373,7 +374,7 @@
         state.score += 125;
         resetActor(cloud, cloud.spawnX, cloud.spawnY);
         showMessage("VAPOR FUERA +125", 0.9);
-        announce("Moodi disipó un vapor travieso.");
+        announce("Moody disipó un vapor travieso.");
         continue;
       }
 
@@ -451,7 +452,7 @@
     ctx.font = "800 22px Metropolis, Avenir Next, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("LA RUTA DE MOODI", 30, 36);
+    ctx.fillText("LA RUTA DE MOODY", 30, 36);
     ctx.font = "600 12px Metropolis, Avenir Next, sans-serif";
     ctx.fillText("JUEGOS BETTER MOOD", 31, 59);
   }
@@ -753,12 +754,18 @@
     ctx.translate(0, REDUCED_MOTION ? 0 : Math.sin(state.frame * 0.12) * 1.15);
     ctx.translate(x, y - 2);
     ctx.rotate(lean);
-    drawMiniMoodiVector(0, 0, direction, powered, powered ? 1.06 : 1);
+    const pose = powered ? "jump" : "idle";
+    if (spriteIsReady(moodiSprites[pose])) {
+      drawMoodiPose(pose, 0, 0, powered ? 61 : 54, { mirror: direction?.x < 0 });
+    } else {
+      drawMiniMoodiVector(0, 0, direction, powered, powered ? 1.06 : 1);
+    }
     ctx.restore();
   }
 
   function drawMiniMoodi(x, y, scale) {
-    drawMiniMoodiVector(x, y, DIRECTIONS.none, false, scale);
+    if (spriteIsReady(moodiSprites.idle)) drawMoodiPose("idle", x, y, 58 * scale);
+    else drawMiniMoodiVector(x, y, DIRECTIONS.none, false, scale);
   }
 
   function drawVapor(x, y, cloud, index, bright = state.power > 0) {
@@ -988,7 +995,7 @@
     ctx.fillText("JUEGOS BETTER MOOD", 360, 329);
     ctx.font = "900 42px Metropolis, Avenir Next, sans-serif";
     ctx.fillText(
-      isMenu ? "LA RUTA DE MOODI" : isPaused ? "PAUSA" : isWon ? "RUTA COMPLETA" : "LOS VAPORES GANAN",
+      isMenu ? "LA RUTA DE MOODY" : isPaused ? "PAUSA" : isWon ? "RUTA COMPLETA" : "LOS VAPORES GANAN",
       360,
       374
     );
