@@ -294,7 +294,7 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
     if (portalFields.level) {
       const levelName = profile.cashbackLevelLabel || "Bronce";
       const pct = profile.cashbackPct ? `${Number(profile.cashbackPct).toFixed(2)}% de saldo` : "";
-      portalFields.level.textContent = hybrid ? "Rewards · 5% + sellos" : pct ? `${levelName} · ${pct}` : levelName;
+      portalFields.level.textContent = hybrid ? `Rewards · ${Number(profile.cashbackPct ?? 5)}% + sellos` : pct ? `${levelName} · ${pct}` : levelName;
     }
     if (portalFields.balance) portalFields.balance.textContent = formatMoney(profile.availableCashbackBalance);
     if (portalFields.pending) portalFields.pending.textContent = formatMoney(profile.pendingCashbackBalance);

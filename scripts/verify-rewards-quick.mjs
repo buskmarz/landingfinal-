@@ -13,7 +13,7 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   await page.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.pathname.includes('loyalty-enrollment-auth')){
-    if(req.method()==='GET')return route.fulfill({json:{emailVerificationRequired:true,registrationAvailable:true,quickRegistrationAvailable:true,hybridProgramActive:true}});
+    if(req.method()==='GET')return route.fulfill({json:{emailVerificationRequired:true,registrationAvailable:true,quickRegistrationAvailable:true,hybridProgramActive:true,cashbackPercent:3,stampMinimumCents:5000}});
     const body=req.postDataJSON();calls.push(body);
     if(body.action==='request'){
      assert.equal(body.email,'cafe@example.test');
@@ -46,6 +46,8 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   });
   await page.goto('https://bmood.test/recompensas/');
   const form=page.locator('[data-enrollment-form]');await form.waitFor();
+  assert.equal(await page.locator('[data-stamp-minimum]').innerText(), '1 sello desde $50');
+  assert.equal(await page.getByText('3% de cashback',{exact:true}).isVisible(), true);
   assert.equal(await form.locator('[name=email]').isVisible(),false);
   for (const selector of ['select[name=countryCode]', '.enrollment-check:has([name=privacyAccepted])', '.enrollment-check a']) {
     const area = await form.locator(selector).boundingBox();

@@ -9,11 +9,19 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
   const page = root.ownerDocument || document;
   let quickRegistration = false;
   let emailAvailable = false;
-  const applyProgramCopy = active => {
+  const applyProgramCopy = (active, status = {}) => {
+    const minimum = active && Number.isSafeInteger(status.stampMinimumCents) && status.stampMinimumCents > 0
+      ? '$' + (status.stampMinimumCents / 100).toLocaleString('es-MX') : '';
+    const threshold = page.querySelector('[data-stamp-minimum]');
+    if (threshold) {
+      threshold.hidden = !minimum;
+      threshold.textContent = minimum ? '1 sello desde ' + minimum : '';
+    }
     root.dataset.loyaltyProgram = active ? 'hybrid' : 'legacy';
     page.querySelectorAll('[data-program-copy]').forEach(node => {
       const copy = node.getAttribute(active ? 'data-copy-hybrid' : 'data-copy-legacy');
-      if (copy) node.textContent = copy;
+      if (copy) node.textContent = copy.replace('{pct}', String(status.cashbackPercent ?? 5))
+        .replace('{minimum}', minimum ? ' al pagar desde ' + minimum + ' en una compra elegible, sin propina ni la parte pagada con cashback' : ' con compra elegible');
     });
   };
   applyProgramCopy(false);
@@ -42,7 +50,7 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     emailAvailable = status.registrationAvailable === true;
     root.toggleAttribute('data-email-active',emailAvailable);
     if (typeof status.emailVerificationRequired !== 'boolean') throw new Error('Servicio temporalmente no disponible.');
-    applyProgramCopy(status.hybridProgramActive === true);
+    applyProgramCopy(status.hybridProgramActive === true, status);
     root.querySelectorAll('[data-hybrid-only]').forEach(node => node.hidden = !status.hybridProgramActive);
     const timing = root.querySelector('[data-timing]');
     if (status.hybridProgramActive && status.activationDelayHours > 0 && status.expirationDays > 0) {

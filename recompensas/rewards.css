@@ -84,6 +84,8 @@ img { display:block; max-width:100%; height:auto; }
 .join-pass { padding:8% 6.8%; min-height:270px; display:grid; align-content:center; gap:24px; }
 .join-pass h2 { font-size:3.35rem; font-weight:700; }
 .pass-rules { display:grid; justify-items:start; gap:10px; }
+.pass-rules [data-stamp-minimum] { padding-inline:4px; font-size:.9rem; font-weight:600; }
+.join-pass:has([data-stamp-minimum]:not([hidden])) { row-gap:10px; }
 .pass-rules strong {
   background:#fff8d99e; border:1px solid #fff4c5; box-shadow:var(--inset); border-radius:999px;
   padding:.38em .8em; line-height:1.26; font-size:1.12rem; max-width:62%;
@@ -237,6 +239,7 @@ summary small { font-weight:400; color:var(--muted); }
   .site-header { padding:5px 0 8px; }
   .brand img { width:56px; }
   .join-pass { gap:8px; padding:12px 5%; }
+  .join-pass:has([data-stamp-minimum]:not([hidden])) { row-gap:5px; padding-block:9px; }
   .join-pass h2 { font-size:2rem; }
   .join-pass img { width:44%; max-height:110%; object-fit:contain; right:0; }
   .join-intro { margin-bottom:10px; }

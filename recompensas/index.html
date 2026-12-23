@@ -6,7 +6,7 @@
     <title>Better Mood Rewards | Tu café tiene recompensas</title>
     <meta
       name="description"
-      content="Regístrate en Better Mood Coffee: recibe 5% de cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
+      content="Regístrate en Better Mood Coffee: recibe cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://bmoodcoffee.com/recompensas/" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Better Mood Rewards | Tu café tiene recompensas" />
     <meta
       property="og:description"
-      content="Regístrate en Better Mood Coffee: recibe 5% de cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
+      content="Regístrate en Better Mood Coffee: recibe cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
     />
     <meta property="og:url" content="https://bmoodcoffee.com/recompensas/" />
     <meta property="og:image" content="https://bmoodcoffee.com/assets/home/hero-community.jpg" />
@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="Better Mood Rewards | Tu café tiene recompensas" />
     <meta
       name="twitter:description"
-      content="Regístrate en Better Mood Coffee: recibe 5% de cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
+      content="Regístrate en Better Mood Coffee: recibe cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y agrega tu tarjeta a Apple Wallet o Google Wallet."
     />
     <meta name="twitter:image" content="https://bmoodcoffee.com/assets/home/hero-community.jpg" />
 
@@ -49,7 +49,7 @@
             "@id": "https://bmoodcoffee.com/recompensas/#webpage",
             "url": "https://bmoodcoffee.com/recompensas/",
             "name": "Better Mood Rewards | Tu café tiene recompensas",
-            "description": "Regístrate en Better Mood Coffee, acumula 5% de cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y revisa las opciones de Wallet.",
+            "description": "Regístrate en Better Mood Coffee, acumula cashback y una bebida gratis al completar 6 sellos. Consulta tus beneficios y revisa las opciones de Wallet.",
             "inLanguage": "es-MX",
             "isPartOf": { "@id": "https://bmoodcoffee.com/#organization" }
           },
@@ -73,7 +73,7 @@
               {
                 "@type": "Question",
                 "name": "¿Cómo obtengo cashback y sellos?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Cada compra elegible pagada genera 5% de cashback y un sello por cliente, sucursal y día de operación. La parte pagada con cashback y las propinas no generan cashback." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Acumula cashback en compras elegibles y hasta un sello por sucursal y día de operación según el mínimo vigente. La parte pagada con cashback y las propinas no generan cashback." }
               },
               {
                 "@type": "Question",
@@ -119,8 +119,9 @@
           <div class="mood-pass join-pass">
             <h2 id="rewards-title">Rewards</h2>
             <div class="pass-rules">
-              <strong data-program-copy data-copy-legacy="Tu saldo a la mano" data-copy-hybrid="5% de cashback">Tu saldo a la mano</strong>
+              <strong data-program-copy data-copy-legacy="Tu saldo a la mano" data-copy-hybrid="{pct}% de cashback">Tu saldo a la mano</strong>
               <strong data-program-copy data-copy-legacy="Tu tarjeta digital" data-copy-hybrid="6 sellos = 1 bebida">Tu tarjeta digital</strong>
+              <span data-stamp-minimum hidden></span>
             </div>
             <img src="./moody-saludo.svg" width="320" height="320" alt="" fetchpriority="high" />
           </div>
@@ -266,13 +267,13 @@
         <div class="rewards-how__steps">
           <article>
             <details><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Wallet"></use></svg> ¿Cómo uso mi cashback?</summary>
-              <p data-program-copy data-copy-legacy="Consulta tu saldo disponible antes de pagar en caja." data-copy-hybrid="Recibes 5% en compras elegibles. Las propinas y lo pagado con cashback no generan saldo. Muéstranos tu QR antes de pagar para acumular o canjear.">Consulta tu saldo disponible antes de pagar en caja.</p>
+              <p data-program-copy data-copy-legacy="Consulta tu saldo disponible antes de pagar en caja." data-copy-hybrid="Recibes {pct}% en compras elegibles. Las propinas y lo pagado con cashback no generan saldo. Muéstranos tu QR antes de pagar para acumular o canjear.">Consulta tu saldo disponible antes de pagar en caja.</p>
               <p data-timing hidden></p>
             </details>
           </article>
           <article>
             <details id="opciones-bebida"><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Coffee"></use></svg> ¿Qué bebida puedo elegir?</summary>
-              <p data-program-copy data-copy-legacy="Consulta tus beneficios disponibles en tu cuenta." data-copy-hybrid="Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.">Consulta tus beneficios disponibles en tu cuenta.</p>
+              <p data-program-copy data-copy-legacy="Consulta tus beneficios disponibles en tu cuenta." data-copy-hybrid="Un sello por día y sucursal{minimum}. Tú eliges de la selección vigente.">Consulta tus beneficios disponibles en tu cuenta.</p>
               <p data-hybrid-only hidden>Con 6 sellos: Espresso Doble, Americano, Cappuccino, Latte, Flat White o Cold Brew.</p>
             </details>
           </article>
