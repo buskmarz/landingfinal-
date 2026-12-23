@@ -14,15 +14,31 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
    const req=route.request(),u=new URL(req.url());
    if(u.pathname.includes('loyalty-enrollment-auth')){
     if(req.method()==='GET')return route.fulfill({json:{emailVerificationRequired:true,registrationAvailable:true,quickRegistrationAvailable:true,hybridProgramActive:true}});
-    const body=req.postDataJSON();calls.push(body);assert.equal(body.action,'register_quick');assert.match(body.deviceKey,/^[a-f0-9]{64}$/);
+    const body=req.postDataJSON();calls.push(body);
+    if(body.action==='request'){
+     assert.equal(body.email,'cafe@example.test');
+     return route.fulfill({json:{challengeId:'demo-challenge'}});
+    }
+    if(body.action==='verify'){
+     assert.equal(body.challengeId,'demo-challenge');assert.equal(body.code,'123456');
+     return route.fulfill({json:{emailProof:'test-proof'}});
+    }
+    assert.equal(body.action,'register_quick');assert.match(body.deviceKey,/^[a-f0-9]{64}$/);
     return route.fulfill({json:{status:existing?'recovery_required':'ready'}});
    }
    if(u.pathname.endsWith('loyalty-portal')){
+    if(u.searchParams.get('view')==='wallet')return route.fulfill({json:{ok:true,availability:{apple:true,google:true}}});
     const body=req.method()==='POST'?req.postDataJSON():{};calls.push(body);
-    if(body.action)return route.fulfill({json:{ok:true,installUrl:'https://bmood.test/wallet'}});
-    if(req.method()==='POST')assert.ok(body.deviceKey);return route.fulfill({json:{ok:true,token:'fixture',customer:{customer:{name:'Cliente de prueba'},profile:{loyaltyProgram:'hybrid',availableCashbackBalance:0,currentProgressVisits:0,visitsPerReward:6},wallet:{passes:[]}}}});
+    const customer={customer:{name:'Cliente de prueba'},profile:{loyaltyProgram:'hybrid',availableCashbackBalance:0,currentProgressVisits:0,visitsPerReward:6},wallet:{passes:[]}};
+    if(body.action==='protect_access'){
+      assert.equal(body.emailProof,'test-proof');assert.equal(body.deviceKey,calls[0].deviceKey);assert.equal(body.token,'fixture');
+      return route.fulfill({json:{ok:true,token:'verified',customer}});
+    }
+    if(body.action)return route.fulfill({json:{ok:true,installUrl:'https://bmood.test/.netlify/functions/apple-wallet-pass?passId=fixture&token=fixture'}});
+    if(req.method()==='POST')assert.ok(body.deviceKey);
+    return route.fulfill({json:{ok:true,token:'fixture',customer,canProtectAccess:true}});
    }
-   if(u.pathname==='/wallet')return route.fulfill({contentType:'text/html',body:'<h1>Wallet aislado</h1>'});
+   if(u.pathname.endsWith('/apple-wallet-pass'))return route.fulfill({contentType:'text/html',body:'<h1>Wallet aislado</h1>'});
    if(u.hostname!=='bmood.test')return route.fulfill({status:204,body:''});
    const f=resolve(root,`.${u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname}`);
    if(!f.startsWith(root+'/'))return route.abort();
@@ -31,6 +47,11 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   await page.goto('https://bmood.test/recompensas/');
   const form=page.locator('[data-enrollment-form]');await form.waitFor();
   assert.equal(await form.locator('[name=email]').isVisible(),false);
+  for (const selector of ['select[name=countryCode]', '.enrollment-check:has([name=privacyAccepted])', '.enrollment-check a']) {
+    const area = await form.locator(selector).boundingBox();
+    assert.ok(area && area.width >= 44 && area.height >= 44, engineName + ' ' + name + ': ' + selector);
+  }
+  assert.equal(await form.locator('[name=privacyAccepted]').isChecked(), false);
   await form.locator('[name=name]').fill('Cliente de prueba');await form.locator('[name=phone]').fill('2221234567');
   await form.locator('[name=privacyAccepted]').check();
   await form.screenshot({path:`${out}/${engineName}-${name}-join.png`});
@@ -38,9 +59,25 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   await page.locator('[data-portal-results]:not([hidden])').waitFor();
   assert.equal(calls[0].enrollment.email,'');assert.equal(calls[0].enrollment.birthdayDay,undefined);
   await page.locator('[data-portal-results]').screenshot({path:`${out}/${engineName}-${name}-wallet.png`});
-  await page.getByRole('button',{name:'Agregar a Apple Wallet',exact:true}).click();await page.waitForURL('**/wallet');
+  await page.locator('[data-rewards-portal]').dispatchEvent('enrollment:expired');
+  await form.locator('[name=phone]').fill('522221234567');
+  await page.locator('[data-resume]').click();
+  await page.locator('[data-portal-results]:not([hidden])').waitFor();
+  assert.equal(calls.at(-1).deviceKey,calls[0].deviceKey);
+  assert.equal(calls.at(-1).phone,'+522221234567');
+  await page.getByRole('button',{name:'Agregar a Apple Wallet',exact:true}).click();await page.waitForURL('**/apple-wallet-pass?**');
   await page.goto('https://bmood.test/recompensas/');
-  await page.getByRole('button',{name:'Cerrar consulta',exact:true}).click();existing=true;
+  const backup=page.locator('[data-backup]');
+  await backup.locator('summary').click();
+  await backup.locator('[name=backupEmail]').fill('cafe@example.test');
+  await backup.getByRole('button',{name:'Enviar código'}).click();
+  await backup.locator('[name=backupCode]').fill('123456');
+  await backup.getByRole('button',{name:'Confirmar correo'}).click();
+  await backup.waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('bmc-rewards-device')),null);
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('bmood_rewards_portal_token')),'verified');
+  await page.getByRole('button',{name:'Salir y cerrar consulta',exact:true}).click();existing=true;
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('bmc-rewards-device')),null);
   await form.locator('[name=name]').fill('Otro intento');await form.locator('[name=phone]').fill('2221234567');await form.locator('[name=privacyAccepted]').check();
   await page.getByRole('button',{name:'Crear mi tarjeta',exact:true}).click();
   await page.getByText('No pudimos crear una tarjeta nueva con estos datos.',{exact:false}).waitFor();

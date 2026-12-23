@@ -29,15 +29,22 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
           const responses={request:{challengeId:'isolated-challenge'},verify:{emailProof:'isolated-proof'},register:{status:'ready'}};
           return route.fulfill({json:responses[body.action]});
         }
+        if(url.pathname.endsWith('/loyalty-portal')&&url.searchParams.get('view')==='wallet'){
+          assert.equal(request.headers().authorization,'Bearer isolated-token');
+          return route.fulfill({json:{ok:true,availability:{apple:true,google:true}}});
+        }
         if(url.pathname.endsWith('/loyalty-portal')&&request.method()==='POST'){
           const body=request.postDataJSON();
           if(body.action?.startsWith('issue_')){
             calls.push(body);assert.equal(body.token,'isolated-token');
             if(walletFailure){walletFailure=false;return route.fulfill({status:503,json:{error:'Tarjeta temporalmente no disponible. Intenta de nuevo.'}});}
-            return route.fulfill({json:{ok:true,installUrl:`https://bmood.test/wallet-test/${body.action}`}});
+            const installUrl=body.action==='issue_apple_wallet'
+              ? 'https://bmood.test/.netlify/functions/apple-wallet-pass?passId=fixture&token=fixture'
+              : 'https://pay.google.com/gp/v/save/fixture';
+            return route.fulfill({json:{ok:true,installUrl}});
           }
         }
-        if(url.pathname.startsWith('/wallet-test/')) return route.fulfill({contentType:'text/html',body:'<h1>Destino Wallet de prueba</h1>'});
+        if(url.pathname.endsWith('/apple-wallet-pass')||url.pathname==='/gp/v/save/fixture') return route.fulfill({contentType:'text/html',body:'<h1>Destino Wallet de prueba</h1>'});
         if(url.pathname.endsWith('/loyalty-portal')&&pendingLink) return route.fulfill({status:409,json:{code:'account_not_linked',error:'Activa tu acceso para continuar.'}});
         if(url.pathname.endsWith('/loyalty-portal'))return route.fulfill({json:{ok:true,token:'isolated-token',customer:{customer:{name:'Registro aislado'},profile:{loyaltyProgram:'hybrid',availableCashbackBalance:0,currentProgressVisits:0,visitsPerReward:6},wallet:{passes:[]}}}});
         if(url.hostname!=='bmood.test')return route.fulfill({status:204,body:''});
@@ -49,7 +56,9 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       const form=page.locator('[data-enrollment-form]');await form.waitFor();
       assert.equal(await page.locator('#rewards-title').textContent(),'Rewards');
       assert.equal(await page.locator('#how-title').textContent(),'Tu café. Más beneficios.');
-      assert.equal(await page.locator('.rewards-how__steps article').nth(1).locator('p').textContent(),'Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.');
+      const beverages=page.locator('.rewards-how__steps article').nth(1);
+      assert.equal(await beverages.locator('[data-program-copy]').textContent(),'Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.');
+      assert.match(await beverages.locator('[data-hybrid-only]').textContent(),/6 sellos.*Espresso.*Cold Brew/);
       assert.equal(await page.locator('[data-portal-form]').isVisible(),false);
       assert.equal(await form.locator('[name=marketingAccepted]').isChecked(),false);
       assert.equal(await form.locator('[name=mode][value=register]').isChecked(),true,'New visitors start in registration');
@@ -104,7 +113,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       assert.equal(await page.getByRole('button',{name:'Agregar a Apple Wallet',exact:true}).isEnabled(),true);
       for(const platform of ['Apple Wallet','Google Wallet']){
         await page.getByRole('button',{name:`Agregar a ${platform}`,exact:true}).click();
-        await page.waitForURL('**/wallet-test/**');
+        await page.waitForURL(platform==='Apple Wallet'?'**/apple-wallet-pass?**':'**/gp/v/save/fixture');
         await page.goto('https://bmood.test/recompensas/');
         await page.locator('[data-portal-results]:not([hidden])').waitFor();
       }

@@ -33,8 +33,12 @@
     <meta name="twitter:image" content="https://bmoodcoffee.com/assets/home/hero-community.jpg" />
 
     <link rel="icon" href="/assets/bettermood_logo-10.png" />
-    <link rel="stylesheet" href="/home.css" />
-    <link rel="stylesheet" href="./rewards.css?v=20261030-rewards" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="preload" as="font" type="font/woff" href="/freak/fonts/Metropolis-SemiBold.woff" crossorigin />
+    <link rel="stylesheet" href="./rewards.css?v=rw1" />
+    <link rel="stylesheet" href="./enrollment.css?v=rw1" />
+    <link rel="modulepreload" href="./enrollment.js?v=rw1" />
+    <link rel="modulepreload" href="./portal.js?v=rw1" />
     <script src="/data/site-data.js" defer></script>
     <script type="application/ld+json">
       {
@@ -74,12 +78,12 @@
               {
                 "@type": "Question",
                 "name": "¿Cuándo obtengo la bebida gratis?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Al completar 6 sellos se genera una recompensa para una bebida de la selección vigente: Espresso, Americano, Cappuccino, Latte, Flat White o Cold Brew." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Al completar 6 sellos se genera una recompensa para una bebida de la selección vigente: Espresso Doble, Americano, Cappuccino, Latte, Flat White o Cold Brew." }
               },
               {
                 "@type": "Question",
                 "name": "¿Cómo agrego la tarjeta a Wallet?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Después de verificar tu cuenta, verás Apple Wallet o Google Wallet cuando la tarjeta esté disponible para tu perfil." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Abre tu tarjeta y elige la opción de Wallet disponible para tu celular. También puedes mostrar tu QR desde esta página." }
               }
             ]
           }
@@ -87,77 +91,45 @@
       }
     </script>
   </head>
-  <body class="rewards-page">
+  <body class="rewards-page" data-rewards-portal>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
     <header class="site-header" data-rewards-header>
       <a class="brand" href="/" aria-label="Better Mood Coffee, inicio">
-        <img src="/assets/bettermood_logo-10.png" alt="Better Mood Coffee" width="126" height="102" />
+        <img src="/assets/home/bettermood-logo-180.png" alt="Better Mood Coffee" width="90" height="73" />
       </a>
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="rewards-nav"
-        aria-label="Abrir menú"
-        data-rewards-nav-toggle
-      >
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="main-nav" id="rewards-nav" aria-label="Navegación principal" data-rewards-nav>
-        <a href="/coffee-lab/">Coffee Lab</a>
+      <nav id="rewards-nav" aria-label="Navegación principal" data-rewards-nav>
         <a href="/menu/">Menú</a>
+        <a href="/coffee-lab/">Coffee Lab</a>
         <a href="/#sucursales">Ubicación</a>
       </nav>
-
-      <a
-        class="button button--primary header-cta"
-        href="#rewards-lookup"
-        data-event="click_rewards_check_balance"
-        data-cta="header-consultar-saldo" data-enrollment-mode="login"
-      >Inicia sesión</a>
+      <div class="header-actions">
+        <a class="glass-link" href="#condiciones" data-guest><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#CircleHelp"></use></svg> Cómo funciona</a>
+        <button class="glass-link" type="button" data-enrollment-signout aria-label="Salir y cerrar consulta" hidden>Salir <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#LogOut"></use></svg></button>
+        <button class="glass-link" type="button" data-portal-reset hidden>Cerrar consulta <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#LogOut"></use></svg></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="rewards-nav" aria-label="Abrir menú" data-rewards-nav-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </header>
 
     <main id="contenido">
-      <section
-        class="rewards-hero section"
-        id="consulta-saldo"
-        aria-labelledby="rewards-title"
-        data-rewards-portal
-      >
-        <div class="rewards-hero__intro reveal">
-          <div class="rewards-hero__copy">
-            <p class="rewards-eyebrow">BETTER MOOD</p>
-            <h1 id="rewards-title">Rewards</h1>
-
-            <p class="rewards-hero__benefit" data-program-copy data-copy-legacy="Tu saldo y tu tarjeta, siempre contigo." data-copy-hybrid="5% de saldo en tus compras + una bebida al completar 6 sellos.">5% de saldo en tus compras + una bebida al completar 6 sellos.</p>
-            <div class="rewards-hero__actions">
-              <a class="button button--primary" href="#rewards-lookup" data-enrollment-mode="register" data-event="click_rewards_activate" data-cta="hero-activar-cuenta">Únete gratis</a>
-              <a class="button button--outline" href="#rewards-lookup" data-enrollment-mode="login" data-event="click_rewards_check_balance" data-cta="hero-consultar-saldo">Inicia sesión</a>
+      <h1 class="enrollment-sr">Better Mood Rewards</h1>
+      <section class="join" id="consulta-saldo" aria-labelledby="rewards-title" data-guest>
+        <div class="join-intro">
+          <div class="mood-pass join-pass">
+            <h2 id="rewards-title">Rewards</h2>
+            <div class="pass-rules">
+              <strong data-program-copy data-copy-legacy="Tu saldo a la mano" data-copy-hybrid="5% de cashback">Tu saldo a la mano</strong>
+              <strong data-program-copy data-copy-legacy="Tu tarjeta digital" data-copy-hybrid="6 sellos = 1 bebida">Tu tarjeta digital</strong>
             </div>
-            <a class="rewards-benefits-link" href="#condiciones">Conoce tus beneficios</a>
+            <img src="./moody-saludo.svg" width="320" height="320" alt="" fetchpriority="high" />
           </div>
-          <img class="rewards-hero__photo" src="/assets/home/hero-community.jpg" alt="Bebidas recién preparadas en Better Mood" width="1800" height="1126" fetchpriority="high" />
+          <p class="join-note"><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Smartphone"></use></svg> Gratis y sin descargar una app.</p>
         </div>
-
-        <article class="rewards-lookup reveal reveal--late" id="rewards-lookup" aria-labelledby="lookup-title">
-          <div class="rewards-lookup__heading">
-            <h2
-              id="lookup-title"
-              data-program-copy
-              data-copy-legacy="Teléfono y cumpleaños. Eso es todo."
-              data-copy-hybrid="Regístrate o consulta tu cuenta."
-            >Regístrate o consulta tu cuenta.</h2>
-            <p
-              data-program-copy
-              data-copy-legacy="Usaremos estos datos para buscar la cuenta asociada."
-              data-copy-hybrid="Usaremos tu correo verificado para proteger tu cuenta y mostrar sus beneficios."
-            >Usaremos tu correo verificado para proteger tu cuenta y mostrar sus beneficios.</p>
-          </div>
-
-          <form class="rewards-form" data-portal-form novalidate>
+        <div id="rewards-lookup" class="access" aria-labelledby="lookup-title">
+          <h2 id="lookup-title" class="enrollment-sr">Tu cuenta Rewards</h2>
+          <div data-enrollment-root hidden></div>
+          <form class="rewards-form" data-portal-form novalidate hidden>
             <label class="rewards-field rewards-field--phone">
               <span>Teléfono</span>
               <input
@@ -197,7 +169,7 @@
                 data-event="rewards_help_whatsapp_click"
                 data-cta="form-ayuda-whatsapp"
               >Ayuda por WhatsApp</a>
-              <button class="rewards-form__reset" type="button" data-portal-reset hidden>Cerrar consulta</button>
+
             </div>
 
             <p class="rewards-form__privacy">
@@ -205,159 +177,126 @@
               <a href="/aviso-privacidad.html">Ver aviso de privacidad</a>.
             </p>
           </form>
-          <div data-enrollment-root hidden></div>
-          <p class="rewards-form__status" data-portal-status role="status" aria-live="polite">También puedes pedir ayuda en caja o por WhatsApp.</p>
-        </article>
-
-        <article class="rewards-results" data-portal-results hidden aria-labelledby="results-title">
-          <div class="rewards-results__head">
-            <div>
-              <p class="rewards-label">Better Mood Rewards</p>
-              <h2 id="results-title" data-portal-name>Cliente Better Mood</h2>
-              <p class="rewards-muted" data-portal-phone></p>
-            </div>
-            <strong class="rewards-level" data-portal-level>Pendiente</strong>
-          </div>
-
-          <div class="rewards-wallet" data-portal-wallet hidden>
-            <div>
-              <p class="rewards-label">Tu tarjeta digital</p>
-              <p data-portal-wallet-note>Elige dónde guardar tu tarjeta. Muéstrala en caja en tu próxima visita.</p>
-            </div>
-            <div><div class="rewards-wallet__links" data-portal-wallet-links></div><p class="rewards-wallet__status" data-wallet-status role="status" aria-live="polite"></p></div>
-          </div>
-
-          <div class="rewards-balances" role="group" aria-label="Resumen de saldo">
-            <div>
-              <span>Saldo disponible</span>
-              <strong data-portal-balance>$0.00</strong>
-            </div>
-            <div>
-              <span>Saldo pendiente</span>
-              <strong data-portal-pending>$0.00</strong>
-            </div>
-            <div>
-              <span>Consumo del mes</span>
-              <strong data-portal-month-spend>$0.00</strong>
-            </div>
-          </div>
-
-          <div class="rewards-result__secondary" data-portal-legacy-progress>
-            <div>
-              <span>Saldo generado este mes</span>
-              <strong data-portal-month-earned>$0.00</strong>
-            </div>
-            <div>
-              <span data-portal-progress-title>Progreso de nivel</span>
-              <strong data-portal-next-amount>$0.00</strong>
-              <small data-portal-next-label>Ya estás en el nivel más alto.</small>
-            </div>
-          </div>
-
-          <div class="rewards-result__loyalty" data-portal-loyalty hidden>
-            <div>
-              <span>Sellos actuales</span>
-              <strong data-portal-stamps>0 de 6</strong>
-              <small>Una visita por cliente, sucursal y día de operación.</small>
-            </div>
-            <div>
-              <span>Bebidas gratis disponibles</span>
-              <strong data-portal-free-drinks>0</strong>
-              <small>Espresso, Americano, Cappuccino, Latte, Flat White o Cold Brew.</small>
-            </div>
-          </div>
-
-          <div class="rewards-result__meta">
-            <p data-portal-expiry>Sin vencimientos cercanos.</p>
-            <p data-portal-session></p>
-          </div>
-
-          <div class="rewards-movements">
-            <div class="rewards-movements__head">
-              <h3>Movimientos recientes</h3>
-              <span>Últimos 12</span>
-            </div>
-            <div class="rewards-movement-list" data-portal-movements></div>
-          </div>
-        </article>
+          <p class="status" data-portal-status role="status" aria-live="polite">Preparando tu tarjeta…</p>
+          <button class="glass-link" type="button" data-retry-access hidden><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#RefreshCw"></use></svg> Reintentar</button>
+          <noscript>Activa JavaScript para usar tu tarjeta de Rewards.</noscript>
+        </div>
       </section>
 
-      <section class="rewards-how section" id="condiciones" aria-labelledby="how-title">
+      <article class="account" data-portal-results hidden aria-labelledby="results-title">
+        <div class="account-title">
+          <h2 id="results-title" tabindex="-1">Hola, <span data-portal-name></span></h2>
+          <button class="icon-button" type="button" title="Actualizar saldo" aria-label="Actualizar saldo" data-portal-refresh><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#RefreshCw"></use></svg></button>
+        </div>
+        <div class="card-column">
+          <section class="mood-pass member-pass" aria-label="Tu tarjeta Rewards">
+            <div class="balance">
+              <b data-portal-balance></b>
+              <span>Cashback disponible</span>
+              <small data-portal-level></small>
+            </div>
+            <img src="./moody-pausa.svg" width="240" height="240" alt="" />
+            <div data-portal-loyalty hidden>
+              <div class="stamp-row" data-stamp-row aria-hidden="true"></div>
+              <div class="stamp-label"><strong><span data-portal-stamps></span> sellos</strong><span data-stamp-progress></span></div>
+            </div>
+          </section>
+          <div class="perk" data-benefit hidden><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Coffee"></use></svg><strong data-benefit-title></strong><a href="#opciones-bebida">Ver opciones</a></div>
+          <div class="perk birthday" data-birthday-perk hidden><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Gift"></use></svg><span data-birthday-copy></span></div>
+          <div class="digital" data-digital>
+            <button class="qr" data-qr-open aria-label="Ampliar código QR" type="button" hidden><img data-portal-qr width="156" height="156" alt="Tu QR de Rewards" /></button>
+            <div class="passes">
+              <h2>Tu tarjeta digital</h2>
+              <p data-portal-wallet-note>Muestra el QR en caja.</p>
+              <span data-portal-folio></span>
+            </div>
+            <div data-portal-wallet hidden>
+              <div class="wallet-links" data-portal-wallet-links></div>
+            </div>
+          </div>
+          <dialog class="qr-modal" aria-label="Tarjeta para mostrar en caja" data-qr-dialog>
+            <h2>Better Mood Rewards</h2>
+            <img width="310" height="310" alt="Código QR personal" data-qr-large />
+            <form method="dialog"><button class="button button--primary">Cerrar</button></form>
+          </dialog>
+          <p class="status" data-wallet-status role="status" aria-live="polite"></p>
+          <details class="backup" data-backup hidden>
+            <summary>
+              <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#ShieldCheck"></use></svg>
+              <span>Vincular correo <small>Opcional</small><small>Para volver si cierras esta pestaña.</small></span>
+            </summary>
+            <p>Te enviaremos un código para verificar tu correo. No te inscribe a promociones.</p>
+            <form data-backup-form>
+              <label class="rewards-field"><span>Correo de recuperación</span><input type="email" name="backupEmail" autocomplete="email" autocapitalize="none" maxlength="254" required /></label>
+              <label class="rewards-field" hidden><span>Código de tu correo</span><input type="text" name="backupCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" disabled /></label>
+              <p class="status" role="status" data-backup-note></p>
+              <button class="button button--primary" type="submit">Enviar código</button>
+              <button class="glass-link" type="reset" hidden>Cambiar correo</button>
+            </form>
+          </details>
+        </div>
 
-        <h2 id="how-title" class="reveal">Tus beneficios</h2>
+        <div class="history">
+          <details class="account-details">
+            <summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Wallet"></use></svg> Mi saldo <small data-release></small></summary>
+            <dl>
+              <div><dt>Por liberarse</dt><dd data-portal-pending></dd></div>
+              <div><dt>Compras del mes</dt><dd data-portal-month-spend></dd></div>
+              <div><dt>Cashback del mes</dt><dd data-portal-month-earned></dd></div>
+              <div><dt data-portal-progress-title></dt><dd data-portal-next-amount></dd></div>
+              <div data-portal-legacy-progress><dt>Próximo nivel</dt><dd data-portal-next-label></dd></div>
+              <div data-reward-count><dt>Bebidas disponibles</dt><dd data-portal-free-drinks></dd></div>
+            </dl>
+            <p data-release-time></p>
+            <p data-portal-expiry></p>
+          </details>
+          <section class="activity">
+            <div class="activity-header">
+              <h2>Movimientos</h2>
+              <button class="text-button" data-ledger-toggle type="button" aria-expanded="false" aria-controls="movements" hidden>Ver todos</button>
+            </div>
+            <div id="movements" data-portal-movements></div>
+          </section>
+          <p class="account-meta"><span data-portal-phone></span> <span data-portal-session></span></p>
+        </div>
+      </article>
+
+      <section class="help" id="condiciones" aria-labelledby="how-title">
+        <h2 id="how-title">Tu café. Más beneficios.</h2>
         <div class="rewards-how__steps">
-          <article class="reveal">
-            <svg viewBox="0 0 96 96" aria-hidden="true"><circle class="reward-icon-fill" cx="48" cy="48" r="44"/><path d="M29 30h36v43H29zM35 24h24v6M36 39h22M36 47h13M36 55h12M36 63h8"/><circle cx="67" cy="62" r="15"/><path d="M67 53v18M72 56h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-7"/></svg>
-            <h3 data-program-copy data-copy-legacy="Tu saldo a la mano" data-copy-hybrid="5% vuelve a ti">5% vuelve a ti</h3>
-            <p data-program-copy data-copy-legacy="Consulta tu saldo y úsalo en caja." data-copy-hybrid="Acumula saldo para tus próximas compras elegibles.">Acumula saldo para tus próximas compras elegibles.</p>
+          <article>
+            <details><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Wallet"></use></svg> ¿Cómo uso mi cashback?</summary>
+              <p data-program-copy data-copy-legacy="Consulta tu saldo disponible antes de pagar en caja." data-copy-hybrid="Recibes 5% en compras elegibles. Las propinas y lo pagado con cashback no generan saldo. Muéstranos tu QR antes de pagar para acumular o canjear.">Consulta tu saldo disponible antes de pagar en caja.</p>
+              <p data-timing hidden></p>
+            </details>
           </article>
-          <article class="reveal reveal--late">
-            <svg viewBox="0 0 96 96" aria-hidden="true"><circle class="reward-icon-fill" cx="48" cy="48" r="44"/><path d="M22 39h44v18a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18zM66 43h5a10 10 0 0 1 0 20h-6M19 81h54M32 28c-8-9 9-11 1-20M48 28c-8-9 9-11 1-20"/><path d="m44 47 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-            <h3 data-program-copy data-copy-legacy="Todo en tu cuenta" data-copy-hybrid="6 sellos, una bebida">6 sellos, una bebida</h3>
-            <p data-program-copy data-copy-legacy="Revisa tus movimientos cuando quieras." data-copy-hybrid="Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.">Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.</p>
+          <article>
+            <details id="opciones-bebida"><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Coffee"></use></svg> ¿Qué bebida puedo elegir?</summary>
+              <p data-program-copy data-copy-legacy="Consulta tus beneficios disponibles en tu cuenta." data-copy-hybrid="Un sello por día y sucursal con compra elegible. Tú eliges de la selección vigente.">Consulta tus beneficios disponibles en tu cuenta.</p>
+              <p data-hybrid-only hidden>Con 6 sellos: Espresso Doble, Americano, Cappuccino, Latte, Flat White o Cold Brew.</p>
+            </details>
           </article>
-          <article class="reveal reveal--late">
-            <svg viewBox="0 0 96 96" aria-hidden="true"><circle class="reward-icon-fill" cx="48" cy="48" r="44"/><rect x="28" y="14" width="40" height="68" rx="8"/><path d="M42 21h12M43 75h10"/><rect x="36" y="34" width="9" height="9"/><rect x="51" y="34" width="9" height="9"/><rect x="36" y="49" width="9" height="9"/><path d="M52 49h8v9h-4v6M50 62h-5"/></svg>
-            <h3>Tu tarjeta, contigo</h3>
-            <p>Consulta tus beneficios y guarda tu tarjeta en Apple Wallet o Google Wallet cuando esté disponible.</p>
+          <article>
+            <details><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Smartphone"></use></svg> ¿Cómo guardo mi tarjeta?</summary>
+              <p>Abre tu tarjeta y elige la opción de Wallet disponible en tu celular. Confirma en tu dispositivo. También puedes mostrar el QR desde esta página.</p>
+            </details>
+          </article>
+          <article>
+            <details><summary><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#ShieldCheck"></use></svg> ¿Cómo recupero mi cuenta?</summary>
+              <p>Usa tu celular y el código de tu correo verificado. Si no vinculaste un correo, conserva tu tarjeta de Wallet y solicita ayuda para recuperar el acceso sin perder tu saldo.</p>
+              <a href="https://wa.me/message/WQWEEODGY6H2P1" target="_blank" rel="noopener noreferrer" data-site-link="whatsappGeneral" data-event="rewards_help_whatsapp_click" data-cta="faq-ayuda">Ayuda por WhatsApp <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#ArrowUpRight"></use></svg></a>
+            </details>
           </article>
         </div>
-        <p class="rewards-how__note">Crea tu cuenta, muestra tu tarjeta en caja y disfruta. <a href="#faq-title">Ver condiciones</a></p>
-      </section>
-
-      <section class="rewards-help section" aria-labelledby="faq-title">
-        <div class="rewards-help__faq reveal">
-          <h2 id="faq-title">Preguntas frecuentes</h2>
-          <div class="rewards-faq">
-            <details>
-              <summary>¿Cómo me registro?<span aria-hidden="true"></span></summary>
-              <p>Crea una tarjeta nueva con nombre y celular, sin código. El cumpleaños es opcional. Si ya tienes una tarjeta, recupera su acceso para conservar tu saldo.</p>
-            </details>
-            <details>
-              <summary>¿Cómo obtengo cashback y sellos?<span aria-hidden="true"></span></summary>
-              <p data-program-copy data-copy-legacy="Cuando aparezca como disponible en tu consulta. Confirma el monto en caja antes de pagar." data-copy-hybrid="Cada compra elegible pagada genera 5% de cashback y un sello por cliente, sucursal y día. Las propinas y la parte pagada con cashback no generan cashback.">Cada compra elegible pagada genera 5% de cashback y un sello por cliente, sucursal y día. Las propinas y la parte pagada con cashback no generan cashback.</p>
-            </details>
-            <details>
-              <summary>¿Cuándo obtengo la bebida gratis?<span aria-hidden="true"></span></summary>
-              <p data-program-copy data-copy-legacy="Es un movimiento que todavía no aparece como disponible. Consulta su estado antes de usarlo." data-copy-hybrid="Al completar 6 sellos se genera una recompensa para Espresso, Americano, Cappuccino, Latte, Flat White o Cold Brew.">Al completar 6 sellos se genera una recompensa para Espresso, Americano, Cappuccino, Latte, Flat White o Cold Brew.</p>
-            </details>
-            <details>
-              <summary>¿Cómo agrego la tarjeta a Wallet?<span aria-hidden="true"></span></summary>
-              <p data-program-copy data-copy-legacy="Después de abrir tu cuenta, verás Apple Wallet o Google Wallet si esa opción está disponible para tu perfil." data-copy-hybrid="Después de verificar tu cuenta, verás Apple Wallet o Google Wallet cuando la tarjeta esté disponible para tu perfil.">Después de abrir tu cuenta, verás Apple Wallet o Google Wallet si esa opción está disponible para tu perfil.</p>
-            </details>
-          </div>
-        </div>
-
-        <aside class="rewards-help__activation reveal reveal--late">
-          <h2>¿Necesitas ayuda?</h2>
-          <p>Si ya tienes tarjeta, conserva tu cuenta. Te ayudamos a recuperar el acceso.</p>
-          <a
-            class="button button--primary"
-            href="https://wa.me/message/WQWEEODGY6H2P1"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-site-link="whatsappGeneral"
-            data-event="click_rewards_activate"
-            data-cta="faq-activar-cuenta"
-          >Hablar por WhatsApp</a>
-        </aside>
       </section>
     </main>
 
-    <footer class="site-footer rewards-footer">
-      <a class="brand brand--footer" href="/" aria-label="Better Mood Coffee, inicio">
-        <img src="/assets/bettermood_logo-10.png" alt="Better Mood Coffee" width="126" height="102" loading="lazy" />
-      </a>
-      <div class="footer-links">
-        <a href="/menu/">Menú</a>
-        <a href="/#sucursales">Ubicación</a>
-        <a href="https://instagram.com/bettermood.coffee" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="/aviso-privacidad.html">Privacidad</a>
-      </div>
-      <p>La Paz, Puebla, México.</p>
+    <footer class="rewards-footer">
+      <a href="/">Better Mood Coffee</a>
+      <a href="https://instagram.com/bettermood.coffee" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="/aviso-privacidad.html">Privacidad</a>
     </footer>
-
-    <script src="./rewards.js" defer></script>
-    <script src="/script.js?v=20261113-quick" defer></script>
+    <script src="./rewards.js?v=rw1" defer></script>
+    <script src="/script.js?v=rw1" defer></script>
   </body>
 </html>

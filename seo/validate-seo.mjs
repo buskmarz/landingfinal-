@@ -68,6 +68,7 @@ async function validatePublicShell() {
     )
   );
   const rewards = sharedPages[2];
+  const enrollment = await fs.readFile(path.join(rootDir, "recompensas", "enrollment.js"), "utf8");
   const rewardsCss = await fs.readFile(path.join(rootDir, "recompensas", "rewards.css"), "utf8");
 
   assert(!home.includes('"@type": "CoffeeShop"'), "Home uses invalid CoffeeShop schema type");
@@ -90,8 +91,10 @@ async function validatePublicShell() {
   assert(rewards.includes('<link rel="canonical" href="https://bmoodcoffee.com/recompensas/" />'), "Rewards canonical missing");
   assert((rewards.match(/<h1\b/gi) ?? []).length === 1, "Rewards must have one H1");
   assert(
-    rewards.includes("5% de saldo en tus compras + una bebida al completar 6 sellos.")
-      && rewards.includes("Únete gratis") && rewards.includes("Inicia sesión"),
+    rewards.includes('data-copy-hybrid="5% de cashback"') && rewards.includes('data-copy-hybrid="6 sellos = 1 bebida"')
+      && enrollment.includes("applyProgramCopy(status.hybridProgramActive === true)")
+      && rewards.includes("data-enrollment-root") && enrollment.includes("Crear mi tarjeta")
+      && enrollment.includes("Ya tengo cuenta") && enrollment.includes("privacyAccepted"),
     "Rewards primary task is unclear"
   );
   assert(rewards.includes("/#sucursales") && home.includes('id="sucursales"'), "Rewards menu link does not reach the branch selector");

@@ -18,24 +18,22 @@
     });
   });
 
-  function updateHeader() {
-    header?.classList.toggle('is-scrolled', window.scrollY > 20);
-  }
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-    reveals.forEach(function (item) { observer.observe(item); });
-  } else {
-    reveals.forEach(function (item) { item.classList.add('is-visible'); });
-  }
-
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+      toggle.click();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (nav?.classList.contains("is-open") && !header.contains(event.target)) toggle.click();
+  });
+  document.querySelector("[data-retry-access]")?.addEventListener("click", () => location.reload());
+  document.querySelector("[data-benefit] a")?.addEventListener("click", event => {
+    const options = document.getElementById("opciones-bebida");
+    if (!options) return;
+    event.preventDefault();
+    options.open = true;
+    options.querySelector("summary").focus({preventScroll:true});
+    options.scrollIntoView({block:"center"});
+  });
 })();
