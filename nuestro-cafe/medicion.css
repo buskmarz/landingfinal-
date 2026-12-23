@@ -1,0 +1,6 @@
+[data-meta-choice] { max-width: 36rem; margin: 1rem auto; padding: 0 1rem; color: #49382b; font: 500 .875rem/1.45 system-ui,sans-serif; }
+[data-meta-choice] details { background: #fffaf1; border-radius: 1rem; padding: .2rem 1rem; }
+[data-meta-choice] summary { cursor:pointer; padding:.75rem 0; font-weight:600; }
+[data-meta-choice] p { margin:0 0 .65rem; }
+[data-meta-choice] a { text-decoration:underline; color:inherit; }
+[data-meta-choice] button { font:inherit; font-weight:600; background:white; color:#302519; border:1px solid #967a5e; border-radius:2rem; min-height:44px; padding:0 1rem; margin:0 .4rem .6rem 0; cursor:pointer; }

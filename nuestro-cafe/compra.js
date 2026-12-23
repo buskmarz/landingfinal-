@@ -232,6 +232,10 @@ function updateTotal() {
   quoteButton.disabled = !!pendingQuote || tooMany;
   if (!product) return;
   submit.disabled = busy || (national && !priced) || (collect && !inputs.pickupPointId.value);
+  const subtotal = product.unitPrice * Number(inputs.quantity.value);
+  const deliveryText = national && !priced ? 'Envío por cotizar' :
+    delivery || national ? 'Envío ' + pesos(Number((amount()-subtotal).toFixed(2))) : 'Recogida gratis';
+  form.querySelector('[data-breakdown]').textContent = 'Café ' + pesos(subtotal) + ' · ' + deliveryText;
   total.textContent = national && !priced ? 'Por cotizar' : pesos(amount()) + ' MXN';
 }
 
@@ -259,6 +263,7 @@ async function loadProduct() {
     deliveryFeeLabel.textContent = '+' + pesos(deliveryFee);
     fields.hidden = false;
     fields.disabled = false;
+    document.dispatchEvent(new Event('coffee:available'));
     setStatus('');
     updateTotal();
   } catch {
@@ -339,6 +344,7 @@ form.addEventListener('submit', async event => {
       const channel = sessionStorage.getItem('bm-finca-channel');
       if (channel) payload.campaignChannel = channel;
     } catch (_) { /* Checkout also works without browser storage. */ }
+    try { payload.meta = window.coffeeMeasurement?.(); } catch { /* Optional measurement */ }
     const response = await fetch('/api/coffee-natural-checkout', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},

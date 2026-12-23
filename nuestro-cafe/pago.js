@@ -16,7 +16,10 @@ function releaseDraft(id) {
   } catch (_) { /* Status can still be read without browser storage. */ }
 }
 
+let timer;
+let remaining = 5;
 async function checkOrder() {
+  clearTimeout(timer);
   if (!order) {
     render('No encontramos el identificador del pedido.', 'error');
     refresh.disabled = true;
@@ -54,7 +57,12 @@ async function checkOrder() {
     } else if (info.paymentStatus === 'failed' || info.status === 'payment_failed') {
       render('El pago del pedido ' + info.id + ' no fue aprobado.', 'error');
     } else {
-      render('Pedido ' + info.id + ' pendiente de confirmación.');
+      render('Pago pendiente de confirmación. Si ya pagaste, evita repetir el pago. ' +
+        (remaining > 0 ? 'Actualizaremos el estado automáticamente. ' : 'Verifica el estado o consulta por WhatsApp. ') + 'Folio ' + info.id);
+      if (remaining > 0) {
+        remaining--;
+        timer = setTimeout(checkOrder, 6000);
+      }
     }
   } catch (error) {
     render(error.message || 'No pudimos consultar el pedido.', 'error');
