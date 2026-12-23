@@ -547,3 +547,9 @@ un despliegue. Comparar el commit publicado con main y comprobar catálogo,
 disponibilidad y `/sistema/api/loyalty-enrollment-auth?action=status`.
 El POS se publica desde TAREASCONTROL antes que la web. Conservar ambos
 proxies de `/sistema/` y el acceso de pedidos de mesa.
+
+## Medición de la tienda Finca Santa Cruz · 23 diciembre 2026
+
+Rama aislada codex/finca-meta desde 53b4af3, publicado en betterland. No cambia Coffee Lab. Medición opcional limitada a /nuestro-cafe/ y /nuestro-cafe/comprar/ en bmoodcoffee.com. PageView, ViewContent e InitiateCheckout por Pixel 1098766229126267 después de aceptar. Purchase exclusivamente por webhook de Orders tras validar importe, firma, referencia y acreditación y ganar la escritura condicional. Total en MXN con envío. No enviar datos del formulario ni el enlace privado. META_CAPI_ACCESS_TOKEN debe ser secreto de Functions en producción. Si Meta falla, no se revierte el pago ni se reenvía automáticamente. Revisar coffee_meta_purchase_not_confirmed. No contar retornos del navegador como pagos.
+
+Verificado localmente con respuestas ficticias mediante npm run build, npm test, node --test scripts/coffee-natural-checkout.test.cjs scripts/coffee-shipping.test.mjs scripts/coffee-meta.test.mjs, node scripts/verify-coffee-bag.mjs y node scripts/verify-meta-coffee.mjs. Falta verificar el token, despliegue, recepción de eventos reales y pago completo antes de activar anuncios de ventas.

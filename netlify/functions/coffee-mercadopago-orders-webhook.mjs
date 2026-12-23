@@ -1,3 +1,4 @@
+import { reportPurchase } from "../lib/coffee-meta.mjs";
 import { getStore } from "@netlify/blobs";
 import { orderResponse as json } from "./coffee-commerce-shared.js";
 import {
@@ -47,8 +48,10 @@ export async function ordersWebhook(request, getOrderStore = getStore) {
       return json(200, { received: true, unchanged: true });
     }
     const now = new Date().toISOString();
+    const paymentRecord = {...order};
+    if (approved || checkoutClosed || needsReview) delete paymentRecord.metaAttribution;
     const updated = await store.setJSON(key, {
-      ...order,
+      ...paymentRecord,
       providerOrderId,
       checkoutClosed,
       status,
@@ -58,6 +61,7 @@ export async function ordersWebhook(request, getOrderStore = getStore) {
       ...(needsReview ? { pickupStatus: "not_ready" } : {}),
     }, { onlyIfMatch: stored.etag });
     if (!updated?.modified) return json(503, { error: "Order changed; retry notification" });
+    if (approved) await reportPurchase(order, config, now);
     return json(200, { received: true });
   } catch {
     return json(503, { error: "Unable to confirm payment status" });

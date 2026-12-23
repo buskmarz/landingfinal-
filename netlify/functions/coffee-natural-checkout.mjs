@@ -1,3 +1,4 @@
+import { attribution } from "../lib/coffee-meta.mjs";
 import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import {
@@ -97,6 +98,7 @@ export async function naturalCheckout(request, context, openStore = getStore, ra
         id, fingerprint, status:"pending_payment",paymentStatus:"pending",pickupStatus:"not_ready",
         source:"cafe_natural_page",product,quantity,unitPrice:product.unitPrice,shippingFee,totalAmount,currency:CURRENCY,
         ...(campaignChannels.has(body.campaignChannel) ? {campaignChannel:body.campaignChannel} : {}),
+        ...(process.env.META_CAPI_ACCESS_TOKEN?.trim() ? attribution(request,body,config) : {}),
         ...(national ? {shipping} : {}),
         fulfillment:{method,label:pointId?"Recoger en PuntoPost":national?"Envío nacional":method==="delivery"?DELIVERY_LABEL:"Recoger en Better Mood Coffee La Paz",address:"13 Poniente 2302/F, Col. La Paz, Puebla",deliveryAddress},
         customer,notes,paymentId:"pay_" + body.requestId,createdAt:now,updatedAt:now,paidAt:null,

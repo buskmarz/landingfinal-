@@ -12,6 +12,7 @@
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
     <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
     <link rel="stylesheet" href="/assets/brand-2027/site.css" />
+    <link rel="stylesheet" href="/nuestro-cafe/medicion.css" />
   </head>
   <body class="coffee-shop" data-page-view-event="coffee_bag_checkout_view" data-page-view-cta="finca-compra">
     <header class="shop-header">
@@ -45,7 +46,7 @@
           </div>
           <fieldset class="order-method">
             <legend class="sr-only">Cómo recibir el café</legend>
-            <label><input type="radio" name="fulfillmentMethod" value="pickup" checked /><span>Recoger en La Paz</span></label>
+            <label><input type="radio" name="fulfillmentMethod" value="pickup" checked /><span>Recoger gratis en La Paz</span></label>
             <label><input type="radio" name="fulfillmentMethod" value="delivery" /><span>Envío Puebla <b data-delivery-fee-label></b></span></label>
             <label data-national-option hidden><input type="radio" name="fulfillmentMethod" value="national" disabled /><span>Envío nacional</span></label>
           </fieldset>
@@ -86,6 +87,7 @@
             <label>WhatsApp<input type="tel" name="phone" autocomplete="tel" enterkeyhint="done" inputmode="tel" required maxlength="25" pattern="\+?(?:[ \(\)\-]*\d){10,15}[ \(\)\-]*" title="Escribe un número de WhatsApp con al menos 10 dígitos." /></label>
           </div>
           <label class="order-confirm"><input type="checkbox" name="acceptsTerms" required />Confirmo los datos de mi pedido.</label>
+          <div class="order-help" data-breakdown></div>
           <div class="order-payment">
             <div class="order-total" aria-live="polite">
               <span>Total</span>
@@ -93,13 +95,23 @@
             </div>
             <button class="button button--primary" type="submit" data-event="click_start_coffee_checkout" data-cta="pagar-bolsa">Ir a Mercado Pago</button>
           </div>
+          <p class="order-help">Pagarás en Mercado Pago. Better Mood no recibe los datos de tu tarjeta. <a href="/aviso-privacidad.html#envios-cafe">Privacidad</a></p>
         </fieldset>
         <p data-coffee-checkout-status role="status">Consultando disponibilidad…</p>
         <button class="button button--outline" type="button" data-retry hidden>Volver a consultar</button>
         <noscript>Activa JavaScript para comprar o escríbenos por WhatsApp.</noscript>
       </form>
     </main>
+    <aside hidden data-meta-choice aria-label="Privacidad de anuncios">
+      <details>
+        <summary>Preferencias de publicidad</summary>
+        <p>¿Nos permites usar cookies y compartir visitas y compras con Meta para medir anuncios? Puedes comprar igual si rechazas. <a href="/aviso-privacidad.html#medicion-cafe">Ver detalles</a></p>
+        <button type="button" data-choice="yes">Aceptar</button>
+        <button type="button" data-choice="no">Rechazar</button>
+      </details>
+    </aside>
+    <script src="/nuestro-cafe/medicion.js" defer></script>
     <script src="/home.js?v=finca-canal" defer></script>
-    <script type="module" src="/nuestro-cafe/compra.js?v=finca-canal"></script>
+    <script type="module" src="/nuestro-cafe/compra.js?v=finca-meta1"></script>
   </body>
 </html>
