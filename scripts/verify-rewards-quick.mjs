@@ -50,6 +50,12 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   const form=page.locator('[data-enrollment-form]');await form.waitFor();
   assert.equal(await page.locator('[data-stamp-minimum]').innerText(), '1 sello desde $50');
   assert.equal(await page.getByText('3% de cashback',{exact:true}).isVisible(), true);
+  assert.equal(await page.locator('.join-pass .stamp.filled:visible').count(),6);
+  assert.equal(await page.getByText('1 bebida gratis',{exact:true}).isVisible(),true);
+  await page.evaluate(()=>Promise.all([document.fonts.ready,document.querySelector('.join-pass .pass-signature').decode()]));
+  assert.equal(await page.locator('.join-pass .pass-signature').evaluate(img=>img.naturalWidth>0),true);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.screenshot({path:`${out}/${engineName}-${name}-entry.png`});
   assert.equal(await form.locator('[name=email]').isVisible(),false);
   for (const selector of ['select[name=countryCode]', '.enrollment-check:has([name=privacyAccepted])', '.enrollment-check a']) {
     const area = await form.locator(selector).boundingBox();
