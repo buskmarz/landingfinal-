@@ -920,7 +920,7 @@ if (recomendadorRoot) {
 
 const rewardsPortalRoot = document.querySelector("[data-rewards-portal]");
 if (rewardsPortalRoot) {
-  import("/recompensas/portal.js?v=rw1")
+  import("/recompensas/portal.js?v=rw2")
     .then(({ initPortal }) => initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW))
     .catch(() => {
       rewardsPortalRoot.querySelector("[data-portal-status]").textContent = "No pudimos cargar el acceso.";

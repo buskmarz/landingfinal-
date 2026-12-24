@@ -124,6 +124,7 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
     }
     for (const name of ["portal-folio","stamp-progress","release","release-time","birthday-copy","benefit-title"]) element(name).textContent = "";
     element("stamp-row").replaceChildren();
+    element("pass-drinks").textContent = "";
     element("backup").hidden = true;
   };
 
@@ -294,7 +295,7 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
     if (portalFields.level) {
       const levelName = profile.cashbackLevelLabel || "Bronce";
       const pct = profile.cashbackPct ? `${Number(profile.cashbackPct).toFixed(2)}% de saldo` : "";
-      portalFields.level.textContent = hybrid ? `Rewards · ${Number(profile.cashbackPct ?? 5)}% + sellos` : pct ? `${levelName} · ${pct}` : levelName;
+      portalFields.level.textContent = hybrid ? (profile.cashbackPct != null ? `${Number(profile.cashbackPct)}% de cashback` : "Rewards") : pct ? `${levelName} · ${pct}` : levelName;
     }
     if (portalFields.balance) portalFields.balance.textContent = formatMoney(profile.availableCashbackBalance);
     if (portalFields.pending) portalFields.pending.textContent = formatMoney(profile.pendingCashbackBalance);
@@ -350,6 +351,7 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
     const goal = Number(profile.visitsPerReward || 6);
     const left = Math.max(0,goal-count);
     const free = Number(profile.availableRewardsCount || 0);
+    element("pass-drinks").textContent = free + (free === 1 ? " bebida" : " bebidas");
     const birthday = customer.promo?.birthday;
     const pending = Number(profile.pendingCashbackBalance || 0);
     portalFields.balance.classList.toggle("long-amount", portalFields.balance.textContent.length > 8);
@@ -358,11 +360,10 @@ export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
       for (let n = 0; n < goal; n++) {
         const stamp = document.createElement("span");
         stamp.className = n < count ? "stamp filled" : "stamp";
-        if (n >= count && n === goal-1) stamp.innerHTML = svgIcon("Coffee");
         element("stamp-row").append(stamp);
       }
     }
-    const nextDrink = left === 1 ? "Falta 1 para tu bebida" : `Faltan ${left} para tu bebida`;
+    const nextDrink = left === 1 ? "Falta 1 sello para tu bebida gratis" : `Faltan ${left} sellos para tu bebida gratis`;
     element("stamp-progress").textContent = !left ? "¡Meta alcanzada!" : free > 0
       ? `Próxima en ${left} ${left === 1 ? "sello" : "sellos"}`
       : nextDrink;

@@ -37,7 +37,11 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       });
       await page.goto('https://bmood.test/recompensas/');
       await page.locator('[data-portal-results]:not([hidden])').waitFor();
-      assert.equal(await page.locator('[data-portal-level]').textContent(),'Rewards · 5% + sellos');
+      assert.equal(await page.locator('[data-portal-level]').textContent(),'5% de cashback');
+      assert.equal(await page.locator('.member-pass .stamp').count(),6);
+      assert.equal(await page.locator('.member-pass .stamp.filled').count(),5);
+      assert.equal(await page.locator('[data-pass-drinks]').textContent(),'2 bebidas');
+      assert.equal(await page.locator('[data-qr-open]').isVisible(),false);
       assert.equal(await page.locator('[data-portal-progress-title]').textContent(),'Sellos');
       assert.equal(await page.locator('[data-portal-next-amount]').textContent(),'5 de 6');
       assert.equal(await page.locator('[data-stamp-progress]').textContent(),'Próxima en 1 sello');
@@ -51,6 +55,8 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       hybrid=false;await page.reload();
       await page.locator('[data-portal-results]:not([hidden])').waitFor();
       assert.equal(await page.locator('[data-portal-progress-title]').textContent(),'Progreso de nivel');
+      assert.equal(await page.locator('.member-pass .stamp').count(),0);
+      assert.equal(await page.locator('[data-pass-drinks]').isVisible(),false);
       assert.ok((await page.locator('[data-portal-level]').textContent()).includes('3.00%'));
       await page.locator('[data-wallet-platform="apple"]').click();
       await walletRequestStarted;

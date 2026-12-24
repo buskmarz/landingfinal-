@@ -35,10 +35,10 @@
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
     <meta name="referrer" content="no-referrer" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/brand-2027/metropolis-700.woff2" crossorigin />
-    <link rel="stylesheet" href="./rewards.css?v=rw1" />
+    <link rel="stylesheet" href="./rewards.css?v=rw2" />
     <link rel="stylesheet" href="./enrollment.css?v=rw1" />
     <link rel="modulepreload" href="./enrollment.js?v=rw1" />
-    <link rel="modulepreload" href="./portal.js?v=rw1" />
+    <link rel="modulepreload" href="./portal.js?v=rw2" />
     <script src="/data/site-data.js" defer></script>
     <script type="application/ld+json">
       {
@@ -98,6 +98,7 @@
     <header class="site-header" data-rewards-header>
       <a class="brand" href="/" aria-label="Better Mood Coffee, inicio">
         <img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="800" height="560" />
+        <span class="member-brand" aria-hidden="true">Rewards</span>
       </a>
       <nav id="rewards-nav" aria-label="Navegación principal" data-rewards-nav>
         <a href="/menu/">Menú</a>
@@ -188,35 +189,36 @@
 
       <article class="account" data-portal-results hidden aria-labelledby="results-title">
         <div class="account-title">
-          <h2 id="results-title" tabindex="-1">Hola, <span data-portal-name></span></h2>
+          <h2 id="results-title" tabindex="-1">Mi tarjeta</h2>
+          <span class="pass-level" data-portal-level></span>
           <button class="icon-button" type="button" title="Actualizar saldo" aria-label="Actualizar saldo" data-portal-refresh><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#RefreshCw"></use></svg></button>
         </div>
         <div class="card-column">
-          <section class="mood-pass member-pass" aria-label="Tu tarjeta Rewards">
-            <div class="balance">
-              <b data-portal-balance></b>
-              <span>Cashback disponible</span>
-              <small data-portal-level></small>
-            </div>
-            <img src="/assets/brand-2027/moody-pausa.webp" width="240" height="240" alt="" />
+          <section class="member-pass" aria-label="Tu tarjeta Rewards">
+            <img class="pass-signature" src="/assets/brand-2027/firma-bicolor.svg" width="800" height="560" alt="Better Mood Coffee" />
+            <div class="stamp-row" data-stamp-row aria-hidden="true"></div>
+            <dl class="pass-data">
+              <div><dt>Cliente</dt><dd data-portal-name></dd></div>
+              <div><dt>Cashback <span class="enrollment-sr">disponible</span></dt><dd data-portal-balance></dd></div>
+            </dl>
             <div data-portal-loyalty hidden>
-              <div class="stamp-row" data-stamp-row aria-hidden="true"></div>
-              <div class="stamp-label"><strong><span data-portal-stamps></span> sellos</strong><span data-stamp-progress></span></div>
+              <dl class="pass-data">
+                <div><dt>Premios</dt><dd data-pass-drinks></dd></div>
+                <div><dt>Sellos</dt><dd data-portal-stamps></dd></div>
+              </dl>
+              <p class="pass-progress" data-stamp-progress></p>
+            </div>
+            <div class="digital" data-digital>
+              <button class="qr" data-qr-open aria-label="Ampliar código QR" type="button" hidden><img data-portal-qr width="156" height="156" alt="Tu QR de Rewards" /></button>
+              <span data-portal-folio></span>
+              <p data-portal-wallet-note>Muestra el QR en caja.</p>
             </div>
           </section>
+          <div data-portal-wallet hidden>
+            <div class="wallet-links" data-portal-wallet-links></div>
+          </div>
           <div class="perk" data-benefit hidden><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Coffee"></use></svg><strong data-benefit-title></strong><a href="#opciones-bebida">Ver opciones</a></div>
           <div class="perk birthday" data-birthday-perk hidden><svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#Gift"></use></svg><span data-birthday-copy></span></div>
-          <div class="digital" data-digital>
-            <button class="qr" data-qr-open aria-label="Ampliar código QR" type="button" hidden><img data-portal-qr width="156" height="156" alt="Tu QR de Rewards" /></button>
-            <div class="passes">
-              <h2>Tu tarjeta digital</h2>
-              <p data-portal-wallet-note>Muestra el QR en caja.</p>
-              <span data-portal-folio></span>
-            </div>
-            <div data-portal-wallet hidden>
-              <div class="wallet-links" data-portal-wallet-links></div>
-            </div>
-          </div>
           <dialog class="qr-modal" aria-label="Tarjeta para mostrar en caja" data-qr-dialog>
             <h2>Better Mood Rewards</h2>
             <img width="310" height="310" alt="Código QR personal" data-qr-large />
@@ -300,6 +302,6 @@
       <a href="/aviso-privacidad.html">Privacidad</a>
     </footer>
     <script src="./rewards.js?v=rw1" defer></script>
-    <script src="/script.js?v=rw1" defer></script>
+    <script src="/script.js?v=rw2" defer></script>
   </body>
 </html>
