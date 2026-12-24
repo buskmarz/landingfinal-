@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {chromium,webkit} from 'playwright';
+import QRCode from 'qrcode';
+const qrImage=await QRCode.toDataURL('BMC-DEMO-123456',{width:420,margin:4});
 const root=process.cwd(),out='/tmp/bmc-quick-evidence';await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 for(const [engineName,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();
- try{for(const [name,width,height] of [['iphone',390,844],['small',375,667],['tablet',820,1180],['desktop',1440,1000]]){
+ try{for(const [name,width,height] of [['iphone',390,844],['mini',320,568],['small',375,667],['tablet',820,1180],['desktop',1440,1000]]){
   const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage();
   const calls=[],errors=[];let existing=false;
   page.on('pageerror',e=>errors.push(e.message));
@@ -29,7 +31,7 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
    if(u.pathname.endsWith('loyalty-portal')){
     if(u.searchParams.get('view')==='wallet')return route.fulfill({json:{ok:true,availability:{apple:true,google:true}}});
     const body=req.method()==='POST'?req.postDataJSON():{};calls.push(body);
-    const customer={customer:{name:'Cliente de prueba'},profile:{loyaltyProgram:'hybrid',availableCashbackBalance:0,currentProgressVisits:0,visitsPerReward:6},wallet:{passes:[]}};
+    const customer={customer:{name:'Cliente de prueba',qrImage,cardFolio:'BMC-DEMO123456'},profile:{loyaltyProgram:'hybrid',cashbackPct:3,availableCashbackBalance:0,currentProgressVisits:0,visitsPerReward:6},wallet:{passes:[]}};
     if(body.action==='protect_access'){
       assert.equal(body.emailProof,'test-proof');assert.equal(body.deviceKey,calls[0].deviceKey);assert.equal(body.token,'fixture');
       return route.fulfill({json:{ok:true,token:'verified',customer}});
@@ -60,6 +62,13 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   await page.getByRole('button',{name:'Crear mi tarjeta',exact:true}).click();
   await page.locator('[data-portal-results]:not([hidden])').waitFor();
   assert.equal(calls[0].enrollment.email,'');assert.equal(calls[0].enrollment.birthdayDay,undefined);
+  assert.equal(await page.locator('.member-pass .stamp').count(),6);
+  assert.equal(await page.locator('.member-pass .stamp.filled').count(),0);
+  await page.locator('.member-pass [data-qr-open]').click();
+  assert.equal(await page.locator('[data-qr-large]').getAttribute('src'),qrImage);
+  await page.locator('[data-qr-dialog] button').click();
+  assert.equal(await page.locator('[data-qr-dialog]').isVisible(),false);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator('[data-portal-results]').screenshot({path:`${out}/${engineName}-${name}-wallet.png`});
   await page.locator('[data-rewards-portal]').dispatchEvent('enrollment:expired');
   await form.locator('[name=phone]').fill('522221234567');
