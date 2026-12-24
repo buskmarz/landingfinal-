@@ -8,7 +8,7 @@ const root=process.cwd(),out='/tmp/bmc-quick-evidence';await mkdir(out,{recursiv
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 for(const [engineName,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();
- try{for(const [name,width,height] of [['iphone',390,844],['mini',320,568],['small',375,667],['tablet',820,1180],['desktop',1440,1000]]){
+ try{for(const [name,width,height] of [['iphone',390,844],['mini',320,568],['small',375,667],['pixel',393,727],['tablet',820,1180],['desktop',1440,1000]]){
   const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage();
   const calls=[],errors=[];let existing=false;
   page.on('pageerror',e=>errors.push(e.message));
@@ -55,6 +55,10 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
   await page.evaluate(()=>Promise.all([document.fonts.ready,document.querySelector('.join-pass .pass-signature').decode()]));
   assert.equal(await page.locator('.join-pass .pass-signature').evaluate(img=>img.naturalWidth>0),true);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(height>=664 && width<=480) {
+    const submit=await form.locator('button[type=submit]').boundingBox();
+    assert.ok(submit.y+submit.height<=height,engineName+' '+name+': submit is fully visible');
+  }
   await page.screenshot({path:`${out}/${engineName}-${name}-entry.png`});
   assert.equal(await form.locator('[name=email]').isVisible(),false);
   for (const selector of ['select[name=countryCode]', '.enrollment-check:has([name=privacyAccepted])', '.enrollment-check a']) {
