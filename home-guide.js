@@ -30,11 +30,11 @@ async function ask(input, selected) {
   if (local?.href === '/nuestro-cafe/') {
     const price = document.querySelector('.roast [data-natural-price]')?.textContent;
     if (price) {
-      const weight = document.querySelector('.roast [data-natural-weight]').textContent;
+      const bags = document.querySelector('[data-pack-count]').textContent;
       const shipping = document.querySelector('.roast [data-natural-shipping]').textContent;
       local = {
-        text: 'Finca Santa Cruz · ' + weight + ' por ' + price + '.\n' + shipping + '.',
-        href: '/nuestro-cafe/comprar/', link: 'Comprar bolsa',
+        text: 'Finca Santa Cruz · ' + bags + ' de 200 g por ' + price + '.\n' + shipping + '.',
+        href: document.querySelector('.roast [data-natural-checkout-link]').getAttribute('href'), link: 'Pedir mi café',
       };
     }
   }
@@ -50,7 +50,7 @@ async function ask(input, selected) {
   busy = true;
   form.querySelectorAll('button').forEach(b => { b.disabled = true; });
   question.readOnly = true;
-  display('Consultando al barista…');
+  display('Moody está respondiendo…');
   try {
     const messages = [...history, {role:'user', content:input}];
     while (messages.length > 1 && new TextEncoder().encode(JSON.stringify(messages)).length > 6200) messages.splice(0, 2);

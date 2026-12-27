@@ -1,5 +1,75 @@
 # Coffee Lab dentro de LANDING BETTER
 
+## Teléfono en la portada · Vista local
+
+La portada separa el teléfono de la luz de fondo. Al entrar en pantalla hace
+un giro breve y responde al desplazamiento, al foco y a la selección de tazas.
+Con movimiento reducido o ahorro de datos se mantiene estático. La app y los
+datos locales no cambian. Se probaron el teclado, las dosis de 15 y 30 g y
+los enlaces en Chromium y WebKit con anchos de 320 a 1920 px.
+
+«Sobre el mar» abre la portada a todo lo ancho, sin texto superpuesto. La
+versión horizontal se volvió a renderizar desde la escena original, en 16:9
+a 30 fps. No recortar el video vertical para regenerarla. En `assets/home/`,
+`mar-panoramico-*.mp4` tiene variantes de 720, 1080 y 2160 líneas. Se carga
+una sola, según píxeles de pantalla y conexión. Si falla, se prueba una
+resolución inferior y, si se agotan, se mantiene el póster y se reintenta
+al recuperar la conexión. La portada se repite sin controles y sin sonido
+mientras está visible, salvo con movimiento reducido o ahorro de datos.
+
+Commons y Eventos muestran fragmentos verticales completos de Ritual Seda y
+Mesa de cata. Los clips se cargan al entrar en pantalla y se
+reproducen una vez sin audio. Con movimiento reducido o ahorro de datos se
+muestra una imagen hasta pulsar reproducir. El menú enlaza directamente a
+pedidos; Moody solo aparece en la guía. En localhost no se invoca la IA.
+
+La portada conserva «Cómo llegar» junto al horario. Las páginas para
+trabajar y de Wi-Fi siguen en el mapa del sitio sin botón en la portada.
+Rewards alterna tres beneficios cada cinco segundos solo en pantalla y sin
+controles. El mensaje queda fijo con movimiento reducido, ahorro de datos
+o foco en sus enlaces. `node scripts/verify-coffee-bag.mjs` comprueba en local
+la ubicación, los tres mensajes, ambos enlaces, el encuadre y dos reintentos.
+
+La barra de giro, el arrastre y el visor ampliado comparten un solo modelo de
+Three.js para todas las bolsas del pack. La etiqueta corresponde a 200 g; el
+reverso es una aproximación sin impresión. Al cerrar el visor, el foco vuelve
+a la bolsa. La compilación copia los dos módulos locales de Three.js y su
+licencia a `dist/nuestro-cafe/three/`. Si cambia la geometría o el arte, ejecutar
+`npm run build`, `node scripts/render-bag-fallback.mjs` y volver a compilar:
+así se renuevan las 36 vistas WebP de respaldo para equipos sin WebGL 2.
+
+Pruebas locales: anchos de 320 a 1920 px en Chromium y WebKit, reproducción,
+pausa, anclas, teclado, ángulo al cambiar de pack, vista sin WebGL y error de
+red con respuesta simulada de Moody. Sin pruebas en teléfonos físicos.
+
+La selección de 1 a 5 bolsas de 200 g viaja en `?pack=` hasta el formulario.
+Precio base, envío y límite nacional provienen de `/api/coffee-product`, no
+de TikTok. `nuestro-cafe/packs.mjs` calcula por bolsa 0%, 5%, 10%, 15% y 20%
+de descuento sobre el precio base. Se redondea en centavos por pieza y después
+se suma el envío. El servidor recalcula el importe y guarda los precios de
+cada bolsa para los reintentos. Probar con `node --test scripts/coffee-natural-checkout.test.cjs`.
+El pack de cinco se ofrece para recogida o entrega local, nunca con
+una cotización nacional de cuatro bolsas. Comprobar tras compilar con
+`node scripts/verify-coffee-bag.mjs` y `node scripts/verify-menu-ui.mjs`.
+Las pruebas interceptan los pagos y no registran compras.
+
+## Pedidos desde la portada y el menú · Verificación local
+
+La portada enlaza a `/menu/`. Para pedir en mesa se necesita el QR de la
+visita que abre el equipo en el POS. Para recoger, la disponibilidad y los
+precios los determina el POS de UPAEP por `/api/table-order`. Cuando no hay
+disponibilidad, abrir el carrito vuelve a consultar el catálogo sin iniciar
+un pago. Se puede reintentar sin perder la selección.
+
+Después de compilar, ejecutar `node scripts/verify-menu-ui.mjs` con Playwright,
+Chromium y WebKit instalados. A 320, 390 y 1280 px se simularon la reapertura,
+el fallo de red, el límite de 24 unidades, el reintento de mesa con la misma
+referencia y el código de recogida solo al confirmar el pago. En TAREASCONTROL
+se comprobó `npm run verify:table-orders` con datos de prueba. Para validar
+la operación en sucursal faltan una visita QR desde teléfono hasta comanda y un
+pago con confirmación de Mercado Pago hasta caja e inventario en un ambiente
+de prueba aislado. Ver `docs/table-ordering.md` en el repositorio del POS.
+
 ## Coffee Lab 1.3.0 · 11 de diciembre de 2026
 
 Inicio más compacto, temporizador con tiempo restante, vertido y acumulado separados, guía de audio con prueba de voz, saldo visible en Mis cafés y carga diferida del cliente de cuentas. Se conserva el esquema 1 de IndexedDB y la sincronización optativa de las recetas seleccionadas. La compilación iOS es la 6.

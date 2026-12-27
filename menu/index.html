@@ -57,7 +57,7 @@
     <p class="eyebrow">Café en bolsa</p>
     <h2 id="menu-bag-title">Finca Santa Cruz</h2>
     <p>Natural de Chiapas · 200 g <strong data-natural-price></strong></p>
-    <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="menu-bolsa">Comprar bolsa</a>
+    <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="menu-bolsa">Elegir pack</a>
     <small>Compra por separado.</small>
   </div>
 </section>
@@ -103,13 +103,15 @@
 </section><div id="cart-body"><p class="cart-empty" id="cart-empty">Agrega productos de la carta para armar tu pedido.</p><div id="cart-items"></div><div class="cart-total" id="cart-total-row"><span>Total estimado</span><strong id="cart-total">$0</strong></div><p class="cart-payment">Podrás pedir la cuenta cuando termines.</p><div class="session-help" id="cart-session-help"><span aria-hidden="true">⌁</span><p>Para pedir desde tu mesa, escanea el acceso que te damos al sentarte.</p></div><form id="pickup-form" class="pickup-form" aria-labelledby="pickup-title" hidden>
   <h3 id="pickup-title">Recoge en UPAEP</h3>
   <p>13 Poniente 2302/F · La Paz, Puebla</p>
-  <p id="pickup-closed" hidden>Por ahora no recibimos pedidos para recoger.</p>
+  <p id="pickup-closed" hidden>Recogida no disponible ahora. Recibimos pedidos con caja abierta hasta 30 minutos antes del cierre.</p>
   <fieldset id="pickup-fields" class="pickup-fields">
     <label>Nombre<input name="name" autocomplete="given-name" required minlength="2" maxlength="60" /></label>
     <label>WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="20" /></label>
     <button type="submit" id="pickup-pay" class="solid-button">Pagar con Mercado Pago</button>
   </fieldset>
 </form>
+<button type="button" id="refresh-availability" class="text-link" hidden>Actualizar disponibilidad</button>
+<p id="cart-limit" role="status" hidden></p>
 <p id="cart-status" role="status" aria-live="polite"></p><div id="resolve-pending" class="pending-resolution" hidden><p>Antes de empezar otro pedido, confirma con el equipo qué ocurrió con el envío anterior.</p><label><input type="checkbox" id="pending-reviewed" /> Ya lo revisé con el equipo.</label><button type="button" id="start-new-order" class="text-link" disabled>Empezar un pedido nuevo</button></div><button id="submit-order" class="solid-button" type="button" disabled>Necesitas el acceso de tu mesa</button><button id="continue-menu" class="text-link" type="button">Seguir explorando</button></div></dialog>
-<script src="/menu/menu.js?v=carta-200" defer></script><script type="module" src="/nuestro-cafe/experiencia.js"></script>
+<script src="/menu/menu.js?v=carta-pedidos" defer></script><script type="module" src="/nuestro-cafe/experiencia.js"></script>
 </body></html>

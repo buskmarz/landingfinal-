@@ -310,7 +310,10 @@
     receipt = null; persist(); renderCart(); renderMenu(); dishDialog.close(); toast(activeDish.name + ' agregado');
   });
   function activeSession() { return !!session && Date.parse(session.expiresAt) > Date.now(); }
-  function orderForPickup() { return pickup?.enabled && (pickupMode === 'pickup' || !activeSession()); }
+  function orderForPickup() {
+    // Don't offer a different checkout while a table QR is being exchanged.
+    return sessionResolved && !tableEntry && pickup?.enabled && (pickupMode === 'pickup' || !activeSession());
+  }
   function checkoutHref(value) {
     const url = new URL(value);
     if (url.origin !== 'https://www.mercadopago.com.mx' || url.pathname !== '/checkout/v1/redirect' || url.username || url.password ||
@@ -326,7 +329,13 @@
   }
   function cartTotal() { return cart.reduce((total, line) => total + line.quantity * line.unitPrice, 0); }
   function lineAvailable(line) { const source = catalogOption(line.productId); return !!source && validChoices(source, line.variantId, line.modifierIds || []); }
-  function cartReady() { return activeSession() && catalogLoaded && cart.length > 0 && cart.length <= 12 && cartTotal() <= 3000 && cart.every(lineAvailable); }
+  function cartLimit() {
+    if (cart.length > 12) return 'Elige hasta 12 opciones por pedido.';
+    if (cart.reduce((sum, line) => sum + line.quantity, 0) > 24) return 'Elige hasta 24 unidades por pedido.';
+    if (cartTotal() > 3000) return 'El máximo por pedido es de $3,000.';
+    return '';
+  }
+  function cartReady() { return activeSession() && catalogLoaded && cart.length > 0 && !cartLimit() && cart.every(lineAvailable); }
   function setCartStatus(message) { $('#cart-status').textContent = message; }
   const bag = $('#menu-bag');
   let sessionResolved = false;
@@ -378,6 +387,11 @@
       $('#cart-items').append(row);
     });
     const submit = $('#submit-order');
+    const limit = cartLimit();
+    $('#cart-limit').textContent = limit;
+    $('#cart-limit').hidden = !limit || !!pending;
+    $('#refresh-availability').hidden = !!(pending || pickupReference || returningFromPayment) ||
+      (catalogLoaded && !(collect && !pickup.open));
     const differentSession = pending?.sessionId && pending.sessionId !== session?.id;
     $('#resolve-pending').hidden = !pending || (activeSession() && !differentSession);
     const billLocked = !!bill?.payment && bill.payment.status !== 'canceled';
@@ -393,7 +407,7 @@
     $('#pickup-closed').hidden = !!pickup?.open;
     $('#pickup-fields').hidden = !pickup?.open;
     $('#pickup-fields').disabled = !pickup?.open || sending;
-    $('#pickup-pay').disabled = !catalogLoaded || !cart.every(lineAvailable) || cartTotal() > 3000 || cart.length > 12;
+    $('#pickup-pay').disabled = !catalogLoaded || !cart.every(lineAvailable) || !!limit;
     $('#pickup-pay').textContent = sending ? 'Preparando el pago…' : 'Pagar con Mercado Pago · ' + money(cartTotal(),2);
     $('#pickup-receipt').hidden = !pickupReference;
   }
@@ -506,17 +520,18 @@
   $('#order-for-pickup').addEventListener('click',() => { pickupMode = 'pickup'; setCartStatus(''); renderSession(); });
   $('#pickup-form').addEventListener('submit',async event => {
     event.preventDefault();
-    if (!orderForPickup() || !pickup.open || pickupReference || sending || pending || !cart.length) return;
+    if (!orderForPickup() || !pickup.open || pickupReference || sending || pending || !cart.length || cartLimit()) return;
     const {name,phone} = Object.fromEntries(new FormData(event.currentTarget));
-    const fields = {name:name.trim(),phone,items:orderItems(),date:pickup.date};
+    const orderDate = pickup.date;
     sending = true;
     setCartStatus('');
     renderCart();
     try {
-      if (await loadCatalog() || !pickup.open || !cart.every(lineAvailable)) {
+      if (await loadCatalog() || !orderForPickup() || !pickup.open || pickup.date !== orderDate || cartLimit() || !cart.every(lineAvailable)) {
         setCartStatus('Revisa el importe y la disponibilidad antes de pagar.');
         return;
       }
+      const fields = {name:name.trim(),phone,items:orderItems(),date:orderDate};
       const key = STORAGE_KEY + ':pickup';
       const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(fields)));
       const fingerprint = Array.from(new Uint8Array(hash),byte => byte.toString(16).padStart(2,'0')).join('');
@@ -562,7 +577,29 @@
     if (Number.isFinite(receipt.total)) { const total = document.createElement('p'); total.className = 'receipt-number'; total.textContent = 'Total: ' + money(receipt.total); target.append(total); }
     target.append(copy);
   }
-  $$('[data-open-cart]').forEach(button => button.addEventListener('click', () => { renderCart(); showModal(cartDialog, button); if (pending) setCartStatus('El envío anterior está por confirmar. Reintenta el mismo pedido; no se duplicará.'); }));
+  const refreshAvailability = $('#refresh-availability');
+  const availabilityError = 'No pudimos consultar la disponibilidad. Conservamos tu pedido.';
+  async function refreshCartAvailability() {
+    if (refreshAvailability.hidden || refreshAvailability.disabled || sending) return;
+    refreshAvailability.disabled = true;
+    refreshAvailability.textContent = 'Comprobando disponibilidad…';
+    try {
+      const changed = await loadCatalog();
+      if (changed) setCartStatus('Actualizamos el importe. Revisa el total antes de confirmar.');
+    } catch {
+      setCartStatus(availabilityError);
+    } finally {
+      refreshAvailability.disabled = false;
+      refreshAvailability.textContent = 'Actualizar disponibilidad';
+    }
+  }
+  refreshAvailability.addEventListener('click', refreshCartAvailability);
+  $$('[data-open-cart]').forEach(button => button.addEventListener('click', () => {
+    renderCart();
+    showModal(cartDialog, button);
+    if (pending) setCartStatus('El envío anterior está por confirmar. Reintenta el mismo pedido; no se duplicará.');
+    else refreshCartAvailability();
+  }));
   $('#pending-reviewed').addEventListener('change', () => { $('#start-new-order').disabled = !$('#pending-reviewed').checked; });
   $('#start-new-order').addEventListener('click', () => { if (!$('#pending-reviewed').checked || sending) return; pending = null; cart = []; receipt = null; $('#pending-reviewed').checked = false; $('#start-new-order').disabled = true; persist(); setCartStatus('Puedes armar un pedido nuevo. Necesitas un acceso de mesa activo para enviarlo.'); renderMenu(); renderCart(); });
   cartDialog.addEventListener('close', () => {
@@ -578,6 +615,7 @@
     if (catalogPromise) return catalogPromise;
     catalogPromise = api('catalog').then(data => {
       if (!Array.isArray(data.items)) throw new Error('Invalid catalog');
+      if ($('#cart-status').textContent === availabilityError) setCartStatus('');
       pickup = data.pickup || null;
       const next = new Map();
       for (const source of data.items) {

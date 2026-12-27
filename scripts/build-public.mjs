@@ -46,6 +46,15 @@ for (const relative of files) {
 }
 console.log(`Published ${files.size} reviewed public files to dist; server code remains outside dist.`);
 
+// Self-host just the two browser modules and license for the on-demand bag viewer.
+const three = path.join(root, 'node_modules/three');
+const vendor = path.join(destination, 'nuestro-cafe/three');
+await fs.mkdir(vendor, {recursive: true});
+for (const name of ['three.module.min.js', 'three.core.min.js']) {
+  await fs.copyFile(path.join(three, 'build', name), path.join(vendor, name));
+}
+await fs.copyFile(path.join(three, 'LICENSE'), path.join(vendor, 'LICENSE.txt'));
+
 // Coffee Lab owns its build. Only verified static output is copied, never its sources.
 const coffeeOutput = path.join(root, 'apps/coffee-lab/dist');
 const coffeeFiles = await fs.readdir(coffeeOutput, {recursive: true});

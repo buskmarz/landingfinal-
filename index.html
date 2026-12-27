@@ -7,10 +7,10 @@
     <title>Better Mood Coffee | Cafetería en La Paz, Puebla, cerca de UPAEP</title>
     <meta
       name="description"
-      content="Compra café de Finca Santa Cruz, Chiapas, en bolsa de 200 g. Visita Better Mood Coffee en La Paz, cerca de UPAEP, o pide a domicilio en Puebla."
+      content="Elige tu pack de café Finca Santa Cruz, Chiapas, de 200 g a 1 kg. Visita Better Mood Coffee en La Paz, cerca de UPAEP, o pide a domicilio en Puebla."
     />
     <link rel="canonical" href="https://bmoodcoffee.com/" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#231f20" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content="Better Mood Coffee | Cafetería en La Paz, Puebla, cerca de UPAEP" />
@@ -19,13 +19,14 @@
     <meta property="og:image" content="https://bmoodcoffee.com/assets/home/finca-200g.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Better Mood Coffee | Cafetería en La Paz, Puebla, cerca de UPAEP" />
-    <meta name="twitter:description" content="Café de especialidad en La Paz, Puebla. Conoce la bolsa de 200 g de Finca Santa Cruz, Chiapas." />
+    <meta name="twitter:description" content="Café de especialidad en La Paz, Puebla. Conoce los packs de Finca Santa Cruz, Chiapas." />
     <meta name="twitter:image" content="https://bmoodcoffee.com/assets/home/finca-200g.webp" />
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
-    <link rel="preload" href="/assets/home/dm-serif-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/brand-2027/metropolis-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/home.css?v=20260713-events-motion-v2" />
     <link rel="stylesheet" href="/nuestro-cafe/bolsa.css" />
-    <link rel="stylesheet" href="/home-experience.css?v=finca-movil" />
+    <link rel="preload" href="/assets/home/mar-panoramico.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="/home-experience.css?v=lab-web" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,7 +60,7 @@
             "hasMenu": "https://bmoodcoffee.com/menu/",
             "openingHours": ["Mo-Fr 08:00-21:00", "Sa 09:00-20:00", "Su 10:00-18:00"],
             "telephone": "+52 222 125 2321",
-            "image": "https://bmoodcoffee.com/assets/home/enhanced/hero-community-apron-embroidered.jpg",
+            "image": "https://bmoodcoffee.com/assets/home/finca-200g.webp",
             "parentOrganization": { "@id": "https://bmoodcoffee.com/#organization" },
             "address": {
               "@type": "PostalAddress",
@@ -72,7 +73,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/recompensas/home.css?v=rw1" />
+    <link rel="stylesheet" href="/recompensas/home.css?v=beneficios-auto" />
     <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
     <link rel="stylesheet" href="/assets/brand-2027/site.css" />
   </head>
@@ -94,7 +95,7 @@
         <a href="/nuestro-cafe/" data-event="coffee_bag_details_open" data-cta="header-finca">Nuestro café</a>
         <a href="#coffee-lab" data-event="coffee_lab_info_open" data-cta="home-nav-coffee-lab">Coffee Lab</a>
         <a href="/eventos/" data-event="event_page_open" data-cta="home-header-events-external">Eventos</a>
-        <a href="/recompensas/" data-event="rewards_open" data-cta="home-header-rewards">Rewards</a>
+        <a href="/recompensas/" data-event="rewards_open" data-cta="home-header-rewards" class="nav-rewards">Rewards</a>
         <a
           class="nav-commons"
           href="/adaptogenos-en-bebidas-puebla/"
@@ -102,14 +103,13 @@
           data-event="commons_guide_open"
           data-cta="home-header-commons"
         >
-          <img src="/assets/commons/commons-simbolo-verde.png" alt="" width="576" height="576" aria-hidden="true" />
           <span>Commons</span>
         </a>
         <details class="nav-more" data-nav-more data-nav-popover>
           <summary>Explorar</summary>
           <div class="nav-more__panel">
             <a href="/menu/#sin-cafe" data-event="menu_view_la_paz" data-cta="home-header-beverages"><span>Menú</span>Bebidas</a>
-            <a href="#guia"><span>Pregunta</span>Guía Better Mood</a>
+            <a href="#guia"><span>Pregunta</span>Moody · IA</a>
             <a href="/arcade/"><span>Comparte</span>Juegos</a>
             <a href="/bebidas-funcionales-puebla/"><span>Conoce</span>Bebidas funcionales</a>
             <a href="https://instagram.com/bettermood.coffee" target="_blank" rel="noopener noreferrer"><span>Conecta</span>Instagram</a>
@@ -121,85 +121,31 @@
 
       <div class="header-actions">
         <a class="rewards-direct" href="/recompensas/" data-event="rewards_open" data-cta="home-mobile-rewards">Rewards</a>
-      <a class="quick-menu" href="/menu/" data-event="menu_view_la_paz" data-cta="home-mobile-menu">Menú</a>
-        <a class="pocket-bag" hidden href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-bolsa-movil" aria-label="Comprar bolsa de Finca Santa Cruz"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h15L21 20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg></a>
+        <a class="quick-menu" href="/menu/" data-event="menu_view_la_paz" data-cta="home-mobile-menu">Menú</a>
+        <a class="pocket-bag" hidden href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-bolsa-movil" aria-label="Pedir café Finca Santa Cruz"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h15L21 20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg></a>
         <a class="button button--primary header-cta" href="https://maps.app.goo.gl/Cx8Rz7zSEPTYzUxr6?g_st=ic" target="_blank" rel="noopener noreferrer" data-event="directions_maps_la_paz" data-cta="header-como-llegar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Cómo llegar</a>
       </div>
     </header>
 
+    <template id="film-icons">
+      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg>
+    </template>
     <main id="contenido">
-      <section class="roast" id="finca-santa-cruz" aria-labelledby="home-finca-title">
-        <div class="roast__visual">
-          <picture>
-            <img class="roast__photo" src="/assets/home/finca-200g.webp"
-              width="1254" height="1254" fetchpriority="high"
-              alt="Café natural Finca Santa Cruz de 200 g en bolsa negra con etiqueta amarilla" />
-          </picture>
-          <button class="spin-open" data-event="coffee_bag_spin" data-cta="home-360" aria-label="Girar la bolsa en 360 grados" aria-haspopup="dialog" aria-controls="bag-dialog" hidden>
-            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12l9-5m-9 5L3 7m4.5-2.5 9 5"/></svg>
-            360°
-          </button>
-        </div>
-        <div class="roast__copy">
-          <p class="roast-kicker">La Concordia, Chiapas</p>
-          <h1 id="home-finca-title">Finca <br />Santa Cruz</h1>
-          <p class="roast__profile">Café de especialidad de proceso natural.</p>
-          <p class="sr-only">Notas en taza</p>
-          <ul class="tasting" aria-label="Notas en taza">
-            <li><svg viewBox="0 0 36 36" aria-hidden="true">
-              <path fill="#849b50" d="M18 6Q9 0 3 9q10 4 15-3Z"/>
-              <path fill="none" d="M10 22Q20 13 20 3q2 8 6 20"/>
-              <path fill="#d84436" d="M11 17C6 14 1 19 2 25c2 9 15 8 16-1q1-8-7-7Z"/>
-              <path fill="#b52b28" d="M26 19c-6-3-10 3-9 8 2 9 15 9 17-1q1-9-8-7Z"/>
-              <path stroke="#ffdfae" fill="none" stroke-width="2.2" d="M6 23q0-2 2-2m13 5q0-2 2-3"/>
-            </svg>Frutos rojos</li>
-            <li><svg viewBox="0 0 36 36" aria-hidden="true">
-              <path fill="#ffc340" d="m4 10 7-4 7 4v8l-7 4-7-4zm14 0 7-4 7 4v8l-7 4-7-4zm-7 12 7-4 7 4v8l-7 4-7-4z"/>
-              <path fill="none" stroke="#fff1b4" stroke-width="2.2" d="m8 12 3-2m11 2 3-2m-10 14 3-2"/>
-            </svg>Miel</li>
-            <li><svg viewBox="0 0 36 36" aria-hidden="true">
-              <path fill="#728746" d="M17 16Q4 17 3 4q10-1 14 12Z"/>
-              <path fill="#d78341" d="M26 6Q12 5 8 21L5 32l10-2Q33 26 31 11l2-6-4 2-2-4Z"/>
-              <path fill="none" d="M7 30Q11 16 25 8M7 31Q21 26 29 10M8 30 27 9M6 7l9 7"/>
-            </svg>Nibs de cacao</li>
-          </ul>
-          <p class="roast-price"><strong data-natural-price></strong><span data-natural-weight>Bolsa de 200 g</span></p>
-          <div class="roast-actions">
-            <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-comprar-bolsa">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h15L21 20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
-              <span>Comprar bolsa</span>
-            </a>
-            <a class="button button--outline" href="/nuestro-cafe/" data-event="coffee_bag_details_open" data-cta="home-finca-santa-cruz">Conocer el café</a>
+      <figure class="bar-film">
+        <video muted loop playsinline preload="none" width="1920" height="1080"
+          poster="/assets/home/mar-panoramico.webp"
+          data-clip="/assets/home/mar-panoramico-1080.mp4"
+          data-mobile-clip="/assets/home/mar-panoramico-720.mp4"
+          data-uhd-clip="/assets/home/mar-panoramico-2160.mp4"
+          aria-label="Sobre el mar: el logo de Better Mood se transforma en la gota"></video>
+      </figure>
+      <section class="visit" id="sucursales" aria-labelledby="hero-title">
+        <div class="visit-intro home-width" id="location">
+          <div class="visit-lead">
+            <p class="roast-kicker">La Paz · Puebla</p>
+            <h1 id="hero-title">Tu pausa de café.<br />Cerca de UPAEP.</h1>
           </div>
-          <p class="roast-shipping" data-natural-shipping>Recoge en La Paz o recibe en Puebla.</p>
-        </div>
-      </section>
-
-      <nav id="pedidos" class="hero-delivery section" aria-label="Pedidos y contacto">
-        <a class="delivery-menu" href="/menu/" data-event="menu_view_la_paz" data-cta="home-pedir-menu">Menú y pedidos</a>
-        <a class="button hero-delivery__uber" href="https://www.ubereats.com/store/better-mood-coffee/hPA2fzGUX9WLGGvkeNwCrg?diningMode=DELIVERY" target="_blank" rel="noopener noreferrer" data-event="click_ubereats" data-cta="home-pedir-ubereats"><img src="/assets/home/uber-eats-logo.svg" alt="Uber Eats" width="76" height="18" /></a>
-        <a class="button hero-delivery__rappi" href="https://www.rappi.com.mx/restaurantes/delivery/495986-better-mood-coffee?utm_source=app&amp;utm_medium=deeplink&amp;utm_campaign=share" target="_blank" rel="noopener noreferrer" data-event="click_rappi" data-cta="home-pedir-rappi"><img src="/assets/home/rappi-logo.svg" alt="Rappi" width="55" height="23" /></a>
-        <a class="button hero-delivery__whatsapp" href="https://wa.me/message/WQWEEODGY6H2P1" target="_blank" rel="noopener noreferrer" data-event="click_whatsapp" data-cta="home-contacto-whatsapp"><img src="/assets/home/whatsapp-logo.svg" alt="WhatsApp" width="90" height="22" /></a>
-      </nav>
-
-      <section class="home-rewards" id="rewards" aria-labelledby="home-rewards-title">
-        <div class="home-rewards__inner">
-          <img src="/assets/brand-2027/moody-pausa.webp" alt="" width="164" height="164" loading="lazy" />
-          <div class="home-rewards__copy">
-            <h2 id="home-rewards-title">Better Mood Rewards</h2>
-            <p>Tu café suma cashback y sellos. Sin descargar una app.</p>
-          </div>
-          <div class="home-rewards__actions">
-            <a href="/recompensas/" data-event="rewards_open" data-cta="home-rewards-join">Crear mi tarjeta <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#ArrowRight"></use></svg></a>
-            <a href="/recompensas/#mi-tarjeta" data-event="click_rewards_check_balance" data-cta="home-rewards-login">Ya tengo cuenta</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="visit home-width" id="sucursales" aria-labelledby="hero-title">
-        <div class="visit-intro" id="location">
-          <p class="roast-kicker">La Paz · Puebla</p>
-          <h2 id="hero-title">Tu pausa de café.<br />Cerca de UPAEP.</h2>
           <p class="address"><a href="/cafeteria-en-la-paz-puebla/" data-event="branch_page_open" data-cta="locations-la-paz-page">13 Poniente 2302/F, La Paz, Puebla</a></p>
           <details class="visit-hours">
             <summary>
@@ -214,23 +160,90 @@
           </details>
           <div class="roast-actions">
             <a class="button button--primary" href="https://maps.app.goo.gl/Cx8Rz7zSEPTYzUxr6?g_st=ic" target="_blank" rel="noopener noreferrer" data-event="directions_maps_la_paz" data-cta="hero-como-llegar">Cómo llegar</a>
-            <a class="button button--outline" href="/cafeteria-para-trabajar-puebla/" data-cta="locations-trabajar">Espacio con Wi-Fi</a>
           </div>
         </div>
-        <figure class="bar-film" data-hero-rotation aria-label="En la barra de Better Mood Coffee">
-          <img class="is-current" src="/assets/home/latte-barra.webp" alt="Latte servido en la cafetería" width="790" height="1053" loading="lazy" />
-          <video muted playsinline preload="none" data-src="/assets/home/ritual-barra.mp4" aria-label="Preparación del café en nuestra barra" aria-hidden="true"></video>
-          <img data-src="/assets/home/enhanced/hero-community-apron-embroidered-900.webp" alt="Barista sirviendo dos bebidas" width="900" height="563" loading="lazy" aria-hidden="true" />
-          <img data-src="/assets/home/fachada-puebla.webp" alt="Entrada de Better Mood Coffee en La Paz, Puebla" width="840" height="868" loading="lazy" aria-hidden="true" />
-        </figure>
+      </section>
+
+      <nav id="pedidos" class="hero-delivery section" aria-label="Pedidos y contacto">
+        <a class="delivery-menu" href="/menu/" data-event="menu_view_la_paz" data-cta="home-pedir-menu">Menú<span> y pedidos</span></a>
+        <a class="button hero-delivery__uber" href="https://www.ubereats.com/store/better-mood-coffee/hPA2fzGUX9WLGGvkeNwCrg?diningMode=DELIVERY" target="_blank" rel="noopener noreferrer" data-event="click_ubereats" data-cta="home-pedir-ubereats"><img src="/assets/home/uber-eats-logo.svg" alt="Uber Eats" width="76" height="18" /></a>
+        <a class="button hero-delivery__rappi" href="https://www.rappi.com.mx/restaurantes/delivery/495986-better-mood-coffee?utm_source=app&amp;utm_medium=deeplink&amp;utm_campaign=share" target="_blank" rel="noopener noreferrer" data-event="click_rappi" data-cta="home-pedir-rappi"><img src="/assets/home/rappi-logo.svg" alt="Rappi" width="55" height="23" /></a>
+        <a class="button hero-delivery__whatsapp" href="https://wa.me/message/WQWEEODGY6H2P1" target="_blank" rel="noopener noreferrer" data-event="click_whatsapp" data-cta="home-contacto-whatsapp"><img src="/assets/home/whatsapp-logo.svg" alt="WhatsApp" width="90" height="22" /></a>
+      </nav>
+
+      <section class="roast" id="finca-santa-cruz" aria-labelledby="home-finca-title">
+        <div class="roast__visual">
+          <button class="bag-stack" type="button" aria-label="Ampliar la bolsa de café" aria-haspopup="dialog" aria-controls="bag-dialog" data-event="coffee_bag_spin" data-cta="home-360" disabled>
+            <span class="bag-unit">
+              <img src="/assets/home/finca-200g.webp" width="1254" height="1254" alt="Bolsa de café Finca Santa Cruz de 200 g" draggable="false" />
+              <canvas width="512" height="512" aria-hidden="true" hidden></canvas>
+            </span>
+          </button>
+          <div class="spin-controls" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 8"/><path d="M3 3v5h5"/></svg>
+            <input class="bag-range" type="range" aria-label="Girar la bolsa de café" min="0" max="360" step="1" value="0" />
+            <span aria-hidden="true">360°</span>
+          </div>
+          <span class="sr-only" id="spin-status" role="status"></span>
+        </div>
+        <div class="roast__copy">
+          <p class="roast-origin">La Concordia, Chiapas <span>Proceso natural</span></p>
+          <h2 id="home-finca-title">Finca Santa Cruz</h2>
+          <p class="roast__profile">Notas de frutos rojos, miel y nibs de cacao.</p>
+          <div class="pack" data-pack-picker hidden>
+            <div class="pack-choice">
+              <div class="pack-sizes" role="group" aria-label="Cantidad de bolsas de 200 g">
+                <button type="button" data-pack="1" aria-pressed="true" aria-label="1 bolsa de 200 gramos">1</button>
+                <button type="button" data-pack="2" aria-pressed="false" aria-label="2 bolsas de 200 gramos">2</button>
+                <button type="button" data-pack="3" aria-pressed="false" aria-label="3 bolsas de 200 gramos">3</button>
+                <button type="button" data-pack="4" aria-pressed="false" aria-label="4 bolsas de 200 gramos">4</button>
+                <button type="button" data-pack="5" aria-pressed="false" aria-label="5 bolsas de 200 gramos">5</button>
+              </div>
+              <div data-pack-summary aria-live="polite" aria-atomic="true">
+                <strong data-natural-price></strong>
+                <span><span data-pack-count></span> · <span data-pack-weight></span></span>
+              </div>
+            </div>
+            <details class="pack-deal">
+              <summary><span data-pack-detail></span></summary>
+              <ol aria-label="Precio de cada bolsa" data-pack-prices></ol>
+            </details>
+          </div>
+          <div class="roast-actions">
+            <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-comprar-bolsa">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h15L21 20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+              <span>Elegir pack</span>
+            </a>
+            <a class="button button--outline" href="/nuestro-cafe/" data-event="coffee_bag_details_open" data-cta="home-finca-santa-cruz">Conocer el café</a>
+          </div>
+          <p class="roast-shipping" data-natural-shipping>Recoge en La Paz o recibe en Puebla.</p>
+        </div>
+      </section>
+
+      <section class="home-rewards" id="rewards" aria-labelledby="home-rewards-label">
+        <div class="home-rewards__inner">
+          <img class="home-rewards__mark" src="/assets/brand-2027/rewards.svg" width="68" height="68" alt="" />
+          <div class="home-rewards__copy">
+            <p id="home-rewards-label">Better Mood Rewards</p>
+            <h2 id="home-rewards-title" aria-live="off">
+              <span class="is-active">6 sellos, <strong>una bebida gratis</strong></span>
+              <span aria-hidden="true">Suma <strong>cashback</strong> con tu QR</span>
+              <span aria-hidden="true">Usa <strong>tu saldo</strong> en caja</span>
+            </h2>
+          </div>
+          <div class="home-rewards__actions">
+            <a href="/recompensas/" data-event="rewards_open" data-cta="home-rewards-join">Crear mi tarjeta <svg aria-hidden="true" class="rw-icon" width="20" height="20"><use href="/recompensas/icons.svg#ArrowRight"></use></svg></a>
+            <a href="/recompensas/#mi-tarjeta" data-event="click_rewards_check_balance" data-cta="home-rewards-login">Ya tengo cuenta</a>
+          </div>
+        </div>
       </section>
 
       <section class="home-menu home-width" aria-labelledby="home-menu-title">
         <div class="home-menu__heading">
-          <h2 id="home-menu-title">¿Qué se te antoja?</h2>
+          <h2 id="home-menu-title">Pide en línea</h2>
           <div class="segmented" role="group" aria-label="Categorías del menú" hidden>
             <button type="button" aria-pressed="true" data-category="cafe" data-event="home_category" data-cta="cafe">Café</button>
-            <button type="button" aria-pressed="false" data-category="recetas" data-event="home_category" data-cta="recetas">De la casa</button>
+            <button type="button" aria-pressed="false" data-category="recetas" data-event="home_category" data-cta="recetas">Especiales</button>
             <button type="button" aria-pressed="false" data-category="alimentos" data-event="home_category" data-cta="alimentos">Desayunos</button>
           </div>
         </div>
@@ -239,17 +252,20 @@
           <li><a href="/menu/?producto=americano" data-event="menu_product_open" data-cta="home-americano"><span><strong>Americano</strong><small>Espresso doble con agua caliente.</small></span><b>$55</b></a></li>
           <li><a href="/menu/?producto=brewed-coffee" data-event="menu_product_open" data-cta="home-brewed-coffee"><span><strong>Brewed Coffee</strong><small>Filtrado en Hario V60 de cerámica roja.</small></span><b>$65</b></a></li>
         </ul>
-        <a class="button button--primary" href="/menu/" data-event="menu_view_la_paz" data-cta="home-full-menu">Ver menú completo</a>
+        <a class="button button--primary" href="/menu/" data-event="menu_view_la_paz" data-cta="home-full-menu">Ver menú y pedir</a>
       </section>
 
       <section class="home-lab" id="coffee-lab" aria-labelledby="home-lab-title">
         <a class="home-lab__art" href="/coffee-lab/" aria-label="Abrir Coffee Lab en la web" data-event="coffee_lab_open" data-cta="home-coffee-lab-web">
-          <img src="/assets/home/coffee-lab-horizontal.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          <img class="lab-light" src="/assets/home/coffee-lab-luz.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          <span class="lab-phone">
+            <img src="/assets/home/coffee-lab-horizontal.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          </span>
         </a>
         <div class="home-lab__copy">
           <p class="roast-kicker">Better Mood</p>
           <h2 id="home-lab-title">Coffee Lab</h2>
-          <p>Prepara Finca Santa Cruz en tu Hario V60. Elige cuántas tazas y sigue los vertidos en la app.</p>
+          <p>Prepara Finca Santa Cruz en tu Hario V60, paso a paso.</p>
         </div>
         <div class="home-lab__recipe" id="vertido">
           <div class="segmented" role="group" aria-label="Tazas de café" hidden>
@@ -258,7 +274,7 @@
           </div>
           <p class="recipe" aria-live="polite"><strong>15 g</strong> de café <span>·</span> <strong>240 g</strong> de agua</p>
           <div class="home-lab__actions">
-            <a class="button button--primary" href="/coffee-lab/#method=v60&amp;dose=15&amp;ratio=16" data-event="coffee_lab_open" data-cta="home-v60">Abrir receta</a>
+            <a class="button button--primary" href="/coffee-lab/#method=v60&amp;dose=15&amp;ratio=16" data-event="coffee_lab_open" data-cta="home-v60"><span>Abrir <span class="lab-recipe-label">receta </span>en la web</span></a>
             <a class="home-lab__badge" href="https://apps.apple.com/mx/app/better-mood-coffee-lab/id6834851686" data-event="coffee_lab_store_open" data-cta="home-coffee-lab-app-store"><img src="/coffee-lab/app-store-es-mx.svg" alt="Descargar en App Store" width="132" height="44" /></a>
           </div>
         </div>
@@ -267,11 +283,12 @@
       <div class="home-pair home-width">
         <section class="home-adaptogens" id="commons" aria-labelledby="home-adaptogens-title" data-track-view="commons_block_view">
           <figure class="story-image">
-            <img src="/assets/home/bebida-con-pizca.webp" width="1170" height="780" alt="Una pizca de polvo sobre una bebida con hielo y naranja" loading="lazy" />
+            <video muted playsinline preload="none" poster="/assets/home/seda-vertido.webp" data-clip="/assets/home/seda-vertido.mp4" data-mobile-clip="/assets/home/seda-vertido-movil.mp4" aria-label="Café filtrado servido en barra"></video>
+            <button class="film-toggle" type="button" aria-label="Reproducir: Café filtrado servido en barra" hidden></button>
           </figure>
           <p class="roast-kicker">Better Mood × Commons</p>
           <h2 id="home-adaptogens-title">Bebidas con adaptógenos</h2>
-          <p>Descubre las recetas con melena de león, cordyceps y otros ingredientes de Commons.</p>
+          <p>Descubre las recetas con melena de león y cordyceps.</p>
           <div class="roast-actions">
             <a class="button button--primary" href="/bebidas-funcionales-puebla/" data-event="functional_drinks_open" data-cta="home-bebidas">Ver bebidas</a>
             <a class="button button--outline" href="/adaptogenos-en-bebidas-puebla/" data-event="commons_guide_open" data-cta="home-commons-guide">Ingredientes</a>
@@ -279,14 +296,12 @@
         </section>
         <section class="home-events" aria-labelledby="home-events-title">
           <figure class="story-image">
-            <picture>
-              <source srcset="/assets/home/event-coffee-service-720.avif 720w, /assets/home/event-coffee-service-1440.avif 1440w" type="image/avif" sizes="(max-width: 700px) 90vw, 43vw" />
-              <img src="/assets/home/event-coffee-service.jpg" width="1800" height="1350" alt="Barra de espresso y mesa de café filtrado para eventos" loading="lazy" />
-            </picture>
+            <video muted playsinline preload="none" poster="/assets/home/mesa-v60.webp" data-clip="/assets/home/mesa-v60.mp4" data-mobile-clip="/assets/home/mesa-v60-movil.mp4" aria-label="Mesa de cata de café"></video>
+            <button class="film-toggle" type="button" aria-label="Reproducir: Mesa de cata de café" hidden></button>
           </figure>
-          <p class="roast-kicker">Puebla · Hasta 20 personas</p>
+          <p class="roast-kicker">Puebla · Servicio a la medida</p>
           <h2 id="home-events-title">Café para tu evento</h2>
-          <p>Elige una barra de espresso al momento o una mesa de café filtrado listo para servir.</p>
+          <p>Barra de espresso al momento o mesa de café filtrado.</p>
           <div class="roast-actions">
             <a class="button button--primary" href="/eventos/" data-event="event_page_open" data-cta="home-event-quote">Cotizar evento</a>
           </div>
@@ -294,20 +309,22 @@
       </div>
 
       <section class="home-guide section" id="guia" aria-labelledby="guide-title">
-        <div class="home-guide__intro reveal">
-          <p class="eyebrow">Guía Better Mood</p>
-          <h2 id="guide-title">Pregunta al barista.</h2>
-          <p>Café en bolsa, bebidas, horarios y pedidos.</p>
+        <div class="home-guide__intro">
+          <img src="/assets/brand-2027/moody-saludo.webp" width="112" height="112" loading="lazy" alt="" />
+          <div>
+            <h2 id="guide-title">Pregúntale a Moody</h2>
+            <p>Tu asistente de IA para dudas sobre café, pedidos y más.</p>
+          </div>
         </div>
         <div class="home-guide__body">
           <form id="guide-form" hidden>
             <label class="sr-only" for="guide-question">Tu pregunta sobre Better Mood</label>
             <div class="home-guide__field">
-              <input id="guide-question" maxlength="1600" required placeholder="¿Precio de la bolsa?" autocomplete="off" />
+              <input id="guide-question" maxlength="1600" required placeholder="Escribe tu pregunta…" autocomplete="off" />
               <button class="button button--primary" type="submit">Preguntar</button>
             </div>
             <div id="guide-topics" aria-label="Preguntas frecuentes"></div>
-            <small>Las preguntas abiertas usan IA de OpenAI.</small>
+            <small>Moody usa IA de OpenAI y puede equivocarse.</small>
           </form>
           <div id="guide-answer" role="status" aria-live="polite"></div>
           <noscript><a href="/menu/">Ver menú</a> · <a href="/#sucursales">Ubicación y horario</a> · <a href="/cbd-en-el-cafe/">Guía de CBD</a></noscript>
@@ -324,51 +341,32 @@
           <canvas hidden width="800" height="800" role="img" aria-label="Modelo giratorio de la bolsa de café" aria-describedby="spin-help"></canvas>
         </div>
         <p id="spin-help" role="status">Preparando la vista…</p>
-        <input hidden type="range" aria-label="Ángulo de la bolsa" min="-180" max="180" value="0" />
+        <input hidden class="bag-range" type="range" aria-label="Girar la bolsa ampliada" min="0" max="360" value="0" />
         <p class="roast-price"><strong data-natural-price></strong><span data-natural-weight>Bolsa de 200 g</span></p>
-        <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-360-bolsa">Comprar bolsa</a>
+        <a class="button button--primary" href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="home-360-bolsa">Elegir pack</a>
       </dialog>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <a class="brand brand--footer" href="/" aria-label="Better Mood Coffee, inicio">
-          <img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="800" height="560" loading="lazy" />
-        </a>
-        <p>Bienestar real en taza.</p>
-      </div>
-      <nav class="footer-group footer-group--visit" aria-label="Visita Better Mood">
-        <h2>Visita</h2>
-        <a href="/cafeteria-en-la-paz-puebla/">UPAEP / La Paz</a>
-        <a href="https://maps.app.goo.gl/Cx8Rz7zSEPTYzUxr6?g_st=ic" target="_blank" rel="noopener noreferrer" data-event="directions_maps_la_paz" data-cta="footer-como-llegar">Cómo llegar</a>
-        <a href="/menu/" data-event="menu_view_la_paz" data-cta="footer-ver-menu">Ver menú</a>
+      <a class="brand brand--footer" href="/" aria-label="Better Mood Coffee, inicio">
+        <img src="/assets/brand-2027/firma-bicolor.svg" alt="Better Mood Coffee" width="800" height="560" />
+      </a>
+      <nav class="footer-quick" aria-label="Enlaces de Better Mood">
+        <a href="/cafeteria-en-la-paz-puebla/">La Paz · UPAEP</a>
+        <a href="/menu/" data-event="menu_view_la_paz" data-cta="footer-ver-menu">Menú</a>
         <a href="/recompensas/" data-event="rewards_open" data-cta="footer-recompensas">Rewards</a>
-      </nav>
-      <nav class="footer-group" aria-label="Explora Better Mood">
-        <h2>Explora</h2>
-        <a href="/nuestro-cafe/">Nuestro café</a>
-        <a href="/nuestro-cafe/comprar/" data-natural-checkout-link data-event="coffee_bag_checkout_open" data-cta="footer-bolsa">Comprar bolsa</a>
-        <a href="/bebidas-funcionales-puebla/">Bebidas funcionales</a>
         <a href="/coffee-lab/acerca" data-event="coffee_lab_info_open" data-cta="home-footer-coffee-lab">Coffee Lab</a>
-        <a href="/arcade/">Juegos</a>
-        <a href="/eventos/" data-event="event_page_open" data-cta="home-footer-eventos">Barra de café para eventos</a>
-      </nav>
-      <nav class="footer-group" aria-label="Conecta con Better Mood">
-        <h2>Conecta</h2>
         <a href="https://instagram.com/bettermood.coffee" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="/cafe-para-negocios-puebla/" data-event="b2b_page_open" data-cta="home-footer-negocios">Negocios</a>
-        <a href="/trabaja-con-nosotros/">Trabaja con nosotros</a>
-        <a href="/encuesta/" data-event="customer_survey_open" data-cta="home-footer-survey">Encuesta de servicio</a>
-      </nav>
-      <div class="footer-legal">
-        <p>La Paz, Puebla, México.</p>
+        <a href="/trabaja-con-nosotros/">Empleo</a>
+        <a href="/encuesta/" data-event="customer_survey_open" data-cta="home-footer-survey">Encuesta</a>
         <a href="/aviso-privacidad.html">Privacidad</a>
-      </div>
+      </nav>
     </footer>
 
-    <script src="/home.js?v=finca-canal" defer></script>
-    <script type="module" src="/nuestro-cafe/experiencia.js?v=finca-venta"></script>
-    <script src="/home-experience.js?v=ritual" defer></script>
-    <script type="module" src="/home-guide.js?v=ritual"></script>
+    <script src="/home.js?v=menu-exterior" defer></script>
+    <script type="module" src="/nuestro-cafe/experiencia.js?v=mar-360"></script>
+    <script src="/home-experience.js?v=mar-auto" defer></script>
+    <script type="module" src="/home-guide.js?v=moody-ia"></script>
   </body>
 </html>

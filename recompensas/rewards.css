@@ -96,7 +96,7 @@ summary small { font-weight:400; color:var(--muted); }
 .member-brand {
   display:flex; align-items:center; gap:9px; font-size:1.18rem; font-weight:700; color:white; min-height:44px;
 }
-.member-brand::before { content:""; width:16px; height:32px; background:url(/assets/brand-2027/gota.svg) center/contain no-repeat; }
+.member-brand::before { content:""; flex:none; width:36px; aspect-ratio:1; background:url(/assets/brand-2027/rewards.svg) center/contain no-repeat; }
 .account { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-top:10px; align-items:start; }
 .account-title { grid-column:1/-1; margin-bottom:14px; }
 .account-title h2 { font-size:1.6rem; }
@@ -195,6 +195,10 @@ summary small { font-weight:400; color:var(--muted); }
   .movement { grid-template-columns:34px minmax(0,1fr) auto; gap:9px; }
   .movement .movement-icon { width:34px; height:34px; }
 }
+@media (max-width:410px) {
+  .glass-link[data-guest] { padding-inline:10px; gap:5px; white-space:nowrap; }
+  .member-brand { font-size:1.08rem; gap:7px; }
+}
 @media (max-width:380px) {
   body { padding-inline:12px; }
   .header-actions .glass-link[data-guest] .rw-icon { display:none; }
@@ -203,6 +207,7 @@ summary small { font-weight:400; color:var(--muted); }
   .pass-rules strong { font-size:.98rem; }
   .pass-rules p, .stamp-terms { font-size:.81rem; }
   .member-brand { font-size:1rem; gap:6px; }
+  .member-brand::before { width:29px; }
   .pass-data dd { font-size:1rem; }
   .pass-level { font-size:.8rem; }
   .member-pass { padding:12px 5%; }

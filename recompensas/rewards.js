@@ -1,31 +1,36 @@
 (function () {
-  const header = document.querySelector('[data-rewards-header]');
   const nav = document.querySelector('[data-rewards-nav]');
   const toggle = document.querySelector('[data-rewards-nav-toggle]');
 
-  toggle?.addEventListener('click', function () {
-    const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(nextOpen));
-    toggle.setAttribute('aria-label', nextOpen ? 'Cerrar menú' : 'Abrir menú');
-    nav?.classList.toggle('is-open', nextOpen);
-  });
+  function setOpen(open) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    nav?.classList.toggle('is-open', open);
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
 
   nav?.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      nav.classList.remove('is-open');
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', 'Abrir menú');
-    });
+    link.addEventListener('click', () => setOpen(false));
   });
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav?.classList.contains("is-open")) {
-      toggle.click();
+      setOpen(false);
       toggle.focus();
     }
   });
-  document.addEventListener("click", event => {
-    if (nav?.classList.contains("is-open") && !header.contains(event.target)) toggle.click();
+  function dismissOutsideNav(event) {
+    if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !toggle?.contains(event.target)) {
+      setOpen(false);
+    }
+  }
+  document.addEventListener('pointerup', dismissOutsideNav, true);
+  document.addEventListener('click', dismissOutsideNav, true);
+  document.addEventListener('focusin', dismissOutsideNav);
+  window.matchMedia('(max-width: 820px)').addEventListener('change', () => setOpen(false));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) setOpen(false);
   });
   document.querySelector("[data-retry-access]")?.addEventListener("click", () => location.reload());
   document.querySelector("[data-benefit] a")?.addEventListener("click", event => {

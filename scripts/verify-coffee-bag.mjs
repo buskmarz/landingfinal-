@@ -75,20 +75,101 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await page.locator('.quick-menu').isVisible(), mobile);
     assert.equal(await page.locator('.quick-menu').getAttribute('href'), '/menu/');
     await price.getByText('$200 MXN').waitFor();
-    assert.equal(await page.locator('.roast [data-natural-weight]').innerText(), 'Bolsa de 200 g');
-    assert.ok(await page.locator('.roast__photo').evaluate(img => img.naturalWidth === 1254 && img.src.endsWith('/finca-200g.webp')));
+    assert.equal(await page.locator('[data-pack-count]').innerText(), '1 bolsa');
+    assert.equal(await page.locator('[data-pack-weight]').innerText(), '200 g');
+    const deal = page.locator('.pack-deal summary');
+    assert.equal(await deal.innerText(), '5% menos en la segunda bolsa');
+    await deal.press('Enter');
+    const rows = page.locator('[data-pack-prices] li');
+    await rows.first().waitFor();
+    assert.deepEqual(await rows.locator('strong').allTextContents(), ['$200', '$190', '$180', '$170', '$160']);
+    await deal.press('Enter');
+    assert.ok(await rows.first().isHidden());
+    assert.deepEqual(await page.locator('video[data-clip]').evaluateAll(clips => clips.map(v => v.dataset.clip)),
+      ['/assets/home/mar-panoramico-1080.mp4', '/assets/home/seda-vertido.mp4', '/assets/home/mesa-v60.mp4']);
+    const filmBox = await page.locator('.bar-film').boundingBox();
+    assert.equal(filmBox.x, 0);
+    assert.equal(filmBox.width, page.viewportSize().width);
+    assert.ok(filmBox.width > filmBox.height);
+    assert.ok((await page.locator('#hero-title').boundingBox()).y >= filmBox.y + filmBox.height);
+    const directions = page.locator('#location .roast-actions a');
+    assert.equal(await directions.count(), 1);
+    assert.equal(await directions.innerText(), 'Cómo llegar');
+    assert.match(await directions.getAttribute('href'), /^https:\/\/maps\.app\.goo\.gl\//);
+    assert.equal(await page.getByText('Espacio con Wi-Fi').count(), 0);
+    const hours = page.locator('#location .visit-hours summary');
+    await hours.click();
+    await page.locator('#location .visit-hours dl').waitFor();
+    await hours.click();
+    assert.equal(await page.locator('.home-rewards img[src*="moody"]').count(), 0);
+    const benefits = page.locator('#rewards');
+    assert.equal(await benefits.locator('button').count(), 0);
+    const activeBenefit = benefits.locator('#home-rewards-title .is-active:not([aria-hidden="true"])');
+    assert.match(await activeBenefit.innerText(), /6 sellos/);
+    assert.deepEqual(await benefits.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+      ['/recompensas/', '/recompensas/#mi-tarjeta']);
+    assert.equal(await page.locator('#guia img[src*="moody"]').count(), 1);
+    assert.equal(await page.locator('.footer-quick a').count(), 9);
+    assert.equal(await page.locator('#home-menu-title').innerText(), 'Pide en línea');
+    assert.equal(await page.locator('[data-cta="home-full-menu"]').getAttribute('href'), '/menu/');
+    assert.equal(await page.locator('[data-category="recetas"]').innerText(), 'Especiales');
+    assert.equal(await page.locator('.bag-stack img').count(), 1);
+    assert.ok(await page.locator('video[data-clip]').evaluateAll(clips => clips.every(video =>
+      !video.src && video.poster.endsWith('.webp') && video.muted && video.playsInline)));
+    for (const n of [2,3,4,5]) {
+      await page.locator('[data-pack="'+n+'"]').click();
+      assert.equal(await page.locator('[data-pack-weight]').innerText(), n === 5 ? '1 kg' : (200 * n) + ' g');
+      assert.equal(await page.locator('[data-pack][aria-pressed="true"]').getAttribute('data-pack'), String(n));
+      assert.equal(await price.innerText(), '$'+[0,200,390,570,740,900][n]+' MXN');
+      assert.equal(await page.locator('.bag-stack img').count(),n);
+      assert.ok((await page.locator('[data-pack-detail]').innerText()).includes('Ahorras $'+[0,0,10,30,60,100][n]));
+      assert.equal(await page.locator('.roast [data-natural-checkout-link]').getAttribute('href'), '/nuestro-cafe/comprar/?pack='+n);
+    }
+    await page.getByRole('button', { name: 'Café en bolsa' }).click();
+    assert.match(await page.locator('#guide-answer').innerText(), /5 bolsas de 200 g por \$900 MXN/);
+    assert.equal(await page.locator('#guide-answer a').getAttribute('href'),'/nuestro-cafe/comprar/?pack=5');
+    await page.locator('[data-pack="1"]').click();
     const viewer = page.locator('#bag-dialog');
-    await page.locator('.spin-open').click();
-    await viewer.getByText(/Arrastra la bolsa|Vista frontal/).waitFor();
+    const range = page.locator('.spin-controls input');
+    const bag = page.locator('.bag-stack');
+    await range.press('Home');
+    await range.press('ArrowRight');
+    await bag.locator('canvas:visible').waitFor();
+    assert.equal(await range.inputValue(), '1');
+    await bag.press('Enter');
+    await viewer.locator('canvas:visible').waitFor();
     assert.equal(await viewer.locator('[data-natural-price]').textContent(), '$200 MXN');
     assert.equal(await viewer.locator('a').getAttribute('href'), '/nuestro-cafe/comprar/');
     const slider = viewer.getByRole('slider');
-    if (await slider.isVisible()) {
-      await slider.press('ArrowRight');
-      assert.equal(await slider.inputValue(), '1');
-    }
+    assert.equal(await slider.inputValue(), '1');
+    await slider.press('ArrowRight');
+    assert.equal(await slider.inputValue(), '2');
+    assert.equal(await range.inputValue(), '2');
     await page.keyboard.press('Escape');
     await viewer.waitFor({ state: 'hidden' });
+    await page.waitForSelector('.bag-stack:focus');
+    await range.press('End');
+    assert.equal(await range.inputValue(), '360');
+    // A moving thumb alone is not a successful rotation. Sample the actual label.
+    const waitForFace = (count, front) => page.waitForFunction(({count, front}) => {
+      const canvases = [...document.querySelectorAll('.bag-stack canvas:not([hidden])')];
+      return canvases.length === count && canvases.every(canvas => {
+        const [r,g,b,a] = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data;
+        return a > 220 && (front ? r > 170 && g > 110 && b < 95 : r < 110 && g < 110 && b < 110);
+      });
+    }, {count, front});
+    await waitForFace(1, true);
+    await range.evaluate(input => {
+      input.value = '180';
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+    await waitForFace(1, false);
+    await page.locator('[data-pack="3"]').click();
+    await waitForFace(3, false);
+    await range.press('Home');
+    await waitForFace(3, true);
+    await page.locator('[data-pack="1"]').click();
+    await waitForFace(1, true);
 
     await page.locator('[data-category="alimentos"]').click();
     assert.equal(await page.locator('.home-menu__items a').first().getAttribute('href'), '/menu/?producto=chilaquiles');
@@ -98,6 +179,30 @@ for (const engine of [chromium, webkit]) {
     assert.match(await page.locator('.recipe').innerText(), /30 g.*480 g/);
     assert.equal(await page.locator('[data-cta="home-v60"]').evaluate(link => link.href), origin + '/coffee-lab/#method=v60&dose=30&ratio=16');
     assert.equal(await page.locator('.bar-film video').getAttribute('src'), null);
+
+    // Exhaust all quality levels, then retry without reloading the landing page.
+    const unavailable = '**/assets/home/mar-panoramico-*.mp4';
+    const attempts = new Set();
+    await page.route(unavailable, route => {
+      attempts.add(path.basename(route.request().url()));
+      return route.abort();
+    });
+    assert.equal(await page.locator('.bar-film button, .bar-film video[controls]').count(), 0);
+    assert.equal(await page.locator('.bar-film video[loop][muted][playsinline]').count(), 1);
+    assert.equal(await page.locator('.story-image .film-toggle:not([hidden])').count(), 2);
+    await page.locator('.bar-film').scrollIntoViewIfNeeded();
+    for (let i = 0; i < 2; i++) {
+      attempts.clear();
+      const started = page.waitForRequest('**/assets/home/mar-panoramico-720.mp4');
+      if (i === 0) await page.emulateMedia({ reducedMotion: 'no-preference' });
+      else await page.evaluate(() => window.dispatchEvent(new Event('online')));
+      await started;
+      await page.locator('.bar-film video:not([src])').waitFor();
+      assert.deepEqual([...attempts], mobile ? ['mar-panoramico-720.mp4']
+        : ['mar-panoramico-1080.mp4', 'mar-panoramico-720.mp4']);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.unroute(unavailable);
 
     await page.getByRole('button', { name: 'Café en bolsa' }).click();
     const bagAnswer = (await page.locator('#guide-answer').innerText()).replace(/\s+/g,' ');
@@ -138,21 +243,21 @@ for (const engine of [chromium, webkit]) {
 
     await page.locator('[name=quantity]').selectOption('2');
     await page.locator('[value=delivery]').check();
-    assert.equal(await total.innerText(), '$460 MXN');
+    assert.equal(await total.innerText(), '$450 MXN');
     offer.product.unitPrice = 205;
     response = { status: 409, json: {} };
     await submit.click();
     await status.getByText(/Cambió el importe/).waitFor();
-    assert.equal(orders[2].expectedTotal, 460);
+    assert.equal(orders[2].expectedTotal, 450);
     assert.equal(orders[2].deliveryStreet, 'Calle de prueba 1');
     assert.notEqual(orders[2].requestId, orders[0].requestId);
-    assert.equal(await total.innerText(), '$470 MXN');
+    assert.equal(await total.innerText(), '$459.75 MXN');
     assert.equal(await confirm.isChecked(), false);
     await confirm.check();
     response = { json: { orderId: 'BMC-TEST', checkoutUrl: redirect } };
     await submit.click();
     await page.waitForURL(redirect);
-    assert.equal(orders[3].expectedTotal, 470);
+    assert.equal(orders[3].expectedTotal, 459.75);
     assert.equal(orders.length, 4);
 
     await page.goto(origin + '/nuestro-cafe/pago/?order=BMC-TEST');
@@ -188,7 +293,7 @@ for (const engine of [chromium, webkit]) {
     if (process.env.SHIP_EVIDENCE) await page.screenshot({path:process.env.SHIP_EVIDENCE+'/'+engine.name()+'.jpg',fullPage:true});
     deliveryDays = 1;
     await page.locator('[name=quantity]').selectOption('3');
-    await total.getByText('$703.50 MXN').waitFor();
+    await total.getByText('$673.50 MXN').waitFor();
     assert.match(await homeTime.innerText(), /1 día hábil aprox/);
     deliveryDays = 7;
     assert.ok(await point.isHidden());
@@ -196,7 +301,7 @@ for (const engine of [chromium, webkit]) {
     await page.locator('[data-colony] option[value="Zona Centro"]').waitFor({state:'attached'});
     assert.ok(await submit.isDisabled());
     await page.locator('[data-colony]').selectOption('Zona Centro');
-    await total.getByText('$703.50 MXN').waitFor();
+    await total.getByText('$673.50 MXN').waitFor();
     assert.ok(await timeWindow.isHidden());
     assert.match(await homeTime.innerText(), /Hasta 7 días hábiles aprox/);
     deliveryDays = null;
@@ -214,10 +319,20 @@ for (const engine of [chromium, webkit]) {
     await submit.click();
     await page.waitForURL(redirect);
     assert.equal(orders.at(-1).quoteToken,'point-4');
-    assert.equal(orders.at(-1).expectedTotal,651.13);
+    assert.equal(orders.at(-1).expectedTotal,621.13);
     assert.equal(orders.at(-1).pickupPointId,'p1');
     assert.ok(!('deliveryStreet' in orders.at(-1)));
     assert.equal(orders.at(-1).deliveryNeighborhood,'Centro (Área 1)');
+    await page.goto(checkout + '?pack=5');
+    await total.getByText('$900 MXN').waitFor();
+    assert.ok(await page.locator('[data-national-option]').isHidden());
+    await page.locator('[value=delivery]').check();
+    assert.equal(await total.innerText(), '$960 MXN');
+    await page.locator('[name=quantity]').selectOption('4');
+    await page.locator('[value=national]').check();
+    await page.locator('[name=quantity]').selectOption('5');
+    assert.ok(await submit.isDisabled());
+    assert.ok(await page.locator('[data-pack-limit]').isVisible());
     await page.goto(origin + '/nuestro-cafe/?utm_campaign=finca200&utm_source=invalid-source');
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('bm-finca-channel')),null);
     offer.product.weight = '250 g';
@@ -240,8 +355,35 @@ for (const engine of [chromium, webkit]) {
     offer.shipping.deliveryFee = 60;
     await page.locator('[data-retry]').click();
     await total.getByText('$200 MXN').waitFor();
+    // Test the automatic cycle without waiting fifteen real seconds or affecting checkout timers.
+    await page.clock.install();
+    await page.goto(origin + '/#rewards');
+    await benefits.scrollIntoViewIfNeeded();
+    // Intersection and motion preference changes arrive on a real browser frame.
+    const waitInView = () => benefits.evaluate(el => new Promise(resolve => {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < 0.4) return;
+        observer.disconnect();
+        resolve();
+      }, { threshold: 0.4 });
+      observer.observe(el);
+    }));
+    await waitInView();
+    await page.clock.fastForward(5500);
+    assert.match(await activeBenefit.innerText(), /6 sellos/);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await waitInView();
+    const bannerHeight = await benefits.evaluate(el => el.offsetHeight);
+    for (const benefit of [/cashback/, /saldo/, /6 sellos/]) {
+      await page.clock.fastForward(5000);
+      assert.match(await activeBenefit.innerText(), benefit);
+      assert.equal(await benefits.evaluate(el => el.offsetHeight), bannerHeight);
+    }
+    await benefits.getByRole('link', { name: 'Crear mi tarjeta' }).focus();
+    await page.clock.fastForward(5000);
+    assert.match(await activeBenefit.innerText(), /6 sellos/);
     assert.deepEqual(errors, []);
-    console.log(engine.name(), 'OK · bag, guide, pickup, local and national delivery, retry, changed price, simulated payment, unavailable store');
+    console.log(engine.name(), 'OK · directions, automated Rewards, bag, guide, pickup, local and national delivery, retry, changed price, simulated payment, unavailable store');
   } finally {
     await browser.close();
   }

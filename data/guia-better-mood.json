@@ -43,7 +43,7 @@
   {
     "topic": "Eventos",
     "question": "¿Llevan café a eventos?",
-    "text": "En Puebla ofrecemos barra de espresso al momento o mesa de café filtrado para eventos de hasta 20 personas. La cotización confirma precio y disponibilidad.",
+    "text": "En Puebla ofrecemos barra de espresso al momento o mesa de café filtrado. Compártenos la fecha, el lugar y el número de invitados para confirmar disponibilidad y precio.",
     "href": "/eventos/",
     "link": "Cotizar café para un evento"
   },

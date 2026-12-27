@@ -1,4 +1,5 @@
 import { pesos, readNaturalProduct } from './producto.js?v=mx';
+import { coffeePack } from './packs.mjs';
 
 const form = document.querySelector('[data-natural-checkout]');
 const fields = form.querySelector('[data-order-fields]');
@@ -20,6 +21,9 @@ const quoteButton = form.querySelector('[data-quote]');
 const rate = form.querySelector('[data-rate]');
 const shippingWindow = form.querySelector('[data-shipping-window]');
 const inputs = form.elements;
+const pack = new URLSearchParams(location.search).get('pack');
+if (/^[1-5]$/.test(pack)) inputs.quantity.value = pack;
+const packLimit = form.querySelector('[data-pack-limit]');
 const region = form.querySelector('[data-region]');
 const colonies = form.querySelector('[data-colony]');
 const manualFields = form.querySelectorAll('[data-manual]');
@@ -157,10 +161,13 @@ function showOptions(data,address) {
 function validQuote() {
   return offerRate && offerRate.validUntil>Date.now() && offerRate.address===JSON.stringify(quoteRequest());
 }
+function currentPack() {
+  return coffeePack(product.unitPrice, Number(inputs.quantity.value));
+}
 function amount() {
   const method = inputs.fulfillmentMethod.value;
   const fee = method==='national' ? offerRate.fee : method==='delivery' ? deliveryFee : 0;
-  return Number((product.unitPrice * Number(inputs.quantity.value) + fee).toFixed(2));
+  return Number((currentPack().subtotal + fee).toFixed(2));
 }
 
 quoteButton.addEventListener('click',requestQuote);
@@ -210,9 +217,14 @@ async function requestQuote(){
 function updateTotal() {
   const delivery = form.elements.fulfillmentMethod.value === 'delivery';
   const national = inputs.fulfillmentMethod.value==='national';
-  const tooMany = national && Number(inputs.quantity.value)>nationalMax;
+  const localOnly = Number(inputs.quantity.value) > nationalMax;
+  const tooMany = national && localOnly;
+  nationalOption.hidden = !nationalMax || (localOnly && !national);
+  nationalOption.querySelector('input').disabled = nationalOption.hidden;
+  packLimit.hidden = !nationalMax || !localOnly;
+  packLimit.textContent = packLimit.hidden ? '' : 'Solo en Puebla. Envío nacional hasta ' + nationalMax + ' bolsas.';
   const priced = national && !!validQuote() && !tooMany;
-  nationalFields.hidden = nationalFields.disabled = !national;
+  nationalFields.hidden = nationalFields.disabled = !national || tooMany;
   const collect = priced && offerRate===options.pointPost;
   const doorstep = priced && !collect;
   recipient.hidden = recipient.disabled = !priced;
@@ -228,14 +240,16 @@ function updateTotal() {
   inputs.phone.title = national ? 'Usa 10 dígitos de México.' : 'Escribe tu teléfono con al menos 10 dígitos.';
   inputs.deliveryNeighborhood.required = delivery;
   inputs.deliveryNeighborhood.disabled = !delivery;
-  if (tooMany) rate.textContent = 'Para envío nacional, selecciona hasta ' + nationalMax + ' bolsas.';
   quoteButton.disabled = !!pendingQuote || tooMany;
   if (!product) return;
   submit.disabled = busy || (national && !priced) || (collect && !inputs.pickupPointId.value);
-  const subtotal = product.unitPrice * Number(inputs.quantity.value);
+  const { subtotal, savings, bagPrices } = currentPack();
+  price.textContent = pesos(subtotal) + ' MXN';
+  weight.textContent = (inputs.quantity.value === '1' ? '1 bolsa' : inputs.quantity.value + ' bolsas') + ' de ' + product.weight;
   const deliveryText = national && !priced ? 'Envío por cotizar' :
     delivery || national ? 'Envío ' + pesos(Number((amount()-subtotal).toFixed(2))) : 'Recogida gratis';
-  form.querySelector('[data-breakdown]').textContent = 'Café ' + pesos(subtotal) + ' · ' + deliveryText;
+  const detail = savings ? bagPrices.map(pesos).join(' + ') + ' · Ahorras ' + pesos(savings) : 'Café ' + pesos(subtotal);
+  form.querySelector('[data-breakdown]').textContent = detail + ' · ' + deliveryText;
   total.textContent = national && !priced ? 'Por cotizar' : pesos(amount()) + ' MXN';
 }
 
@@ -255,11 +269,7 @@ async function loadProduct() {
       return;
     }
     ({ product, deliveryFee, nationalMax } = offer);
-    nationalOption.hidden = !nationalMax;
-    nationalOption.querySelector('input').disabled = !nationalMax;
     if (!nationalMax && inputs.fulfillmentMethod.value==='national') inputs.fulfillmentMethod.value='pickup';
-    price.textContent = pesos(product.unitPrice) + ' MXN';
-    weight.textContent = 'Bolsa de ' + product.weight;
     deliveryFeeLabel.textContent = '+' + pesos(deliveryFee);
     fields.hidden = false;
     fields.disabled = false;
