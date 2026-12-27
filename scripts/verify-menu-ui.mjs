@@ -11,7 +11,15 @@ const menu = origin + '/menu/';
 const redirect = 'https://www.mercadopago.com.mx/checkout/v1/redirect?order_id=ORD1234567890123456';
 const pickupReference = 'BMP-20261215-12345678-1234-1234-1234-123456789012';
 const {items} = JSON.parse(await readFile(path.join(root,'menu/catalog.json'), 'utf8'));
-const catalog = items.map(i => ({...i, webId:i.id, productId:i.id}));
+const catalog = items.filter(i => !['cold-berry-days','pasteles','panque-de-temporada','frio-jarabe-natural'].includes(i.id))
+  .map(i => ({...i, webId:i.id, productId:i.id}));
+catalog.push(
+  {webId:'cold-barry-days', productId:'pos-berry', name:'Cold Berry Days', price:95},
+  {webId:'panque-de-platano', productId:'pos-platano', name:'Panqué de plátano', price:45},
+  {webId:'pastel-ferrero-mini', productId:'pos-ferrero', name:'Ferrero mini', price:115},
+  {webId:'pastel-lotus-mini', productId:'pos-lotus', name:'Cheesecake Lotus', price:120},
+  {webId:'pastel-conejito-mini', productId:'pos-conejito', name:'Conejito mini', price:115, available:false},
+);
 for (const [engine,width] of [[chromium,1280],[webkit,390],[chromium,320]]) {
   const browser = await engine.launch({executablePath:process.env[engine.name().toUpperCase() + '_BIN']});
   try {
@@ -19,7 +27,7 @@ for (const [engine,width] of [[chromium,1280],[webkit,390],[chromium,320]]) {
       hasTouch:width<500, serviceWorkers:'block', reducedMotion:'reduce'});
     page.setDefaultTimeout(5500);
     const errors = [], orders = [], tableOrders = [];
-    let pickupOpen = true, offline = false, activeTable = false;
+    let pickupOpen = true, offline = false, activeTable = false, lotusAvailable = true;
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', async route => {
       const r = route.request(), url = new URL(r.url());
@@ -30,7 +38,7 @@ for (const [engine,width] of [[chromium,1280],[webkit,390],[chromium,320]]) {
         switch (data.action || url.searchParams.get('action')) {
           case 'catalog':
             if (offline) return route.fulfill({status:503,json:{}});
-            return route.fulfill({json:{items:catalog,pickup:{enabled:true,open:pickupOpen,date:'2026-12-15'}}});
+            return route.fulfill({json:{items:catalog.filter(i=>lotusAvailable || i.productId!=='pos-lotus'),pickup:{enabled:true,open:pickupOpen,date:'2026-12-15'}}});
           case 'session':
             if (data.token === 'qr-local') activeTable = true;
             return route.fulfill({json:{session:activeTable ?
@@ -68,6 +76,36 @@ for (const [engine,width] of [[chromium,1280],[webkit,390],[chromium,320]]) {
     assert.ok(await el('.menu-cover img').evaluate(i=>i.complete && i.naturalWidth>0 && i.src.includes('v60-ceramica')));
     assert.equal(await el('.dish:visible').count(),items.length);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.equal(await el('[data-category-filter="recetas"]').innerText(),'Especiales');
+    assert.equal(await el('[data-detail="frio-jarabe-natural"] span').innerText(),'Ver');
+    await click('[data-detail="frio-jarabe-natural"]');
+    assert.ok(await el('#add-to-cart').isDisabled());
+    await page.keyboard.press('Escape');
+    await click('[data-detail="pasteles"]');
+    assert.ok(await el('#add-to-cart').isDisabled());
+    assert.deepEqual(await el('#dish-source option').evaluateAll(opts=>opts.map(o=>o.value)),['','pos-ferrero','pos-lotus']);
+    await el('#dish-source').selectOption('pos-lotus');
+    assert.ok(await el('#dish-source').evaluate(select=>select===document.activeElement));
+    assert.equal(await el('#dish-subtotal').innerText(),'$120');
+    await click('#add-to-cart');
+    await click('[data-detail="panque-de-temporada"]');
+    assert.ok(await el('#add-to-cart').isDisabled(), 'One remaining flavor is not an automatic substitution');
+    await el('#dish-source').selectOption('pos-platano');
+    await click('#add-to-cart');
+    await click('[data-detail="cold-berry-days"]');
+    await click('#add-to-cart');
+    await click('.header-cart');
+    assert.equal(await el('#cart-total').innerText(),'$260');
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('bm-table-cart-v1')).cart.map(l=>l.productId)),['pos-lotus','pos-platano','pos-berry']);
+    lotusAvailable = false;
+    await page.reload();
+    await el('.is-pickup').waitFor();
+    await click('.header-cart');
+    assert.ok(await el('#pickup-pay').isDisabled(),'Do not substitute sold-out Lotus with Ferrero');
+    assert.match(await el('#cart-items').innerText(),/Cheesecake Lotus/);
+    for (let i=0;i<3;i++) await el('.remove-item').first().click();
+    await click('#continue-menu');
+    lotusAvailable = true;
     for(const key of new Set(items.map(x=>x.category))) {
       await click('[data-category-filter="'+key+'"]');
       assert.equal(await el('.dish:visible').count(),items.filter(x=>x.category===key).length);

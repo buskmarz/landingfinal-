@@ -264,6 +264,8 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 }
 .menu-app .dish.in-cart .dish-detail { background: transparent; }
 .menu-app .dish.in-cart .dish-detail span { background: #ffdf38; border-color: #c09600; }
+.menu-app .dish.counter-only .dish-detail span { background: transparent; border-color: var(--menu-border); font-size: .82rem; font-weight: 600; }
+.menu-app .dish.counter-only .dish-size { text-transform: none; }
 .menu-app .dish-detail:is(:hover, :active) { transform: none; background: transparent; }
 @media (hover: hover) {
   .menu-app .dish-detail:hover span { background: #ffefad; transform: scale(1.08); }
@@ -333,6 +335,8 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 .menu-app .cart-dock { border-color: #ffeb9780; background: #29211bed; box-shadow: 0 7px 27px #291c1938; }
 .menu-app .menu-toast { background: #29211bf7; }
 .menu-app :is(button, a, input, textarea, select):focus-visible { outline: 2px solid #947100; outline-offset: 3px; }
+.menu-app .search-box:focus-within { outline: 2px solid #947100; outline-offset: 1px; }
+.menu-app .search-box input:focus-visible { outline: none; }
 
 
 @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {

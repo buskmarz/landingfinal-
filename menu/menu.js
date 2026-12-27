@@ -61,6 +61,14 @@
     if (size.textContent === labels[item.category]) size.hidden = true;
   });
   const byWebId = new Map(items.map(item => [item.id, item]));
+  // Display groups differ from the POS keys. Never replace the product ID used for checkout.
+  function menuGroup(id) {
+    if (byWebId.has(id)) return id;
+    if (id === 'cold-barry-days') return 'cold-berry-days';
+    if (id === 'panque-de-platano') return 'panque-de-temporada';
+    if (/^pastel-(conejito|ferrero|baileys|coco|zanahoria|lotus|confeti|red-velvet|nutella|triple-chocolate|tiramisu)-mini$/.test(id)) return 'pasteles';
+  }
+  const needsFlavor = id => id === 'pasteles' || id === 'panque-de-temporada';
   const tastes = {clasico: ['cortado', 'flat-white', 'cappuccino', 'latte'], frio: ['cold-brew', 'cold-brew-tonic', 'espresso-tonic', 'kombucha'], dulce: ['affogato', 'croissant-de-nutella', 'waffles-frutos-rojos', 'brownie', 'enjambre', 'trufas'], comer: ['chilaquiles', 'molletes', 'avo-toast', 'el-iberico', 'golden', 'club-sandwich']};
   const STORAGE_KEY = 'bm-table-cart-v1';
   const API = '/api/table-order';
@@ -142,8 +150,9 @@
       const units = cart.reduce((n,line) => n + (line.webId === item.id ? line.quantity : 0), 0);
       item.el.classList.toggle('in-cart', units > 0);
       const detail = item.el.querySelector('[data-detail]');
-      detail.querySelector('span').textContent = units || '+';
-      detail.setAttribute('aria-label', 'Ver detalle de ' + item.name + (units ? ', en tu pedido: ' + units : ''));
+      const counterOnly = catalogLoaded && !posCatalog.has(item.id);
+      detail.querySelector('span').textContent = units || (counterOnly ? 'Ver' : '+');
+      detail.setAttribute('aria-label', 'Ver detalle de ' + item.name + (counterOnly ? ', consulta en barra' : '') + (units ? ', en tu pedido: ' + units : ''));
       if (visible) count++;
     });
     sections.forEach(section => { section.hidden = !section.querySelector('.dish:not([hidden])'); });
@@ -218,6 +227,7 @@
   function availabilityMessage(hasOptions, canChoose) {
     if (pending) return 'Tienes un envío por confirmar. Reinténtalo desde tu pedido antes de agregar algo más.';
     if (catalogLoaded && !hasOptions) return 'Consulta en barra. No disponible para pedir en línea.';
+    if (!catalogLoaded && needsFlavor(activeDish.id)) return 'Consulta los sabores disponibles al conectar con la carta.';
     if (catalogLoaded && !canChoose) return 'Elige las opciones de tu bebida o alimento para continuar.';
     if (!sessionResolved) return 'Elige la cantidad y revisa tu pedido.';
     if (tableEntry) return 'Revisa el acceso de tu mesa en el menú.';
@@ -229,7 +239,7 @@
     if (!activeDish) return;
     const options = posCatalog.get(activeDish.id) || [];
     const source = selectedSource();
-    const canChoose = !catalogLoaded || validChoices(source, variantChoice, [...modifierChoices]);
+    const canChoose = catalogLoaded ? validChoices(source, variantChoice, [...modifierChoices]) : !needsFlavor(activeDish.id);
     $('#dialog-price').textContent = money(detailPrice()) + ' MXN';
     $('#dish-subtotal').textContent = money(detailPrice() * detailQuantity);
     $('#dish-quantity').textContent = detailQuantity;
@@ -251,8 +261,14 @@
     if (!container) { container = document.createElement('div'); container.id = 'dish-options'; $('.item-notes-label').before(container); }
     container.replaceChildren();
     const options = posCatalog.get(activeDish.id) || [];
-    if (options.length > 1) {
-      const picker = selectControl('Elige tu opción', 'dish-source', options.map(option => ({id: option.productId, name: option.name})), value => { sourceChoice = value; variantChoice = ''; modifierChoices.clear(); renderChoices(); updateDetail(); });
+    const flavor = needsFlavor(activeDish.id);
+    if (options.length > 1 || (flavor && options.length)) {
+      const choices = options.map(option => ({id: option.productId, name: flavor ? option.name + ' · ' + money(option.price) : option.name}));
+      const picker = selectControl(flavor ? 'Sabor' : 'Elige tu opción', 'dish-source', choices, value => {
+        sourceChoice = value; variantChoice = ''; modifierChoices.clear();
+        renderChoices(); updateDetail();
+        $('#dish-source')?.focus({preventScroll:true});
+      });
       picker.querySelector('select').value = sourceChoice; container.append(picker);
     }
     const source = selectedSource();
@@ -276,7 +292,7 @@
     if (!item) return;
     activeDish = item; detailQuantity = 1; sourceChoice = ''; variantChoice = ''; modifierChoices.clear();
     const options = posCatalog.get(item.id) || [];
-    if (options.length === 1) sourceChoice = options[0].productId;
+    if (options.length === 1 && !needsFlavor(item.id)) sourceChoice = options[0].productId;
     dishDialog.style.setProperty('--art', item.el.style.getPropertyValue('--art'));
     $('#dialog-category').textContent = labels[item.category]; $('#dialog-name').textContent = item.name;
     $('#dialog-size').textContent = item.size; $('#dialog-description').textContent = item.description;
@@ -297,7 +313,7 @@
   $('#add-to-cart').addEventListener('click', () => {
     if (!activeDish || pending || sending) return;
     const source = selectedSource();
-    if (catalogLoaded && !validChoices(source, variantChoice, [...modifierChoices])) return;
+    if (catalogLoaded ? !validChoices(source, variantChoice, [...modifierChoices]) : needsFlavor(activeDish.id)) return;
     const modifiers = [...modifierChoices].sort();
     const notes = $('#dish-notes').value.trim().slice(0, 160);
     const productId = source?.productId || null;
@@ -619,25 +635,38 @@
       pickup = data.pickup || null;
       const next = new Map();
       for (const source of data.items) {
-        if (!byWebId.has(source.webId) || typeof source.productId !== 'string' || !Number.isFinite(source.price) || source.price < 0 || source.available === false) continue;
-        if (!next.has(source.webId)) next.set(source.webId, []);
-        next.get(source.webId).push({...source, variants: Array.isArray(source.variants) ? source.variants : [], modifiers: Array.isArray(source.modifiers) ? source.modifiers : []});
+        const group = menuGroup(source.webId);
+        if (!byWebId.has(group) || typeof source.productId !== 'string' || !source.productId || !Number.isFinite(source.price) || source.price < 0 || source.available === false) continue;
+        if (!next.has(group)) next.set(group, []);
+        next.get(group).push({...source, variants: Array.isArray(source.variants) ? source.variants : [], modifiers: Array.isArray(source.modifiers) ? source.modifiers : []});
       }
       posCatalog = next; catalogLoaded = true;
       let pricesChanged = false;
       for (const item of items) {
         const options = next.get(item.id) || [];
-        if (options.length) { const minimum = Math.min(...options.map(source => source.price)); item.price = minimum; item.el.querySelector('.dish-price').textContent = (options.some(source => source.price !== minimum) ? 'Desde ' : '') + money(minimum); }
+        const size = item.el.querySelector('.dish-size');
+        item.el.classList.toggle('counter-only', !options.length);
+        size.hidden = options.length > 0 && item.size === labels[item.category];
+        size.textContent = options.length ? item.size : 'Consulta en barra';
+        if (options.length) {
+          const minimum = Math.min(...options.map(source => source.price));
+          item.price = minimum;
+          item.el.querySelector('.dish-price').textContent = (options.some(source => source.price !== minimum) ? 'Desde ' : '') + money(minimum);
+        }
       }
       for (const line of cart) {
-        if (!line.productId) {
+        if (!line.productId && !needsFlavor(line.webId)) {
           const options = next.get(line.webId) || [];
           if (options.length === 1 && validChoices(options[0], line.variantId, line.modifierIds || [])) { line.productId = options[0].productId; line.name = options[0].name; }
         }
         const source = catalogOption(line.productId);
         if (source && !pending) { const current = selectedPrice(source, line.variantId, line.modifierIds || [], line.unitPrice); if (Math.abs(current - line.unitPrice) > .001) pricesChanged = true; line.unitPrice = current; }
       }
-      if (activeDish && dishDialog.open) { const options = next.get(activeDish.id) || []; if (!sourceChoice && options.length === 1) sourceChoice = options[0].productId; renderChoices(); updateDetail(); }
+      if (activeDish && dishDialog.open) {
+        const options = next.get(activeDish.id) || [];
+        if (!sourceChoice && options.length === 1 && !needsFlavor(activeDish.id)) sourceChoice = options[0].productId;
+        renderChoices(); updateDetail();
+      }
       persist(); renderMenu(); renderSession(); return pricesChanged;
     }).finally(() => { catalogPromise = null; });
     return catalogPromise;

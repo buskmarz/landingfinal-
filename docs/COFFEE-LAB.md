@@ -55,6 +55,11 @@ Las pruebas interceptan los pagos y no registran compras.
 
 ## Pedidos desde la portada y el menú · Verificación local
 
+En la carta de UPAEP, Cold Berry Days usa el identificador histórico de caja
+`cold-barry-days`. Pasteles y panqué agrupan las opciones disponibles del POS.
+Cada sabor conserva su propio producto y precio; no se sustituye un sabor
+agotado por otro. Un artículo sin opción de compra permite consultar su ficha.
+
 La portada enlaza a `/menu/`. Para pedir en mesa se necesita el QR de la
 visita que abre el equipo en el POS. Para recoger, la disponibilidad y los
 precios los determina el POS de UPAEP por `/api/table-order`. Cuando no hay
