@@ -466,6 +466,33 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 .menu-app .menu-sheet .item-notes-label { font-size: .88rem; margin: 14px 0 6px; }
 .menu-app #dialog-size { font-size: .76rem; margin: 8px 0; }
 .menu-app #dialog-description { font-size: .96rem; margin-bottom: 12px; }
+.menu-app #dish-options div.modifier-fieldset { position: relative; }
+.menu-app #dish-options div.modifier-fieldset > label { min-height: 0; }
+.menu-app #dish-options div.modifier-fieldset::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  bottom: 21px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.menu-app #dish-options select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 38px 8px 12px;
+  color: var(--ink);
+  border: 1px solid #918d84;
+  background: var(--paper);
+  text-overflow: ellipsis;
+}
 .menu-app .menu-sheet :is(.dialog-note, .item-notes-label span, .cart-payment, .session-help, .cart-line-notes, .cart-line-unavailable) {
   font-size: .82rem;
   line-height: 1.42;

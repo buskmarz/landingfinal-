@@ -240,7 +240,8 @@
     const options = posCatalog.get(activeDish.id) || [];
     const source = selectedSource();
     const canChoose = catalogLoaded ? validChoices(source, variantChoice, [...modifierChoices]) : !needsFlavor(activeDish.id);
-    $('#dialog-price').textContent = money(detailPrice()) + ' MXN';
+    const from = !source && options.some(option => option.price !== activeDish.price);
+    $('#dialog-price').textContent = (from ? 'Desde ' : '') + money(detailPrice()) + ' MXN';
     $('#dish-subtotal').textContent = money(detailPrice() * detailQuantity);
     $('#dish-quantity').textContent = detailQuantity;
     $('#dish-minus').disabled = detailQuantity <= 1 || !!pending;
@@ -296,6 +297,8 @@
     dishDialog.style.setProperty('--art', item.el.style.getPropertyValue('--art'));
     $('#dialog-category').textContent = labels[item.category]; $('#dialog-name').textContent = item.name;
     $('#dialog-size').textContent = item.size; $('#dialog-description').textContent = item.description;
+    $('#dialog-size').hidden = !item.size || item.size === labels[item.category];
+    $('#dialog-description').hidden = !item.description || needsFlavor(item.id);
     $('#dish-notes').value = ''; $('#share-status').textContent = ''; renderChoices(); updateDetail(); showModal(dishDialog, opener); track('menu_item_view', item.id);
   }
   $$('[data-detail]').forEach(button => button.addEventListener('click', () => openDish(byWebId.get(button.dataset.detail), button)));
@@ -648,6 +651,12 @@
         item.el.classList.toggle('counter-only', !options.length);
         size.hidden = options.length > 0 && item.size === labels[item.category];
         size.textContent = options.length ? item.size : 'Consulta en barra';
+        if (needsFlavor(item.id)) {
+          const names = options.map(option => option.name);
+          item.el.querySelector('.dish-description').textContent = names.length > 1
+            ? names.length + ' sabores disponibles' : names[0] || '';
+          item.haystack = normalize([item.name, item.size, ...names].join(' '));
+        }
         if (options.length) {
           const minimum = Math.min(...options.map(source => source.price));
           item.price = minimum;

@@ -83,9 +83,15 @@ for (const [engine,width] of [[chromium,1280],[webkit,390],[chromium,320]]) {
     await page.keyboard.press('Escape');
     await click('[data-detail="pasteles"]');
     assert.ok(await el('#add-to-cart').isDisabled());
+    assert.ok(await el('#dialog-size').isHidden());
+    assert.ok(await el('#dialog-description').isHidden());
+    assert.equal(await el('[data-id="pasteles"] .dish-description').innerText(),'2 sabores disponibles');
+    assert.equal(await el('#dialog-price').innerText(),'Desde $115 MXN');
+    assert.ok(await el('#dish-source').evaluate(select=>select.offsetHeight>=44 && select.getBoundingClientRect().right<=innerWidth));
     assert.deepEqual(await el('#dish-source option').evaluateAll(opts=>opts.map(o=>o.value)),['','pos-ferrero','pos-lotus']);
     await el('#dish-source').selectOption('pos-lotus');
     assert.ok(await el('#dish-source').evaluate(select=>select===document.activeElement));
+    assert.equal(await el('#dialog-price').innerText(),'$120 MXN');
     assert.equal(await el('#dish-subtotal').innerText(),'$120');
     await click('#add-to-cart');
     await click('[data-detail="panque-de-temporada"]');
