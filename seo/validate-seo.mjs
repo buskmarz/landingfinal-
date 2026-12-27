@@ -91,7 +91,9 @@ async function validatePublicShell() {
   assert(rewards.includes('<link rel="canonical" href="https://bmoodcoffee.com/recompensas/" />'), "Rewards canonical missing");
   assert((rewards.match(/<h1\b/gi) ?? []).length === 1, "Rewards must have one H1");
   assert(
-    rewards.includes('data-copy-hybrid="{pct}% de cashback"') && rewards.includes('data-copy-hybrid="6 sellos = 1 bebida"')
+    rewards.includes('data-copy-hybrid="{pct}% de cashback"')
+      && rewards.includes('data-copy-hybrid="1 bebida gratis"')
+      && rewards.includes('<span data-hybrid-only hidden>Con 6 sellos</span>')
       && enrollment.includes("applyProgramCopy(status.hybridProgramActive === true, status)")
       && rewards.includes("data-enrollment-root") && enrollment.includes("Crear mi tarjeta")
       && enrollment.includes("Ya tengo cuenta") && enrollment.includes("privacyAccepted"),

@@ -155,13 +155,17 @@
     }).catch(function () {});
   }
 
+  function setNavOpen(open) {
+    navToggle?.setAttribute('aria-expanded', String(open));
+    navToggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    nav?.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
+    if (!open) closeNavPopovers();
+  }
+
   function openDialog(source, mode) {
     if (!dialog) return;
-    nav?.classList.remove('is-open');
-    closeNavPopovers();
-    navToggle?.setAttribute('aria-expanded', 'false');
-    navToggle?.setAttribute('aria-label', 'Abrir menú');
-    document.body.classList.remove('nav-open');
+    setNavOpen(false);
     const resolvedMode = mode || 'branch';
     const title = dialog.querySelector('[data-dialog-title]');
     const kicker = dialog.querySelector('[data-dialog-kicker]');
@@ -196,29 +200,33 @@
   dialog?.addEventListener('close', function () { document.body.classList.remove('dialog-open'); });
 
   navToggle?.addEventListener('click', function () {
-    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-    const nextExpanded = !expanded;
-    navToggle.setAttribute('aria-expanded', String(nextExpanded));
-    navToggle.setAttribute('aria-label', nextExpanded ? 'Cerrar menú' : 'Abrir menú');
-    nav?.classList.toggle('is-open', nextExpanded);
-    document.body.classList.toggle('nav-open', nextExpanded);
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
   });
 
   nav?.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      navToggle?.setAttribute('aria-expanded', 'false');
-      navToggle?.setAttribute('aria-label', 'Abrir menú');
-      nav.classList.remove('is-open');
-      closeNavPopovers();
-      document.body.classList.remove('nav-open');
-    });
+    link.addEventListener('click', () => setNavOpen(false));
   });
 
-  document.addEventListener('click', function (event) {
+  function dismissOutsideNav(event) {
+    if (navToggle?.contains(event.target)) return;
+    if (nav?.classList.contains('is-open') && !nav.contains(event.target)) {
+      setNavOpen(false);
+      return;
+    }
     navPopovers.forEach(function (popover) {
       if (popover.hasAttribute('open') && !popover.contains(event.target)) popover.removeAttribute('open');
     });
-  });
+  }
+  // Safari may not emit a click on a blank area. Scrolling cancels the pointer.
+  document.addEventListener('pointerup', dismissOutsideNav, true);
+  document.addEventListener('click', dismissOutsideNav, true);
+  document.addEventListener('focusin', dismissOutsideNav);
+  if (navToggle && nav) {
+    window.matchMedia('(max-width: 980px)').addEventListener('change', () => setNavOpen(false));
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) setNavOpen(false);
+    });
+  }
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
@@ -229,10 +237,7 @@
       return;
     }
     if (nav?.classList.contains('is-open')) {
-      nav.classList.remove('is-open');
-      document.body.classList.remove('nav-open');
-      navToggle?.setAttribute('aria-expanded', 'false');
-      navToggle?.setAttribute('aria-label', 'Abrir menú');
+      setNavOpen(false);
       navToggle?.focus();
     }
   });

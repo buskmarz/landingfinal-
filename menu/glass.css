@@ -264,6 +264,8 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 }
 .menu-app .dish.in-cart .dish-detail { background: transparent; }
 .menu-app .dish.in-cart .dish-detail span { background: #ffdf38; border-color: #c09600; }
+.menu-app .dish.counter-only .dish-detail span { background: transparent; border-color: var(--menu-border); font-size: .82rem; font-weight: 600; }
+.menu-app .dish.counter-only .dish-size { text-transform: none; }
 .menu-app .dish-detail:is(:hover, :active) { transform: none; background: transparent; }
 @media (hover: hover) {
   .menu-app .dish-detail:hover span { background: #ffefad; transform: scale(1.08); }
@@ -333,6 +335,8 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 .menu-app .cart-dock { border-color: #ffeb9780; background: #29211bed; box-shadow: 0 7px 27px #291c1938; }
 .menu-app .menu-toast { background: #29211bf7; }
 .menu-app :is(button, a, input, textarea, select):focus-visible { outline: 2px solid #947100; outline-offset: 3px; }
+.menu-app .search-box:focus-within { outline: 2px solid #947100; outline-offset: 1px; }
+.menu-app .search-box input:focus-visible { outline: none; }
 
 
 @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
@@ -462,6 +466,33 @@ html.menu-enhanced { scroll-padding-top: 76px; scroll-padding-bottom: 94px; }
 .menu-app .menu-sheet .item-notes-label { font-size: .88rem; margin: 14px 0 6px; }
 .menu-app #dialog-size { font-size: .76rem; margin: 8px 0; }
 .menu-app #dialog-description { font-size: .96rem; margin-bottom: 12px; }
+.menu-app #dish-options div.modifier-fieldset { position: relative; }
+.menu-app #dish-options div.modifier-fieldset > label { min-height: 0; }
+.menu-app #dish-options div.modifier-fieldset::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  bottom: 21px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.menu-app #dish-options select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 38px 8px 12px;
+  color: var(--ink);
+  border: 1px solid #918d84;
+  background: var(--paper);
+  text-overflow: ellipsis;
+}
 .menu-app .menu-sheet :is(.dialog-note, .item-notes-label span, .cart-payment, .session-help, .cart-line-notes, .cart-line-unavailable) {
   font-size: .82rem;
   line-height: 1.42;

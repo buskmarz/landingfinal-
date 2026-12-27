@@ -1,4 +1,5 @@
 import { attribution } from "../lib/coffee-meta.mjs";
+import { bagDiscounts, coffeePack } from "../../nuestro-cafe/packs.mjs";
 import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import {
@@ -65,6 +66,8 @@ export async function naturalCheckout(request, context, openStore = getStore, ra
   try {
     let saved = await store.getWithMetadata(key,STRONG);
     if (!saved) {
+      // Existing attempts keep their original amounts, including legacy quantities.
+      if (quantity > bagDiscounts.length) return json(400,{error:"Selecciona un pack disponible."});
       const rate = await rateLimit("coffee-natural-checkout",{headers:{"client-ip":context?.ip || "unknown"}},10,60000);
       if (!rate.allowed) return json(429,{error:"Espera un minuto antes de reintentar."});
       let shipping;
@@ -87,7 +90,8 @@ export async function naturalCheckout(request, context, openStore = getStore, ra
         shipping = {...selected,...(point ? {point} : {}),state:"quoted"};
       }
       const shippingFee = national ? shipping.fee : method === "delivery" ? DELIVERY_FEE : 0;
-      const totalAmount = Number((product.unitPrice * quantity + shippingFee).toFixed(2));
+      const pack = coffeePack(product.unitPrice, quantity);
+      const totalAmount = Number((pack.subtotal + shippingFee).toFixed(2));
       if (body.expectedTotal !== totalAmount) return json(409,{error:"Cambió el importe. Revísalo antes de continuar."});
       if (national && !record.data.orderId) {
         const used = await store.setJSON(quotePath,{...record.data,orderId:id},{onlyIfMatch:record.etag});
@@ -96,7 +100,7 @@ export async function naturalCheckout(request, context, openStore = getStore, ra
       const now = new Date().toISOString();
       await store.setJSON(key,{
         id, fingerprint, status:"pending_payment",paymentStatus:"pending",pickupStatus:"not_ready",
-        source:"cafe_natural_page",product,quantity,unitPrice:product.unitPrice,shippingFee,totalAmount,currency:CURRENCY,
+        source:"cafe_natural_page",product,quantity,unitPrice:product.unitPrice,pack,shippingFee,totalAmount,currency:CURRENCY,
         ...(campaignChannels.has(body.campaignChannel) ? {campaignChannel:body.campaignChannel} : {}),
         ...(process.env.META_CAPI_ACCESS_TOKEN?.trim() ? attribution(request,body,config) : {}),
         ...(national ? {shipping} : {}),

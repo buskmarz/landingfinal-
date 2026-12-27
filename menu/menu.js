@@ -61,6 +61,14 @@
     if (size.textContent === labels[item.category]) size.hidden = true;
   });
   const byWebId = new Map(items.map(item => [item.id, item]));
+  // Display groups differ from the POS keys. Never replace the product ID used for checkout.
+  function menuGroup(id) {
+    if (byWebId.has(id)) return id;
+    if (id === 'cold-barry-days') return 'cold-berry-days';
+    if (id === 'panque-de-platano') return 'panque-de-temporada';
+    if (/^pastel-(conejito|ferrero|baileys|coco|zanahoria|lotus|confeti|red-velvet|nutella|triple-chocolate|tiramisu)-mini$/.test(id)) return 'pasteles';
+  }
+  const needsFlavor = id => id === 'pasteles' || id === 'panque-de-temporada';
   const tastes = {clasico: ['cortado', 'flat-white', 'cappuccino', 'latte'], frio: ['cold-brew', 'cold-brew-tonic', 'espresso-tonic', 'kombucha'], dulce: ['affogato', 'croissant-de-nutella', 'waffles-frutos-rojos', 'brownie', 'enjambre', 'trufas'], comer: ['chilaquiles', 'molletes', 'avo-toast', 'el-iberico', 'golden', 'club-sandwich']};
   const STORAGE_KEY = 'bm-table-cart-v1';
   const API = '/api/table-order';
@@ -142,8 +150,9 @@
       const units = cart.reduce((n,line) => n + (line.webId === item.id ? line.quantity : 0), 0);
       item.el.classList.toggle('in-cart', units > 0);
       const detail = item.el.querySelector('[data-detail]');
-      detail.querySelector('span').textContent = units || '+';
-      detail.setAttribute('aria-label', 'Ver detalle de ' + item.name + (units ? ', en tu pedido: ' + units : ''));
+      const counterOnly = catalogLoaded && !posCatalog.has(item.id);
+      detail.querySelector('span').textContent = units || (counterOnly ? 'Ver' : '+');
+      detail.setAttribute('aria-label', 'Ver detalle de ' + item.name + (counterOnly ? ', consulta en barra' : '') + (units ? ', en tu pedido: ' + units : ''));
       if (visible) count++;
     });
     sections.forEach(section => { section.hidden = !section.querySelector('.dish:not([hidden])'); });
@@ -218,6 +227,7 @@
   function availabilityMessage(hasOptions, canChoose) {
     if (pending) return 'Tienes un envío por confirmar. Reinténtalo desde tu pedido antes de agregar algo más.';
     if (catalogLoaded && !hasOptions) return 'Consulta en barra. No disponible para pedir en línea.';
+    if (!catalogLoaded && needsFlavor(activeDish.id)) return 'Consulta los sabores disponibles al conectar con la carta.';
     if (catalogLoaded && !canChoose) return 'Elige las opciones de tu bebida o alimento para continuar.';
     if (!sessionResolved) return 'Elige la cantidad y revisa tu pedido.';
     if (tableEntry) return 'Revisa el acceso de tu mesa en el menú.';
@@ -229,8 +239,9 @@
     if (!activeDish) return;
     const options = posCatalog.get(activeDish.id) || [];
     const source = selectedSource();
-    const canChoose = !catalogLoaded || validChoices(source, variantChoice, [...modifierChoices]);
-    $('#dialog-price').textContent = money(detailPrice()) + ' MXN';
+    const canChoose = catalogLoaded ? validChoices(source, variantChoice, [...modifierChoices]) : !needsFlavor(activeDish.id);
+    const from = !source && options.some(option => option.price !== activeDish.price);
+    $('#dialog-price').textContent = (from ? 'Desde ' : '') + money(detailPrice()) + ' MXN';
     $('#dish-subtotal').textContent = money(detailPrice() * detailQuantity);
     $('#dish-quantity').textContent = detailQuantity;
     $('#dish-minus').disabled = detailQuantity <= 1 || !!pending;
@@ -251,8 +262,14 @@
     if (!container) { container = document.createElement('div'); container.id = 'dish-options'; $('.item-notes-label').before(container); }
     container.replaceChildren();
     const options = posCatalog.get(activeDish.id) || [];
-    if (options.length > 1) {
-      const picker = selectControl('Elige tu opción', 'dish-source', options.map(option => ({id: option.productId, name: option.name})), value => { sourceChoice = value; variantChoice = ''; modifierChoices.clear(); renderChoices(); updateDetail(); });
+    const flavor = needsFlavor(activeDish.id);
+    if (options.length > 1 || (flavor && options.length)) {
+      const choices = options.map(option => ({id: option.productId, name: flavor ? option.name + ' · ' + money(option.price) : option.name}));
+      const picker = selectControl(flavor ? 'Sabor' : 'Elige tu opción', 'dish-source', choices, value => {
+        sourceChoice = value; variantChoice = ''; modifierChoices.clear();
+        renderChoices(); updateDetail();
+        $('#dish-source')?.focus({preventScroll:true});
+      });
       picker.querySelector('select').value = sourceChoice; container.append(picker);
     }
     const source = selectedSource();
@@ -276,10 +293,12 @@
     if (!item) return;
     activeDish = item; detailQuantity = 1; sourceChoice = ''; variantChoice = ''; modifierChoices.clear();
     const options = posCatalog.get(item.id) || [];
-    if (options.length === 1) sourceChoice = options[0].productId;
+    if (options.length === 1 && !needsFlavor(item.id)) sourceChoice = options[0].productId;
     dishDialog.style.setProperty('--art', item.el.style.getPropertyValue('--art'));
     $('#dialog-category').textContent = labels[item.category]; $('#dialog-name').textContent = item.name;
     $('#dialog-size').textContent = item.size; $('#dialog-description').textContent = item.description;
+    $('#dialog-size').hidden = !item.size || item.size === labels[item.category];
+    $('#dialog-description').hidden = !item.description || needsFlavor(item.id);
     $('#dish-notes').value = ''; $('#share-status').textContent = ''; renderChoices(); updateDetail(); showModal(dishDialog, opener); track('menu_item_view', item.id);
   }
   $$('[data-detail]').forEach(button => button.addEventListener('click', () => openDish(byWebId.get(button.dataset.detail), button)));
@@ -297,7 +316,7 @@
   $('#add-to-cart').addEventListener('click', () => {
     if (!activeDish || pending || sending) return;
     const source = selectedSource();
-    if (catalogLoaded && !validChoices(source, variantChoice, [...modifierChoices])) return;
+    if (catalogLoaded ? !validChoices(source, variantChoice, [...modifierChoices]) : needsFlavor(activeDish.id)) return;
     const modifiers = [...modifierChoices].sort();
     const notes = $('#dish-notes').value.trim().slice(0, 160);
     const productId = source?.productId || null;
@@ -310,7 +329,10 @@
     receipt = null; persist(); renderCart(); renderMenu(); dishDialog.close(); toast(activeDish.name + ' agregado');
   });
   function activeSession() { return !!session && Date.parse(session.expiresAt) > Date.now(); }
-  function orderForPickup() { return pickup?.enabled && (pickupMode === 'pickup' || !activeSession()); }
+  function orderForPickup() {
+    // Don't offer a different checkout while a table QR is being exchanged.
+    return sessionResolved && !tableEntry && pickup?.enabled && (pickupMode === 'pickup' || !activeSession());
+  }
   function checkoutHref(value) {
     const url = new URL(value);
     if (url.origin !== 'https://www.mercadopago.com.mx' || url.pathname !== '/checkout/v1/redirect' || url.username || url.password ||
@@ -326,7 +348,13 @@
   }
   function cartTotal() { return cart.reduce((total, line) => total + line.quantity * line.unitPrice, 0); }
   function lineAvailable(line) { const source = catalogOption(line.productId); return !!source && validChoices(source, line.variantId, line.modifierIds || []); }
-  function cartReady() { return activeSession() && catalogLoaded && cart.length > 0 && cart.length <= 12 && cartTotal() <= 3000 && cart.every(lineAvailable); }
+  function cartLimit() {
+    if (cart.length > 12) return 'Elige hasta 12 opciones por pedido.';
+    if (cart.reduce((sum, line) => sum + line.quantity, 0) > 24) return 'Elige hasta 24 unidades por pedido.';
+    if (cartTotal() > 3000) return 'El máximo por pedido es de $3,000.';
+    return '';
+  }
+  function cartReady() { return activeSession() && catalogLoaded && cart.length > 0 && !cartLimit() && cart.every(lineAvailable); }
   function setCartStatus(message) { $('#cart-status').textContent = message; }
   const bag = $('#menu-bag');
   let sessionResolved = false;
@@ -378,6 +406,11 @@
       $('#cart-items').append(row);
     });
     const submit = $('#submit-order');
+    const limit = cartLimit();
+    $('#cart-limit').textContent = limit;
+    $('#cart-limit').hidden = !limit || !!pending;
+    $('#refresh-availability').hidden = !!(pending || pickupReference || returningFromPayment) ||
+      (catalogLoaded && !(collect && !pickup.open));
     const differentSession = pending?.sessionId && pending.sessionId !== session?.id;
     $('#resolve-pending').hidden = !pending || (activeSession() && !differentSession);
     const billLocked = !!bill?.payment && bill.payment.status !== 'canceled';
@@ -393,7 +426,7 @@
     $('#pickup-closed').hidden = !!pickup?.open;
     $('#pickup-fields').hidden = !pickup?.open;
     $('#pickup-fields').disabled = !pickup?.open || sending;
-    $('#pickup-pay').disabled = !catalogLoaded || !cart.every(lineAvailable) || cartTotal() > 3000 || cart.length > 12;
+    $('#pickup-pay').disabled = !catalogLoaded || !cart.every(lineAvailable) || !!limit;
     $('#pickup-pay').textContent = sending ? 'Preparando el pago…' : 'Pagar con Mercado Pago · ' + money(cartTotal(),2);
     $('#pickup-receipt').hidden = !pickupReference;
   }
@@ -506,17 +539,18 @@
   $('#order-for-pickup').addEventListener('click',() => { pickupMode = 'pickup'; setCartStatus(''); renderSession(); });
   $('#pickup-form').addEventListener('submit',async event => {
     event.preventDefault();
-    if (!orderForPickup() || !pickup.open || pickupReference || sending || pending || !cart.length) return;
+    if (!orderForPickup() || !pickup.open || pickupReference || sending || pending || !cart.length || cartLimit()) return;
     const {name,phone} = Object.fromEntries(new FormData(event.currentTarget));
-    const fields = {name:name.trim(),phone,items:orderItems(),date:pickup.date};
+    const orderDate = pickup.date;
     sending = true;
     setCartStatus('');
     renderCart();
     try {
-      if (await loadCatalog() || !pickup.open || !cart.every(lineAvailable)) {
+      if (await loadCatalog() || !orderForPickup() || !pickup.open || pickup.date !== orderDate || cartLimit() || !cart.every(lineAvailable)) {
         setCartStatus('Revisa el importe y la disponibilidad antes de pagar.');
         return;
       }
+      const fields = {name:name.trim(),phone,items:orderItems(),date:orderDate};
       const key = STORAGE_KEY + ':pickup';
       const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(fields)));
       const fingerprint = Array.from(new Uint8Array(hash),byte => byte.toString(16).padStart(2,'0')).join('');
@@ -562,7 +596,29 @@
     if (Number.isFinite(receipt.total)) { const total = document.createElement('p'); total.className = 'receipt-number'; total.textContent = 'Total: ' + money(receipt.total); target.append(total); }
     target.append(copy);
   }
-  $$('[data-open-cart]').forEach(button => button.addEventListener('click', () => { renderCart(); showModal(cartDialog, button); if (pending) setCartStatus('El envío anterior está por confirmar. Reintenta el mismo pedido; no se duplicará.'); }));
+  const refreshAvailability = $('#refresh-availability');
+  const availabilityError = 'No pudimos consultar la disponibilidad. Conservamos tu pedido.';
+  async function refreshCartAvailability() {
+    if (refreshAvailability.hidden || refreshAvailability.disabled || sending) return;
+    refreshAvailability.disabled = true;
+    refreshAvailability.textContent = 'Comprobando disponibilidad…';
+    try {
+      const changed = await loadCatalog();
+      if (changed) setCartStatus('Actualizamos el importe. Revisa el total antes de confirmar.');
+    } catch {
+      setCartStatus(availabilityError);
+    } finally {
+      refreshAvailability.disabled = false;
+      refreshAvailability.textContent = 'Actualizar disponibilidad';
+    }
+  }
+  refreshAvailability.addEventListener('click', refreshCartAvailability);
+  $$('[data-open-cart]').forEach(button => button.addEventListener('click', () => {
+    renderCart();
+    showModal(cartDialog, button);
+    if (pending) setCartStatus('El envío anterior está por confirmar. Reintenta el mismo pedido; no se duplicará.');
+    else refreshCartAvailability();
+  }));
   $('#pending-reviewed').addEventListener('change', () => { $('#start-new-order').disabled = !$('#pending-reviewed').checked; });
   $('#start-new-order').addEventListener('click', () => { if (!$('#pending-reviewed').checked || sending) return; pending = null; cart = []; receipt = null; $('#pending-reviewed').checked = false; $('#start-new-order').disabled = true; persist(); setCartStatus('Puedes armar un pedido nuevo. Necesitas un acceso de mesa activo para enviarlo.'); renderMenu(); renderCart(); });
   cartDialog.addEventListener('close', () => {
@@ -578,28 +634,48 @@
     if (catalogPromise) return catalogPromise;
     catalogPromise = api('catalog').then(data => {
       if (!Array.isArray(data.items)) throw new Error('Invalid catalog');
+      if ($('#cart-status').textContent === availabilityError) setCartStatus('');
       pickup = data.pickup || null;
       const next = new Map();
       for (const source of data.items) {
-        if (!byWebId.has(source.webId) || typeof source.productId !== 'string' || !Number.isFinite(source.price) || source.price < 0 || source.available === false) continue;
-        if (!next.has(source.webId)) next.set(source.webId, []);
-        next.get(source.webId).push({...source, variants: Array.isArray(source.variants) ? source.variants : [], modifiers: Array.isArray(source.modifiers) ? source.modifiers : []});
+        const group = menuGroup(source.webId);
+        if (!byWebId.has(group) || typeof source.productId !== 'string' || !source.productId || !Number.isFinite(source.price) || source.price < 0 || source.available === false) continue;
+        if (!next.has(group)) next.set(group, []);
+        next.get(group).push({...source, variants: Array.isArray(source.variants) ? source.variants : [], modifiers: Array.isArray(source.modifiers) ? source.modifiers : []});
       }
       posCatalog = next; catalogLoaded = true;
       let pricesChanged = false;
       for (const item of items) {
         const options = next.get(item.id) || [];
-        if (options.length) { const minimum = Math.min(...options.map(source => source.price)); item.price = minimum; item.el.querySelector('.dish-price').textContent = (options.some(source => source.price !== minimum) ? 'Desde ' : '') + money(minimum); }
+        const size = item.el.querySelector('.dish-size');
+        item.el.classList.toggle('counter-only', !options.length);
+        size.hidden = options.length > 0 && item.size === labels[item.category];
+        size.textContent = options.length ? item.size : 'Consulta en barra';
+        if (needsFlavor(item.id)) {
+          const names = options.map(option => option.name);
+          item.el.querySelector('.dish-description').textContent = names.length > 1
+            ? names.length + ' sabores disponibles' : names[0] || '';
+          item.haystack = normalize([item.name, item.size, ...names].join(' '));
+        }
+        if (options.length) {
+          const minimum = Math.min(...options.map(source => source.price));
+          item.price = minimum;
+          item.el.querySelector('.dish-price').textContent = (options.some(source => source.price !== minimum) ? 'Desde ' : '') + money(minimum);
+        }
       }
       for (const line of cart) {
-        if (!line.productId) {
+        if (!line.productId && !needsFlavor(line.webId)) {
           const options = next.get(line.webId) || [];
           if (options.length === 1 && validChoices(options[0], line.variantId, line.modifierIds || [])) { line.productId = options[0].productId; line.name = options[0].name; }
         }
         const source = catalogOption(line.productId);
         if (source && !pending) { const current = selectedPrice(source, line.variantId, line.modifierIds || [], line.unitPrice); if (Math.abs(current - line.unitPrice) > .001) pricesChanged = true; line.unitPrice = current; }
       }
-      if (activeDish && dishDialog.open) { const options = next.get(activeDish.id) || []; if (!sourceChoice && options.length === 1) sourceChoice = options[0].productId; renderChoices(); updateDetail(); }
+      if (activeDish && dishDialog.open) {
+        const options = next.get(activeDish.id) || [];
+        if (!sourceChoice && options.length === 1 && !needsFlavor(activeDish.id)) sourceChoice = options[0].productId;
+        renderChoices(); updateDetail();
+      }
       persist(); renderMenu(); renderSession(); return pricesChanged;
     }).finally(() => { catalogPromise = null; });
     return catalogPromise;

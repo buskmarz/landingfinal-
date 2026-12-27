@@ -135,6 +135,13 @@ test('natural purchases use Orders and the correct total for pickup and delivery
   assert.equal(new URL(preferences[0].back_urls.success).pathname, '/cafe-lavado/pago-exitoso/');
 });
 
+test('packs discount each bag separately and round per piece', async () => {
+  const {coffeePack} = await import('../nuestro-cafe/packs.mjs');
+  assert.deepEqual([1,2,3,4,5].map(n=>coffeePack(200,n).subtotal), [200,390,570,740,900]);
+  assert.deepEqual(coffeePack(205.10,3), {bagPrices:[205.1,194.85,184.59], subtotal:584.54, savings:30.76});
+  for (const q of [-1,0,1.5,6]) assert.throws(()=>coffeePack(200,q),RangeError);
+});
+
 test('the natural checkout persists one order across retries and fulfillment requires a confirmed payment', async () => {
   ordersFixtures();
   process.env.ADMIN_SECRET = 'staff-fixture';
@@ -157,13 +164,16 @@ test('the natural checkout persists one order across retries and fulfillment req
   const params={requestId,name:'Pedido de prueba',phone:'2220000000',fulfillmentMethod:'pickup',quantity:1,expectedTotal:200,acceptsTerms:true};
   const originalFetch=globalThis.fetch;
   const keys=[];
+  const attempts=[];
   let simulateTimeout=true;
   globalThis.fetch=async(url,options)=>{
     assert.equal(url,'https://api.mercadopago.com/v1/orders');
     keys.push(options.headers['X-Idempotency-Key']);
-    assert.equal(records.size,1);
+    const payload = JSON.parse(options.body);
+    assert.ok(records.has('orders/'+payload.external_reference+'.json'));
+    attempts.push(payload);
     if (simulateTimeout) {simulateTimeout=false; throw Error('fixture timeout after provider call');}
-    return Response.json(providerResource(JSON.parse(options.body).external_reference),{status:201});
+    return Response.json(providerResource(payload.external_reference,{total_amount:payload.total_amount}),{status:201});
   };
   const shop='https://coffee-preview.example.test';
   const checkout=(body,origin=shop)=>naturalCheckout(new Request(shop+'/api/coffee-natural-checkout',{
@@ -195,6 +205,23 @@ test('the natural checkout persists one order across retries and fulfillment req
     assert.equal((await staff({id:orderId,status:'ready'})).status,200);
     assert.equal((await staff({id:orderId,status:'fulfilled'})).status,200);
     assert.deepEqual((await (await staff()).json()).orders,[]);
+    const pack = {...params, requestId:'41234567-1234-4000-8000-123456789abc', quantity:5,
+      fulfillmentMethod:'delivery', deliveryStreet:'Calle de prueba', deliveryNeighborhood:'Prueba', expectedTotal:960};
+    for (const expectedTotal of [860,900,1060]) {
+      assert.equal((await checkout({...pack,expectedTotal})).status,409);
+    }
+    assert.equal(attempts.length,2);
+    assert.equal(records.size,1);
+    const result = await checkout(pack);
+    assert.equal(result.status,200);
+    const placed = await result.json();
+    assert.equal((await (await checkout(pack)).json()).orderId,placed.orderId);
+    assert.equal(records.size,2);
+    assert.equal(attempts.length,3);
+    assert.deepEqual(records.get('orders/'+placed.orderId+'.json').pack,
+      {bagPrices:[200,190,180,170,160], subtotal:900, savings:100});
+    assert.equal(attempts[2].total_amount,'960.00');
+    assert.deepEqual(attempts[2].items.map(i=>i.quantity * Number(i.unit_price)),[200,190,180,170,160,60]);
   } finally {
     globalThis.fetch=originalFetch;
     delete process.env.ADMIN_SECRET;

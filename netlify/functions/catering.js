@@ -13,8 +13,6 @@ const {
 
 const MAX_EVENT_ENTRIES = Number.parseInt(process.env.CATERING_MAX_ENTRIES || "2000", 10);
 const MAX_DETAILS_LEN = Number.parseInt(process.env.CATERING_MAX_DETAILS || "600", 10);
-const configuredMaxGuests = Number.parseInt(process.env.CATERING_MAX_GUESTS || "20", 10);
-const MAX_GUESTS = Number.isFinite(configuredMaxGuests) ? Math.min(configuredMaxGuests, 20) : 20;
 const VALID_SETUPS = new Set(["espresso", "precoladora", "unsure"]);
 const VALID_CONTACTS = new Set(["whatsapp", "email"]);
 
@@ -75,7 +73,9 @@ exports.handler = async (event) => {
   const preferredContact = String(body.preferredContact || "whatsapp");
   const date = String(body.date || "").trim();
   const time = sanitizeText(body.time || "", 5);
-  const guests = Number.parseInt(body.guests || "0", 10);
+  const guests = typeof body.guests === "string" && /^\d+$/.test(body.guests.trim())
+    ? Number(body.guests)
+    : body.guests;
   const setup = String(body.setup || "").trim();
   const venue = sanitizeText(body.venue || "", 100);
   const details = sanitizeText(body.details || "", MAX_DETAILS_LEN);
@@ -84,7 +84,7 @@ exports.handler = async (event) => {
   if (!name) return json(400, { error: "Escribe tu nombre." });
   if (!date || !isValidDate(date) || date < mexicoDateKey()) return json(400, { error: "Elige una fecha válida." });
   if (!time || !isValidTime(time)) return json(400, { error: "Elige una hora aproximada." });
-  if (!Number.isFinite(guests) || guests < 1 || guests > MAX_GUESTS) return json(400, { error: "El evento admite de 1 a 20 personas." });
+  if (!Number.isSafeInteger(guests) || guests < 1) return json(400, { error: "Indica el número de invitados con un entero mayor que cero." });
   if (!VALID_SETUPS.has(setup)) return json(400, { error: "Elige un tipo de servicio." });
   if (!venue) return json(400, { error: "Escribe el lugar o colonia." });
   if (!VALID_CONTACTS.has(preferredContact)) return json(400, { error: "Elige cómo responderte." });

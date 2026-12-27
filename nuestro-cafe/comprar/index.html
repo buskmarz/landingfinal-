@@ -8,7 +8,7 @@
     <title>Comprar Finca Santa Cruz | Better Mood Coffee</title>
     <link rel="stylesheet" href="/home.css" />
     <link rel="stylesheet" href="/nuestro-cafe/bolsa.css" />
-    <link rel="stylesheet" href="/nuestro-cafe/compra.css?v=movil-200" />
+    <link rel="stylesheet" href="/nuestro-cafe/compra.css?v=pack-200" />
     <link rel="icon" href="/assets/brand-2027/icon-32.png" />
     <link rel="apple-touch-icon" href="/assets/brand-2027/icon-180.png" />
     <link rel="stylesheet" href="/assets/brand-2027/site.css" />
@@ -24,7 +24,7 @@
     </header>
     <main class="natural-order">
       <div class="natural-order__intro">
-        <img fetchpriority="high" src="/assets/home/finca-200g.webp" alt="Bolsa de café natural Finca Santa Cruz" width="1254" height="1254" />
+        <img fetchpriority="high" src="/assets/home/finca-200g.webp" alt="Café Finca Santa Cruz de 200 g" width="1254" height="1254" />
         <div>
           <p class="roast-kicker">Natural · Chiapas</p>
           <h1>Finca Santa Cruz</h1>
@@ -35,12 +35,13 @@
         <fieldset data-order-fields hidden disabled>
           <div class="order-heading">
             <h2 id="order-title">Tu pedido</h2>
-            <label class="order-quantity"><span>Cantidad</span>
+            <label class="order-quantity"><span>Pack</span>
               <select name="quantity" required>
-                <option value="1">1 bolsa</option>
-                <option value="2">2 bolsas</option>
-                <option value="3">3 bolsas</option>
-                <option value="4">4 bolsas</option>
+                <option value="1">1 bolsa · 200 g</option>
+                <option value="2">2 bolsas · 400 g</option>
+                <option value="3">3 bolsas · 600 g</option>
+                <option value="4">4 bolsas · 800 g</option>
+                <option value="5">5 bolsas · 1 kg</option>
               </select>
             </label>
           </div>
@@ -50,6 +51,7 @@
             <label><input type="radio" name="fulfillmentMethod" value="delivery" /><span>Envío Puebla <b data-delivery-fee-label></b></span></label>
             <label data-national-option hidden><input type="radio" name="fulfillmentMethod" value="national" disabled /><span>Envío nacional</span></label>
           </fieldset>
+          <p data-pack-limit role="status" hidden></p>
           <p data-pickup-address>13 Poniente 2302/F · La Paz, Puebla.</p>
           <fieldset data-national-fields hidden disabled>
             <div class="order-row postal-fields">
@@ -112,6 +114,6 @@
     </aside>
     <script src="/nuestro-cafe/medicion.js" defer></script>
     <script src="/home.js?v=finca-canal" defer></script>
-    <script type="module" src="/nuestro-cafe/compra.js?v=finca-meta1"></script>
+    <script type="module" src="/nuestro-cafe/compra.js?v=finca-pack-2"></script>
   </body>
 </html>

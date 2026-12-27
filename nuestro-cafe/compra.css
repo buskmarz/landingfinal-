@@ -177,7 +177,7 @@
   .natural-order .order-quantity { min-height: 44px; margin-left: auto; }
   .natural-order .order-quantity span { font-size: .8rem; }
   .natural-order .order-method b { flex-basis: 100%; }
-  .natural-order .order-quantity select { width: 125px; height: 44px; min-height: 44px; }
+  .natural-order .order-quantity select { width: 176px; height: 44px; min-height: 44px; }
   .natural-order .order-method:not([hidden]) { gap: 6px; }
   .natural-order .order-method:has([data-national-option]:not([hidden])) { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .natural-order [data-national-option] { grid-column: auto; }
