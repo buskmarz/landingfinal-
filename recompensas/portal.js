@@ -1,4 +1,4 @@
-import { initEnrollment } from './enrollment.js?v=rw1';
+import { initEnrollment } from './enrollment.js?v=rw2';
 
 export function initPortal(rewardsPortalRoot, API_BASE, IS_LOCAL_PREVIEW) {
   const portalForm = rewardsPortalRoot.querySelector("[data-portal-form]");
