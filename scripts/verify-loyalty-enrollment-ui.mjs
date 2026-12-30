@@ -10,19 +10,21 @@ await mkdir(evidence,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 for(const [name,engine] of Object.entries({chromium,webkit})){
   if(process.env.REWARDS_ENGINE && name!==process.env.REWARDS_ENGINE)continue;
-  const browser=await engine.launch({headless:true});
+  const browser=await engine.launch({headless:true,executablePath:process.env.REWARDS_BROWSER_PATH});
   try{
     for(const [device,viewport] of Object.entries({desktop:{width:1440,height:1000},tablet:{width:820,height:1180},mobile:{width:390,height:844}})){
       if(process.env.REWARDS_DEVICE && device!==process.env.REWARDS_DEVICE)continue;
       const context=await browser.newContext({viewport}),page=await context.newPage();
       const calls=[],errors=[];
-      let pendingLink=false,walletFailure=true;
+      let pendingLink=false,walletFailure=true,whatsapp=false;
       page.on('pageerror',error=>errors.push(error.message));
       await page.route('**/*',async route=>{
         const request=route.request(),url=new URL(request.url());
         if(url.pathname.includes('loyalty-enrollment-auth')){
-          if(request.method()==='GET')return route.fulfill({json:{emailVerificationRequired:true,registrationAvailable:true,hybridProgramActive:true}});
+          if(request.method()==='GET')return route.fulfill({json:{emailVerificationRequired:true,registrationAvailable:true,hybridProgramActive:true,quickRegistrationAvailable:whatsapp,whatsappRequired:whatsapp}});
           const body=request.postDataJSON();calls.push(body);
+          if(body.action==='request_whatsapp')return route.fulfill({json:{challengeId:'test-whatsapp'}});
+          if(body.action==='register_quick')return body.code==='654321' ? route.fulfill({json:{status:'ready'}}) : route.fulfill({status:401,json:{error:'Código incorrecto.'}});
           if(body.action==='verify'&&body.code==='000000') return route.fulfill({status:401,json:{error:'Código inválido o vencido.'}});
           if(body.action==='register'&&pendingLink) return route.fulfill({json:{status:'staff_link_required'}});
           if(body.action==='recover_wallet') {assert.ok(body.walletPass);pendingLink=false;return route.fulfill({json:{status:'ready'}});}
@@ -155,6 +157,40 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
       assert.equal(await page.evaluate(()=>sessionStorage.getItem('bmood_rewards_portal_token')),null,'Logout clears tab session');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
       await form.screenshot({path:`${evidence}/${name}-${device}.png`});
+      whatsapp=true;pendingLink=false;
+      await page.reload();
+      await form.locator('[name=name]').fill('Prueba');
+      if(device==='tablet')await form.locator('[name=countryCode]').selectOption('1');
+      if(device==='mobile'){
+        await form.locator('[name=countryCode]').selectOption('other');
+        await form.locator('[name=customCountryCode]').fill('+44');
+      }
+      const destination=device==='tablet'?'+14165550123':device==='mobile'?'+442079460123':'+522221234567';
+      await form.locator('[name=phone]').fill(destination);
+      await form.locator('[name=privacyAccepted]').check();
+      const submit=form.locator('[data-enrollment-submit]');
+      assert.match(await submit.textContent(),/WhatsApp/);
+      await submit.click();
+      await form.locator('[name=code]').waitFor();
+      const sent=calls.at(-1);
+      assert.equal(sent.action,'request_whatsapp');
+      assert.equal(sent.enrollment.phone,destination);
+      await form.locator('[data-enrollment-resend]').click();
+      assert.equal(calls.at(-1),sent);
+      await form.locator('[name=code]').fill('000000');
+      await submit.click();
+      await page.getByText('Código incorrecto.',{exact:true}).waitFor();
+      assert.equal(await page.locator('[data-portal-results]').isVisible(),false);
+      await form.locator('[name=code]').fill('654321');
+      await submit.click();
+      await page.locator('[data-portal-results]:not([hidden])').waitFor();
+      assert.equal(calls.at(-1).deviceKey,sent.deviceKey);
+      assert.equal(calls.at(-1).challengeId,'test-whatsapp');
+      await page.locator('[data-enrollment-signout]').click();
+      await form.locator('[name=mode][value=login]').check();
+      assert.equal(await form.locator('[name=email]').isVisible(),true);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+      console.log(`PASS ${name}/${device}: simulated WhatsApp, retry and email login`);
       assert.deepEqual(errors,[]);
       await context.close();
       console.log(`PASS ${name}/${device}: registration, optional birthday, international phone, both Wallet actions, separate consent, reload, invalid code, Wallet recovery, resend cooldown, logout and login mode`);

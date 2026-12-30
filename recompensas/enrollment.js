@@ -8,6 +8,7 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
   legacy.hidden = true;
   const page = root.ownerDocument || document;
   let quickRegistration = false;
+  let whatsappRequired = false;
   let emailAvailable = false;
   const applyProgramCopy = (active, status = {}) => {
     const minimum = active && Number.isSafeInteger(status.stampMinimumCents) && status.stampMinimumCents > 0
@@ -47,6 +48,7 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     if (!response.ok) throw new Error('No pudimos verificar la disponibilidad. Recarga para reintentar.');
     const status = await response.json();
     quickRegistration = status.quickRegistrationAvailable === true;
+    whatsappRequired = quickRegistration && status.whatsappRequired === true;
     emailAvailable = status.registrationAvailable === true;
     root.toggleAttribute('data-email-active',emailAvailable);
     if (typeof status.emailVerificationRequired !== 'boolean') throw new Error('Servicio temporalmente no disponible.');
@@ -196,7 +198,7 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     form.elements.email.disabled = quick; form.elements.email.required = !quick;
     form.elements.marketingAccepted.closest('label').hidden = quick || mode !== 'register';
     form.elements.marketingAccepted.disabled = quick || mode !== 'register';
-    if (!challengeId) submit.textContent = quick ? 'Crear mi tarjeta' : 'Enviar código';
+    if (!challengeId) submit.textContent = quick ? (whatsappRequired ? 'Recibir código por WhatsApp' : 'Crear mi tarjeta') : 'Enviar código';
     if (mode === 'login' && !emailAvailable) {
       mount.querySelector('[data-email-field]').hidden = true;
       form.elements.email.disabled = true;
@@ -234,7 +236,7 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     const session = await request('loyalty-portal',{phone,deviceKey});
     if (!session.ok || !session.token || !session.customer) throw new Error('No pudimos abrir tu tarjeta. Intenta nuevamente.');
     form.hidden = true; pending.hidden = true; signout.hidden = false;
-    form.reset(); enrollment = null;
+    form.reset(); enrollment = null; challengeId = ''; codeInput.value = '';
     onSession(session); setStatus('');
   };
   resume.addEventListener('click', async () => {
@@ -252,6 +254,37 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     }
     await login();
   };
+  const whatsappSignup = () => whatsappRequired && mode === 'register' && !emailProof;
+  const sendCode = async () => {
+    const whatsapp = whatsappSignup();
+    const body = whatsapp ? { action:'request_whatsapp', enrollment, deviceKey } : { action:'request', email:enrollment.email };
+    const result = await request('loyalty-enrollment-auth',body);
+    if (!result.challengeId) throw new Error('No se confirmó el envío del código.');
+    challengeId = result.challengeId; resendAt = Date.now() + 60_000;
+    fields.disabled = true; fields.hidden = true; modeFields.disabled = true; modeFields.hidden = true;
+    codeFields.hidden = false; codeInput.disabled = false; codeInput.required = true; codeInput.value = '';
+    codeFields.querySelector('label span').textContent = whatsapp ? 'Código de WhatsApp' : 'Código de tu correo';
+    mount.querySelector('[data-code-destination]').textContent = whatsapp
+      ? `Revisa WhatsApp en ${enrollment.phone}. El código vence en 10 minutos.`
+      : `Enviado a ${enrollment.email}. Vence en 10 minutos.`;
+    restart.hidden = false; resend.hidden = false;
+    submit.textContent = whatsapp ? 'Verificar y crear tarjeta' : 'Entrar a mi cuenta';
+    setStatus(whatsapp ? '' : 'Revisa tu correo, incluida la carpeta de spam.');
+    codeInput.focus();
+  };
+  const createCard = async () => {
+    const result = await request('loyalty-enrollment-auth',{action:'register_quick',enrollment,deviceKey,
+      ...(whatsappRequired ? {challengeId,code:codeInput.value} : {})});
+    if (result.status === 'recovery_required') {
+      form.elements.mode.value = 'login'; reset();
+      setStatus('No pudimos crear una tarjeta nueva con estos datos. Usa tu correo verificado para entrar.','error');
+      return;
+    }
+    if (result.status !== 'ready') throw new Error('No se confirmó el registro. Intenta nuevamente.');
+    registeredHere = true;
+    try { sessionStorage.setItem('bmc-rewards-created','1'); } catch {}
+    await openThisCard(enrollment.phone);
+  };
   form.addEventListener('change', event => {
     if (event.target.name !== 'mode') return;
     setStatus('');
@@ -268,27 +301,14 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
         if (mode === 'register' && !enrollment.name) throw new Error('Escribe tu nombre.');
         if (quickRegistration && mode === 'register') {
           prepareDevice();
-          const result = await request('loyalty-enrollment-auth',{action:'register_quick',enrollment,deviceKey});
-          if (result.status === 'recovery_required') {
-            form.elements.mode.value = 'login'; applyMode();
-            setStatus('No pudimos crear una tarjeta nueva con estos datos. Usa tu correo verificado para entrar.','error');
-            return;
-          }
-          if (result.status !== 'ready') throw new Error('No se confirmó el registro. Intenta nuevamente.');
-          registeredHere = true;
-          try { sessionStorage.setItem('bmc-rewards-created','1'); } catch {}
-          await openThisCard(enrollment.phone);
+          if (whatsappRequired) await sendCode();
+          else await createCard();
           return;
         }
         if (!emailAvailable) throw new Error('El acceso por correo no está disponible. Usa tu tarjeta guardada.');
-        const result = await request('loyalty-enrollment-auth',{action:'request',email:enrollment.email});
-        if (!result.challengeId) throw new Error('No se confirmó el envío del código.');
-        challengeId = result.challengeId; fields.disabled = true; fields.hidden = true; modeFields.disabled = true; modeFields.hidden = true;
-        resendAt = Date.now() + 60_000; resend.hidden = false;
-        codeFields.hidden = false; codeInput.disabled = false; codeInput.required = true;
-        mount.querySelector('[data-code-destination]').textContent = `Enviado a ${enrollment.email}. Vence en 10 minutos.`;
-        restart.hidden = false; submit.textContent = 'Entrar a mi cuenta'; codeInput.focus();
-        setStatus('Revisa tu correo, incluida la carpeta de spam.');
+        await sendCode();
+      } else if (whatsappSignup()) {
+        await createCard();
       } else {
         if (emailProof && mode === 'register' && !fields.disabled) {
           const data = new FormData(form);
@@ -317,10 +337,9 @@ export async function initEnrollment({ root, setStatus, onSession, onMode, resto
     if (Date.now()<resendAt) { setStatus(`Puedes reenviar en ${Math.ceil((resendAt-Date.now())/1000)} segundos.`); return; }
     setBusy(true);
     try {
-      const result=await request('loyalty-enrollment-auth',{action:'request',email:enrollment.email});
-      if (!result.challengeId) throw new Error('No se confirmó el envío del código.');
-      challengeId=result.challengeId; emailProof=''; codeInput.value=''; resendAt=Date.now()+60_000;
-      setStatus('Nuevo código enviado. Revisa tu correo.','success'); codeInput.focus();
+      await sendCode();
+      emailProof = '';
+      setStatus(whatsappSignup() ? 'Revisa el último código de WhatsApp.' : 'Nuevo código enviado. Revisa tu correo.','success');
     } catch(error) {setStatus(error.message,'error');} finally {setBusy(false);}
   });
   pending.querySelector('[data-recovery-submit]').addEventListener('click',async()=>{
